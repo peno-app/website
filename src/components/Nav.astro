@@ -1,0 +1,81 @@
+---
+import Logo from './Logo.astro';
+import { RELEASES_URL } from '../consts';
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <Logo size={32} />
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why Peno</a>
+      <a href="#features">Features</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a
+      class="btn btn-primary nav-cta"
+      href={RELEASES_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Download
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    background: rgba(30, 27, 24, 0.72);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid rgba(255, 249, 238, 0.07);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 68px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    color: rgba(255, 249, 238, 0.62);
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--cream);
+    background: rgba(255, 249, 238, 0.07);
+  }
+
+  .nav-cta {
+    padding: 9px 16px;
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 780px) {
+    .nav-links {
+      display: none;
+    }
+
+    .nav-inner {
+      height: 62px;
+    }
+  }
+</style>

@@ -1,0 +1,519 @@
+---
+const pillars = [
+  {
+    num: '01',
+    title: 'Use the agents you already have.',
+    copy: 'Claude Code, Codex, Pi and more — keep the subscriptions and project folders you already use. Peno never routes your work through a cloud agent.',
+    visual: 'cli',
+  },
+  {
+    num: '02',
+    title: 'Close the window. Keep the session.',
+    copy: 'Start a long task and shut the window. Peno keeps your session running in the background, so the work is ready the moment you come back.',
+    visual: 'stay',
+  },
+  {
+    num: '03',
+    title: 'Leave the desk.',
+    copy: 'Pair your phone once to follow live sessions, send prompts or photos, and approve changes from wherever you are.',
+    visual: 'phone',
+  },
+];
+---
+
+<section class="pillars section-light" id="why">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="eyebrow">Why Peno</span>
+        <h2>Built for the way you <em>already</em> work.</h2>
+      </div>
+      <p class="lead">
+        No new account, no credit card, no switching costs. Peno fits around the tools, folders
+        and plans you already use.
+      </p>
+    </div>
+
+    <div class="pillar-grid">
+      {pillars.map((pillar, index) => (
+        <article class="pillar" data-reveal style={`--reveal-delay: ${index * 0.08}s`}>
+          {pillar.visual === 'cli' && (
+            <div class="visual">
+              <div class="term">
+                <div class="term-top">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="term-title">Your Mac — zsh</span>
+                </div>
+                <div class="term-body">
+                  <div><span class="prompt">$</span> claude <span class="tag">plan</span></div>
+                  <div><span class="prompt">$</span> codex <span class="tag">signed in</span></div>
+                  <div><span class="prompt">$</span> pi<span class="caret"></span></div>
+                </div>
+              </div>
+              <span class="visual-note">Your Mac · your plans</span>
+            </div>
+          )}
+
+          {pillar.visual === 'stay' && (
+            <div class="visual">
+              <div class="ghost-window">
+                <span class="ghost-title">Peno</span>
+                <span class="ghost-close">✕</span>
+              </div>
+              <div class="stay-card">
+                <span class="live-dot"><i></i></span>
+                <div>
+                  <strong>Background sessions</strong>
+                  <span>3 tasks still running</span>
+                </div>
+                <em>ACTIVE</em>
+              </div>
+              <span class="visual-note">Window closed · work continues</span>
+            </div>
+          )}
+
+          {pillar.visual === 'phone' && (
+            <div class="visual">
+              <div class="mini-phone">
+                <span class="mini-notch"></span>
+                <div class="mini-line"></div>
+                <div class="mini-line short"></div>
+                <div class="mini-approval">Approve?</div>
+              </div>
+              <div class="remote-chips">
+                <span class="rchip"><i></i>Paired · encrypted</span>
+                <span class="rchip hot">✓ Allowed once</span>
+                <span class="rchip dim">2 prompts queued</span>
+              </div>
+              <span class="visual-note">Works on Wi-Fi or anywhere</span>
+            </div>
+          )}
+
+          <div class="pillar-body">
+            <span class="num">{pillar.num}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.copy}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars {
+    position: relative;
+    padding: 104px 0 110px;
+    background:
+      radial-gradient(700px 420px at 12% 0%, rgba(254, 128, 6, 0.06), transparent 70%),
+      var(--paper);
+  }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    border: 1px solid var(--line-light);
+    border-radius: 22px;
+    background: var(--paper-bright);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .pillar:hover {
+    transform: translateY(-4px);
+    border-color: rgba(254, 128, 6, 0.32);
+    box-shadow: 0 26px 52px -34px rgba(51, 47, 43, 0.42);
+  }
+
+  /* ---------- visuals ---------- */
+  .visual {
+    position: relative;
+    height: 170px;
+    overflow: hidden;
+    border-radius: 15px;
+    background:
+      radial-gradient(300px 180px at 82% 18%, rgba(254, 128, 6, 0.22), transparent 70%),
+      #26221f;
+    color: var(--cream);
+  }
+
+  .visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 249, 238, 0.14) 1px, transparent 1.1px);
+    background-size: 20px 20px;
+    mask-image: linear-gradient(135deg, transparent 40%, #000);
+    -webkit-mask-image: linear-gradient(135deg, transparent 40%, #000);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .visual-note {
+    position: absolute;
+    left: 15px;
+    bottom: 11px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 8.8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.4);
+  }
+
+  /* cli terminal */
+  .term {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid rgba(255, 249, 238, 0.12);
+    border-radius: 10px;
+    background: rgba(30, 27, 24, 0.88);
+    font-family: var(--font-mono);
+    font-size: 9.2px;
+  }
+
+  .term-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border-bottom: 1px solid rgba(255, 249, 238, 0.07);
+    background: rgba(255, 249, 238, 0.03);
+  }
+
+  .dots {
+    display: flex;
+    gap: 3px;
+  }
+
+  .dots i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 249, 238, 0.22);
+  }
+
+  .term-title {
+    font-size: 7.6px;
+    color: rgba(255, 249, 238, 0.35);
+  }
+
+  .term-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 10px 9px;
+    color: #ece4d7;
+    line-height: 1.35;
+  }
+
+  .prompt {
+    margin-right: 4px;
+    color: var(--orange);
+  }
+
+  .tag {
+    margin-left: 5px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(255, 249, 238, 0.08);
+    font-size: 7.2px;
+    color: rgba(255, 249, 238, 0.45);
+  }
+
+  .caret {
+    display: inline-block;
+    width: 5px;
+    height: 9px;
+    margin-left: 2px;
+    vertical-align: -1px;
+    background: var(--orange);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* background session card */
+  .ghost-window {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    right: 16px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    border: 1px dashed rgba(255, 249, 238, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 249, 238, 0.03);
+    color: rgba(255, 249, 238, 0.35);
+  }
+
+  .ghost-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .ghost-close {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    background: rgba(255, 249, 238, 0.08);
+    font-size: 7px;
+  }
+
+  .stay-card {
+    position: absolute;
+    top: 64px;
+    left: 16px;
+    right: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 11px;
+    border: 1px solid rgba(254, 128, 6, 0.34);
+    border-radius: 11px;
+    background: rgba(34, 30, 27, 0.94);
+    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9);
+  }
+
+  .live-dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: rgba(254, 128, 6, 0.16);
+  }
+
+  .live-dot i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 12px rgba(254, 128, 6, 0.9);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .stay-card div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .stay-card strong {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .stay-card > div span {
+    display: block;
+    font-size: 8.4px;
+    color: rgba(255, 249, 238, 0.5);
+    line-height: 1.4;
+  }
+
+  .stay-card em {
+    font-family: var(--font-mono);
+    font-size: 7.2px;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+  }
+
+  /* phone */
+  .mini-phone {
+    position: absolute;
+    top: 16px;
+    left: 22px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 62px;
+    height: 112px;
+    padding: 13px 7px 8px;
+    border: 1.5px solid rgba(255, 249, 238, 0.28);
+    border-radius: 14px;
+    background: rgba(255, 251, 243, 0.92);
+  }
+
+  .mini-notch {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 18px;
+    height: 4px;
+    border-radius: 99px;
+    background: #26221f;
+    transform: translateX(-50%);
+  }
+
+  .mini-line {
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(51, 47, 43, 0.16);
+    width: 90%;
+  }
+
+  .mini-line.short {
+    width: 62%;
+  }
+
+  .mini-approval {
+    margin-top: auto;
+    padding: 4px 5px;
+    border-radius: 5px;
+    background: var(--orange);
+    color: #2b1a08;
+    font-size: 7.2px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .remote-chips {
+    position: absolute;
+    top: 28px;
+    left: 100px;
+    right: 14px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .rchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 5px 8px;
+    border: 1px solid rgba(255, 249, 238, 0.14);
+    border-radius: 7px;
+    background: rgba(255, 249, 238, 0.06);
+    font-size: 8.2px;
+    color: rgba(255, 249, 238, 0.78);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rchip i {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #7fc087;
+  }
+
+  .rchip.hot {
+    border-color: rgba(254, 128, 6, 0.42);
+    background: rgba(254, 128, 6, 0.15);
+    color: #ffd7aa;
+  }
+
+  .rchip.dim {
+    color: rgba(255, 249, 238, 0.5);
+  }
+
+  /* ---------- card copy ---------- */
+  .pillar-body {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 8px 10px;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--orange-ink);
+  }
+
+  .pillar h3 {
+    margin: 11px 0 10px;
+    max-width: 15ch;
+    font-family: var(--font-serif);
+    font-size: 29px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .pillar p {
+    font-size: 14.5px;
+    line-height: 1.66;
+    color: var(--muted-light);
+  }
+
+  @keyframes blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.88);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .pillars {
+      padding: 80px 0;
+    }
+
+    .pillar-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .pillar h3 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pillars {
+      padding: 68px 0;
+    }
+
+    .pillar {
+      padding: 14px;
+    }
+
+    .visual {
+      height: 162px;
+    }
+  }
+</style>

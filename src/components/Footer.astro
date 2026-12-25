@@ -1,0 +1,149 @@
+---
+import Logo from './Logo.astro';
+import { RELEASES_URL } from '../consts';
+
+const agents = [
+  'Claude Code',
+  'Pi',
+  'Codex',
+  'Qoder',
+  'CodeBuddy',
+  'Antigravity',
+  'Command Code',
+  'OpenCode',
+  'DeepSeek Harness',
+  'fx',
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Logo size={34} />
+        <p>
+          A local AI coding workspace for macOS. Bring your own agents and pick up where you left
+          off — at your desk or on your phone.
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer">
+        <span class="col-label">Product</span>
+        <a href="#why">Why Peno</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#mobile">Mobile</a>
+        <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">Download</a>
+      </nav>
+
+      <div class="footer-col">
+        <span class="col-label">Supported agents</span>
+        <ul class="agent-list">
+          {agents.map((agent) => <li>{agent}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Peno. Private by design.</span>
+      <span>macOS · English / 简体中文</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 64px 0 26px;
+    background: #171412;
+    color: var(--cream);
+    border-top: 1px solid rgba(255, 249, 238, 0.06);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.25fr 0.7fr 1.05fr;
+    gap: 48px;
+  }
+
+  .footer-brand p {
+    margin-top: 16px;
+    max-width: 34ch;
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: rgba(255, 249, 238, 0.52);
+  }
+
+  .col-label {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.38);
+  }
+
+  .footer-col a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    color: rgba(255, 249, 238, 0.62);
+    transition: color 0.2s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--cream);
+  }
+
+  .agent-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 14px;
+  }
+
+  .agent-list li {
+    font-size: 12.5px;
+    color: rgba(255, 249, 238, 0.62);
+    white-space: nowrap;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 249, 238, 0.08);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 249, 238, 0.34);
+  }
+
+  @media (max-width: 900px) {
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer {
+      padding: 52px 0 22px;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .agent-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

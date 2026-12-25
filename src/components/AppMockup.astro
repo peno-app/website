@@ -1,0 +1,860 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="mock" aria-hidden="true">
+  <div class="window">
+    <div class="titlebar">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span class="window-title">Peno <b>/</b> ~/Projects/acme-web</span>
+      <span class="settings-chip">Settings</span>
+    </div>
+
+    <div class="app">
+      <aside class="side">
+        <div class="side-head">
+          <span>Workspaces</span>
+          <span class="open">＋ Open folder</span>
+        </div>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          Search workspaces or sessions…
+        </div>
+
+        <div class="ws">
+          <div class="ws-row">
+            <span class="ws-logo">a</span>
+            <div class="ws-meta">
+              <strong>acme-web</strong>
+              <small>~/Projects/acme-web · main</small>
+            </div>
+            <span class="count">1</span>
+          </div>
+          <div class="session current"><i class="ring"></i>Add checkout error states</div>
+          <div class="session"><i class="ring"></i>Polish the pricing page</div>
+        </div>
+
+        <div class="ws">
+          <div class="ws-row">
+            <span class="ws-logo alt">d</span>
+            <div class="ws-meta">
+              <strong>docs-site</strong>
+              <small>~/Documents/docs-site · main</small>
+            </div>
+            <span class="count">1</span>
+          </div>
+          <div class="session"><i class="ring"></i>Update API examples</div>
+        </div>
+
+        <div class="new-session">＋ New session</div>
+      </aside>
+
+      <main class="chat">
+        <div class="chat-head">
+          <div class="chat-title">
+            <strong>Add checkout error states</strong>
+            <span class="sub">acme-web</span>
+          </div>
+          <div class="chat-status">
+            <span class="agent-chip">Claude Code</span>
+            <span class="running"><i></i> Running</span>
+          </div>
+        </div>
+
+        <div class="chat-body">
+          <div class="msg-user">
+            Add friendly error messages to the checkout form.
+          </div>
+
+          <div class="thinking">
+            <span class="spinner"></span>
+            Thinking <em>1.4s</em>
+          </div>
+
+          <div class="tool">
+            <span class="tool-icon">›_</span>
+            <span class="tool-name">Read</span>
+            <span class="tool-path">src/components/checkout-form.tsx</span>
+            <span class="tool-ok">128 lines</span>
+          </div>
+
+          <div class="reply">
+            <p>
+              I'll add clear validation messages for each field and a retry banner when a payment
+              fails.
+            </p>
+            <ul>
+              <li>Inline errors for card and address fields</li>
+              <li>Retry banner when a payment fails</li>
+              <li>Keyboard and screen-reader friendly</li>
+            </ul>
+
+            <div class="code">
+              <div class="code-head">
+                <span>checkout-form.tsx</span>
+                <span>TSX</span>
+              </div>
+              <div class="code-body">
+                <div><span class="ln">1</span><span class="k">export function</span> <span class="ty">FieldError</span>(&#123; message &#125;) &#123;</div>
+                <div><span class="ln">2</span>&nbsp;&nbsp;<span class="k">if</span> (!message) <span class="k">return</span> null;</div>
+                <div><span class="ln">3</span>&nbsp;&nbsp;<span class="k">return</span> &lt;p role=<span class="s">"alert"</span>&gt;&#123;message&#125;&lt;/p&gt;;</div>
+                <div><span class="ln">4</span>&#125;<span class="caret"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="comp-input">
+            Message Claude Code…
+            <span class="hint">Enter to send</span>
+          </div>
+          <div class="comp-row">
+            <span class="clip">
+              <Icon name="paperclip" size={10} />
+            </span>
+            <span class="chip">Model: default</span>
+            <span class="chip">Effort: default ▾</span>
+            <span class="send">Send ↑</span>
+          </div>
+          <div class="comp-foot">
+            <span>⑂ main</span>
+            <span class="metrics">
+              <i class="dot-ok"></i>
+              218 tok · 42 tok/s · 12% ctx
+            </span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="float float-a">
+    <span class="pulse"><i></i></span>
+    <div>
+      <strong>Sessions still running</strong>
+      <span>3 active · 1 waiting for you</span>
+    </div>
+  </div>
+
+  <div class="float float-b">
+    <span class="check"><Icon name="check" size={11} /></span>
+    <div>
+      <strong>Approval sent to phone</strong>
+      <span>Allow once · Deny</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mock {
+    position: relative;
+    width: 100%;
+  }
+
+  .mock::before {
+    content: '';
+    position: absolute;
+    inset: -14% -12% -20% -14%;
+    z-index: 0;
+    background: radial-gradient(closest-side, rgba(254, 128, 6, 0.36), rgba(254, 128, 6, 0.11) 48%, transparent 78%);
+    filter: blur(34px);
+    pointer-events: none;
+  }
+
+  .window {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border: 1px solid rgba(51, 47, 43, 0.16);
+    border-radius: 17px;
+    background: #fbf7f0;
+    color: var(--ink);
+    box-shadow:
+      0 60px 110px -36px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(255, 249, 238, 0.07),
+      0 34px 90px -32px rgba(254, 128, 6, 0.35);
+  }
+
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 32px;
+    padding: 0 11px;
+    background: #f2ece2;
+    border-bottom: 1px solid rgba(51, 47, 43, 0.08);
+  }
+
+  .lights {
+    display: flex;
+    gap: 5px;
+  }
+
+  .lights i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d6cec2;
+  }
+
+  .lights i:nth-child(1) {
+    background: #ff6a5b;
+  }
+
+  .lights i:nth-child(2) {
+    background: #ffbe3b;
+  }
+
+  .lights i:nth-child(3) {
+    background: #3acb61;
+  }
+
+  .window-title {
+    flex: 1;
+    overflow: hidden;
+    font-size: 9.5px;
+    color: #8a8076;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .window-title b {
+    font-weight: 400;
+    opacity: 0.45;
+  }
+
+  .settings-chip {
+    padding: 2px 7px;
+    border: 1px solid rgba(51, 47, 43, 0.14);
+    border-radius: 6px;
+    background: #fbf7f0;
+    font-size: 8.5px;
+    color: #6f665c;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 166px minmax(0, 1fr);
+    height: 396px;
+  }
+
+  /* ---------- sidebar ---------- */
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 7px;
+    background: #f1ebe1;
+    border-right: 1px solid rgba(51, 47, 43, 0.09);
+    overflow: hidden;
+  }
+
+  .side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1px 3px;
+    font-size: 9px;
+    font-weight: 600;
+    color: #6f665c;
+    letter-spacing: 0.01em;
+  }
+
+  .side-head .open {
+    font-weight: 400;
+    color: #968c82;
+    font-size: 8.2px;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 7px;
+    border: 1px solid rgba(51, 47, 43, 0.08);
+    border-radius: 7px;
+    background: rgba(255, 251, 243, 0.75);
+    font-size: 8.5px;
+    color: #a1968b;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .search svg {
+    flex-shrink: 0;
+    color: #a1968b;
+  }
+
+  .ws {
+    padding: 4px 3px 2px;
+    border-radius: 9px;
+  }
+
+  .ws-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 2px;
+  }
+
+  .ws-logo {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: #332f2b;
+    color: var(--cream);
+    font-family: var(--font-serif);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .ws-logo.alt {
+    background: linear-gradient(145deg, #ffe1bd, #fe8006);
+    color: #3b2509;
+  }
+
+  .ws-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .ws-meta strong {
+    display: block;
+    font-size: 9.8px;
+    font-weight: 600;
+    color: #3b3530;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ws-meta small {
+    display: block;
+    font-size: 7.6px;
+    color: #998f85;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .count {
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    color: #a1968b;
+  }
+
+  .session {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 1px 0 0 10px;
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 8.6px;
+    color: #7c7369;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .session.current {
+    border-color: rgba(51, 47, 43, 0.1);
+    background: #fffbf3;
+    color: #3b3530;
+    font-weight: 500;
+    box-shadow: 0 2px 6px -3px rgba(51, 47, 43, 0.18);
+  }
+
+  .ring {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border: 1px solid #b2a89e;
+    border-radius: 50%;
+  }
+
+  .session.current .ring {
+    border-color: var(--orange);
+  }
+
+  .new-session {
+    margin-top: auto;
+    padding: 6px 8px;
+    border: 1px solid rgba(51, 47, 43, 0.13);
+    border-radius: 8px;
+    background: rgba(255, 251, 243, 0.5);
+    font-size: 8.6px;
+    color: #7c7369;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* ---------- chat ---------- */
+  .chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fbf7f0;
+  }
+
+  .chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(51, 47, 43, 0.08);
+  }
+
+  .chat-title strong {
+    display: block;
+    font-size: 10.6px;
+    font-weight: 600;
+    color: #3b3530;
+    line-height: 1.35;
+  }
+
+  .chat-title .sub {
+    display: block;
+    font-size: 8px;
+    color: #998f85;
+  }
+
+  .chat-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .agent-chip {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(254, 128, 6, 0.13);
+    color: #a95400;
+    font-size: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .running {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 8.4px;
+    color: #7c7369;
+    white-space: nowrap;
+  }
+
+  .running i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 3px rgba(254, 128, 6, 0.16);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .chat-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 12px 6px;
+    overflow: hidden;
+  }
+
+  .msg-user {
+    align-self: flex-end;
+    max-width: 86%;
+    padding: 6px 9px;
+    border-radius: 9px 9px 3px 9px;
+    background: rgba(51, 47, 43, 0.065);
+    font-size: 9px;
+    line-height: 1.5;
+    color: #4d463f;
+  }
+
+  code {
+    padding: 1px 3px;
+    border-radius: 4px;
+    background: rgba(51, 47, 43, 0.075);
+    font-family: var(--font-mono);
+    font-size: 8.2px;
+    color: #51483f;
+  }
+
+  .thinking {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 7.8px;
+    color: #9a9086;
+  }
+
+  .thinking em {
+    font-style: normal;
+    opacity: 0.75;
+  }
+
+  .spinner {
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid rgba(254, 128, 6, 0.3);
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin 1.1s linear infinite;
+  }
+
+  .tool {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid rgba(51, 47, 43, 0.1);
+    border-radius: 8px;
+    background: #fffbf3;
+    font-size: 8.4px;
+    box-shadow: 0 4px 10px -7px rgba(51, 47, 43, 0.22);
+  }
+
+  .tool-icon {
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    color: var(--orange-ink);
+  }
+
+  .tool-name {
+    font-weight: 600;
+    color: #3b3530;
+  }
+
+  .tool-path {
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 7.6px;
+    color: #8a8076;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tool-ok {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 7.4px;
+    color: #6e9470;
+    white-space: nowrap;
+  }
+
+  .reply p {
+    font-size: 9.2px;
+    line-height: 1.55;
+    color: #4d463f;
+  }
+
+  .reply ul {
+    margin: 5px 0 0;
+    padding-left: 12px;
+    list-style: disc;
+  }
+
+  .reply li {
+    font-size: 8.7px;
+    line-height: 1.6;
+    color: #6a6158;
+  }
+
+  .code {
+    margin-top: 7px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #26221f;
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(255, 249, 238, 0.07);
+    background: #1e1b18;
+    font-family: var(--font-mono);
+    font-size: 7.2px;
+    color: rgba(255, 249, 238, 0.42);
+  }
+
+  .code-body {
+    padding: 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 7.8px;
+    line-height: 1.7;
+    color: #ece4d7;
+  }
+
+  .ln {
+    display: inline-block;
+    width: 11px;
+    color: rgba(255, 249, 238, 0.24);
+    user-select: none;
+  }
+
+  .k {
+    color: #ff9a2e;
+  }
+
+  .ty {
+    color: #e6d3a8;
+  }
+
+  .s {
+    color: #e8c98f;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 4px;
+    height: 8px;
+    margin-left: 2px;
+    vertical-align: -1px;
+    background: var(--orange);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .composer {
+    margin: 0 10px 9px;
+    padding: 7px 8px 5px;
+    border: 1px solid rgba(51, 47, 43, 0.13);
+    border-radius: 11px;
+    background: #fffbf3;
+    box-shadow: 0 10px 24px -14px rgba(51, 47, 43, 0.3);
+  }
+
+  .comp-input {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 8.8px;
+    color: #9a9086;
+  }
+
+  .comp-input .hint {
+    font-size: 7.4px;
+    color: #b3a99e;
+    white-space: nowrap;
+  }
+
+  .comp-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .clip {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: #8a8076;
+  }
+
+  .chip {
+    padding: 2px 5px;
+    border: 1px solid rgba(51, 47, 43, 0.11);
+    border-radius: 5px;
+    background: #f8f3ea;
+    font-size: 7.7px;
+    color: #6f665c;
+    white-space: nowrap;
+  }
+
+  .send {
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--orange);
+    color: #2b1a08;
+    font-size: 7.8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .comp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(51, 47, 43, 0.07);
+    font-family: var(--font-mono);
+    font-size: 7px;
+    color: #a1968b;
+  }
+
+  .metrics {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dot-ok {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #6e9470;
+  }
+
+  /* ---------- floating cards ---------- */
+  .float {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid rgba(255, 249, 238, 0.14);
+    border-radius: 12px;
+    background: rgba(38, 34, 31, 0.88);
+    color: var(--cream);
+    box-shadow: 0 20px 42px -18px rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .float strong {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .float > div span {
+    display: block;
+    font-size: 8.4px;
+    color: rgba(255, 249, 238, 0.55);
+    white-space: nowrap;
+  }
+
+  .float-a {
+    top: -20px;
+    right: -22px;
+    animation: drift 7s ease-in-out infinite;
+  }
+
+  .float-b {
+    bottom: -22px;
+    left: -24px;
+    animation: drift 8s ease-in-out infinite reverse;
+  }
+
+  .pulse {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: rgba(254, 128, 6, 0.16);
+  }
+
+  .pulse i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 12px rgba(254, 128, 6, 0.9);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .float .check {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: rgba(254, 128, 6, 0.16);
+    color: var(--orange);
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.88);
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .app {
+      height: 380px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .app {
+      grid-template-columns: 138px minmax(0, 1fr);
+      height: 408px;
+    }
+
+    .reply ul {
+      display: none;
+    }
+
+    .code-body div:nth-child(5) {
+      display: none;
+    }
+
+    .float-a {
+      top: -16px;
+      right: -6px;
+    }
+
+    .float-b {
+      display: none;
+    }
+  }
+</style>

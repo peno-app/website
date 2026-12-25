@@ -1,0 +1,439 @@
+---
+import Icon from './Icon.astro';
+
+const specs = [
+  {
+    icon: 'folder',
+    title: 'Your folders, in place',
+    copy: 'Projects open straight from your Mac. Nothing is copied into the cloud and nothing is uploaded to a hosted AI service.',
+  },
+  {
+    icon: 'shield',
+    title: 'No account, no markup',
+    copy: "Keep the subscription you already pay for. Peno doesn't resell tokens, add usage fees or lock features behind a plan.",
+  },
+  {
+    icon: 'zap',
+    title: 'Native, not a browser tab',
+    copy: 'Peno is built specifically for macOS — quick to open, light on memory and at home on your desktop.',
+  },
+];
+---
+
+<section class="privacy section-light" id="privacy">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <span class="eyebrow">Private by design</span>
+        <h2>Your code stays <em>yours.</em></h2>
+      </div>
+      <p class="lead">
+        Peno works on your Mac with the accounts and plans you already have. There's no Peno
+        account, no cloud workspace and no middleman between you and your agents.
+      </p>
+    </div>
+
+    <div class="trust-panel" data-reveal>
+      <div class="tp-grid">
+        <div class="tp-zone">
+          <span class="tp-label">On your Mac</span>
+
+          <div class="tp-item">
+            <span class="tp-ic"><Icon name="folder" /></span>
+            <div>
+              <strong>Your folders</strong>
+              <span>Projects open in place, right on your disk.</span>
+            </div>
+          </div>
+
+          <div class="tp-item hot">
+            <span class="tp-ic"><Icon name="sparkle" /></span>
+            <div>
+              <strong>Your agents</strong>
+              <span>Claude Code · Codex · Pi · Qoder · more</span>
+            </div>
+            <em>YOUR PLANS</em>
+          </div>
+
+          <div class="tp-item">
+            <span class="tp-ic"><Icon name="chat" /></span>
+            <div>
+              <strong>Your sessions</strong>
+              <span>Chats, drafts and approvals stay with you.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tp-side">
+          <span class="tp-label">On your phone</span>
+
+          <div class="tp-remote">
+            <div class="tp-remote-head">
+              <span class="tp-ic hot"><Icon name="phone" /></span>
+              <div>
+                <strong>Private remote control</strong>
+                <span>Watch, prompt and approve on the go.</span>
+              </div>
+            </div>
+
+            <ul class="tp-points">
+              <li><Icon name="lock" size={13} /> End-to-end encrypted</li>
+              <li><Icon name="check" size={13} /> Pair once with a QR code</li>
+              <li><Icon name="check" size={13} /> Share only the sessions you choose</li>
+            </ul>
+
+            <div class="tp-badge"><i></i> No account needed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp-footer">
+        <span>Your Mac, not our cloud</span>
+        <span>No sign-up</span>
+        <span>No token markup</span>
+      </div>
+    </div>
+
+    <div class="specs">
+      {specs.map((spec, index) => (
+        <article class="spec" data-reveal style={`--reveal-delay: ${index * 0.07}s`}>
+          <span class="spec-icon"><Icon name={spec.icon} size={17} /></span>
+          <h3>{spec.title}</h3>
+          <p>{spec.copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .privacy {
+    position: relative;
+    padding: 104px 0 108px;
+    background:
+      radial-gradient(720px 420px at 90% 6%, rgba(254, 128, 6, 0.07), transparent 70%),
+      var(--paper);
+    border-top: 1px solid var(--line-light);
+  }
+
+  /* ---------- trust panel ---------- */
+  .trust-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 34px 24px;
+    border-radius: 26px;
+    background: #1e1b18;
+    color: var(--cream);
+    box-shadow:
+      0 40px 80px -44px rgba(51, 47, 43, 0.65),
+      0 0 0 1px rgba(255, 249, 238, 0.05);
+  }
+
+  .trust-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(440px 320px at 82% 34%, rgba(254, 128, 6, 0.16), transparent 72%),
+      radial-gradient(380px 280px at 14% 16%, rgba(255, 249, 238, 0.06), transparent 72%);
+    pointer-events: none;
+  }
+
+  .trust-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 249, 238, 0.13) 1px, transparent 1.1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(760px 520px at 70% 40%, #000, transparent 78%);
+    -webkit-mask-image: radial-gradient(760px 520px at 70% 40%, #000, transparent 78%);
+    opacity: 0.34;
+    pointer-events: none;
+  }
+
+  .tp-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 44px;
+  }
+
+  .tp-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tp-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.45);
+  }
+
+  .tp-label::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .tp-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid rgba(255, 249, 238, 0.12);
+    border-radius: 15px;
+    background: rgba(255, 249, 238, 0.045);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .tp-item > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tp-ic {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(255, 249, 238, 0.07);
+    color: rgba(255, 249, 238, 0.75);
+  }
+
+  .tp-item.hot .tp-ic,
+  .tp-ic.hot {
+    background: rgba(254, 128, 6, 0.16);
+    color: var(--orange);
+  }
+
+  .tp-item.hot {
+    border-color: rgba(254, 128, 6, 0.42);
+    background: linear-gradient(180deg, rgba(254, 128, 6, 0.13), rgba(254, 128, 6, 0.03));
+    box-shadow:
+      0 0 0 4px rgba(254, 128, 6, 0.06),
+      0 22px 44px -26px rgba(254, 128, 6, 0.4);
+  }
+
+  .tp-item strong,
+  .tp-remote-head strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .tp-item > div span,
+  .tp-remote-head > div span {
+    display: block;
+    margin-top: 1px;
+    font-size: 11.2px;
+    line-height: 1.45;
+    color: rgba(255, 249, 238, 0.5);
+  }
+
+  .tp-item em {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+  }
+
+  /* phone side */
+  .tp-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding-left: 40px;
+    border-left: 1px dashed rgba(255, 249, 238, 0.14);
+  }
+
+  .tp-remote {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid rgba(255, 249, 238, 0.12);
+    border-radius: 16px;
+    background: rgba(255, 249, 238, 0.045);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .tp-remote-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .tp-points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 249, 238, 0.08);
+  }
+
+  .tp-points li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255, 249, 238, 0.68);
+  }
+
+  .tp-points li :global(svg) {
+    flex-shrink: 0;
+    color: var(--orange);
+  }
+
+  .tp-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    padding: 4px 9px;
+    border: 1px solid rgba(255, 249, 238, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 249, 238, 0.04);
+    font-family: var(--font-mono);
+    font-size: 8.8px;
+    color: rgba(255, 249, 238, 0.6);
+  }
+
+  .tp-badge i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7fc087;
+    box-shadow: 0 0 8px rgba(127, 192, 135, 0.6);
+  }
+
+  .tp-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 249, 238, 0.09);
+  }
+
+  .tp-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 249, 238, 0.4);
+  }
+
+  .tp-footer span::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--orange);
+    opacity: 0.8;
+  }
+
+  /* ---------- spec cards ---------- */
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .spec {
+    padding: 22px;
+    border: 1px solid var(--line-light);
+    border-radius: 18px;
+    background: var(--paper-bright);
+  }
+
+  .spec-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(254, 128, 6, 0.12);
+    color: var(--orange-ink);
+  }
+
+  .spec h3 {
+    margin: 14px 0 7px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .spec p {
+    font-size: 13.6px;
+    line-height: 1.65;
+    color: var(--muted-light);
+  }
+
+  @media (max-width: 960px) {
+    .privacy {
+      padding: 80px 0;
+    }
+
+    .trust-panel {
+      padding: 26px 24px 20px;
+    }
+
+    .tp-grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .tp-side {
+      padding-left: 0;
+      padding-top: 26px;
+      border-left: none;
+      border-top: 1px dashed rgba(255, 249, 238, 0.14);
+    }
+
+    .specs {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .privacy {
+      padding: 68px 0;
+    }
+
+    .trust-panel {
+      padding: 20px 16px 16px;
+      border-radius: 20px;
+    }
+
+    .tp-item {
+      padding: 12px;
+    }
+
+    .tp-item em {
+      display: none;
+    }
+  }
+</style>

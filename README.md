@@ -1,46 +1,52 @@
-# Astro Starter Kit: Basics
+# Peno Website
 
-```sh
-bun create astro@latest -- --template basics
-```
+Official website for [Peno](../peno) — an AI coding workspace for macOS that puts Claude Code,
+Codex, Pi and more in one app, with sessions that keep running after you close the window and
+remote control from your phone.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with Astro 7 as a static single-page site. No UI or CSS framework — the design uses the
+Peno logo palette: warm charcoal `#332F2B`, cream `#FFF9EE`, and orange `#FE8006`, with
+Instrument Serif, Geist and Geist Mono.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+Run from this directory:
+
+| Command                     | Action                                     |
+| :-------------------------- | :----------------------------------------- |
+| `bun install`               | Install dependencies                       |
+| `bun dev`                   | Start the dev server at `localhost:4321`  |
+| `astro dev --background`    | Start the dev server in background mode    |
+| `astro dev status` / `stop` | Inspect or stop the background dev server  |
+| `bun build`                 | Build the production site to `./dist/`     |
+| `bun preview`               | Preview the production build locally       |
+
+## Structure
 
 ```text
 /
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+│   └── logo.png                 # Peno app icon / favicon
+├── src/
+│   ├── consts.ts                # Shared links (GitHub Releases download URL)
+│   ├── components/
+│   │   ├── Nav.astro
+│   │   ├── Hero.astro           # Hero copy + agent marquee
+│   │   ├── AppMockup.astro      # CSS-built desktop workspace mockup
+│   │   ├── Pillars.astro        # Three product promises
+│   │   ├── FeatureBento.astro   # Feature grid with mini product UIs
+│   │   ├── Privacy.astro        # User-facing privacy and trust section
+│   │   ├── MobileSection.astro  # Mobile remote control + phone mockup
+│   │   ├── Download.astro       # Download steps, release card and roadmap
+│   │   ├── Footer.astro
+│   │   ├── Logo.astro
+│   │   └── Icon.astro
+│   ├── layouts/Layout.astro     # Head, fonts, scroll reveal script
+│   ├── pages/index.astro        # Page composition
+│   └── styles/global.css        # Brand tokens, buttons, shared layout
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The site speaks to end users, not Peno contributors: keep copy focused on outcomes and avoid
+internal architecture terms. All download buttons point to
+`https://github.com/peno-app/peno/releases` via `RELEASES_URL` in `src/consts.ts`.

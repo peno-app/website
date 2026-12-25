@@ -1,0 +1,400 @@
+---
+import AppMockup from './AppMockup.astro';
+import { RELEASES_URL } from '../consts';
+
+const agents = [
+  'Claude Code',
+  'Pi',
+  'Codex',
+  'Qoder',
+  'CodeBuddy',
+  'Antigravity',
+  'Command Code',
+  'OpenCode',
+  'DeepSeek Harness',
+  'fx',
+];
+---
+
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="pill" data-reveal>
+          <i></i>
+          AI coding workspace · macOS
+        </span>
+        <h1 data-reveal style="--reveal-delay: .06s">
+          All your agents.<br />
+          <em>One native workspace.</em>
+        </h1>
+        <p class="hero-lead" data-reveal style="--reveal-delay: .12s">
+          Peno brings Claude Code, Codex, Pi and seven more AI coding agents into one beautiful
+          macOS app. Chat, approve changes and keep every session running — with the plans you
+          already use.
+        </p>
+        <div class="hero-actions" data-reveal style="--reveal-delay: .18s">
+          <a
+            class="btn btn-primary"
+            href={RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download for macOS <span class="arrow">→</span>
+          </a>
+          <a class="btn btn-ghost" href="#features">See what's inside</a>
+        </div>
+        <ul class="hero-meta" data-reveal style="--reveal-delay: .24s">
+          <li>Native macOS app</li>
+          <li>Use your existing plans</li>
+          <li>Private by design</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" data-reveal style="--reveal-delay: .14s">
+        <AppMockup />
+      </div>
+    </div>
+  </div>
+
+  <div class="agents" id="agents">
+    <div class="container agents-inner">
+      <span class="agents-label">Works with the agents you already use</span>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            {agents.map((agent) => (
+              <span class="agent-pill">
+                <i></i>
+                <b>{agent}</b>
+              </span>
+            ))}
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            {agents.map((agent) => (
+              <span class="agent-pill">
+                <i></i>
+                <b>{agent}</b>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 138px 0 0;
+    background: var(--ink-deep);
+    color: var(--cream);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(760px 560px at 82% 30%, rgba(254, 128, 6, 0.17), transparent 68%),
+      radial-gradient(560px 460px at 2% 82%, rgba(254, 128, 6, 0.1), transparent 70%),
+      radial-gradient(900px 540px at 50% -20%, rgba(255, 249, 238, 0.07), transparent 72%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(255, 249, 238, 0.16) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(780px 580px at 78% 34%, #000, transparent 78%);
+    -webkit-mask-image: radial-gradient(780px 580px at 78% 34%, #000, transparent 78%);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 44px;
+    align-items: center;
+    padding-bottom: 68px;
+  }
+
+  .hero-copy {
+    max-width: 540px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px;
+    border: 1px solid rgba(255, 249, 238, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 249, 238, 0.045);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: rgba(255, 249, 238, 0.8);
+  }
+
+  .pill i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 4px rgba(254, 128, 6, 0.16);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  h1 {
+    margin-top: 26px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 4.4vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  h1 em {
+    color: var(--orange);
+    font-style: italic;
+  }
+
+  .hero-lead {
+    margin-top: 22px;
+    max-width: 47ch;
+    font-size: 16.5px;
+    line-height: 1.66;
+    color: rgba(255, 249, 238, 0.62);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.44);
+  }
+
+  .hero-meta li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .hero-meta li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .hero-stage {
+    width: 100%;
+    transform: rotate(0.7deg);
+    transform-origin: center;
+  }
+
+  /* ---------- agent marquee ---------- */
+  .agents {
+    position: relative;
+    border-top: 1px solid rgba(255, 249, 238, 0.08);
+    border-bottom: 1px solid rgba(255, 249, 238, 0.08);
+    background: rgba(255, 249, 238, 0.025);
+  }
+
+  .agents-inner {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .agents-label {
+    flex-shrink: 0;
+    max-width: 158px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.42);
+  }
+
+  .marquee {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-group {
+    display: flex;
+    gap: 9px;
+    padding-right: 9px;
+  }
+
+  .agent-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 249, 238, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 249, 238, 0.035);
+    white-space: nowrap;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .agent-pill:hover {
+    border-color: rgba(254, 128, 6, 0.5);
+    background: rgba(254, 128, 6, 0.08);
+  }
+
+  .agent-pill i {
+    width: 5px;
+    height: 5px;
+    border-radius: 1.5px;
+    background: var(--orange);
+    opacity: 0.85;
+  }
+
+  .agent-pill b {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 249, 238, 0.86);
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.86);
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .hero {
+      padding-top: 118px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 54px;
+      padding-bottom: 60px;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+    }
+
+    .hero-stage {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      transform: rotate(0.4deg);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding-top: 96px;
+    }
+
+    .hero-grid {
+      gap: 44px;
+      padding-bottom: 44px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 12vw, 3.4rem);
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+    }
+
+    .agents-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding-top: 15px;
+      padding-bottom: 15px;
+    }
+
+    .agents-label {
+      max-width: none;
+    }
+
+    .marquee {
+      width: 100%;
+      flex: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow: visible;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    .marquee-track {
+      width: auto;
+      animation: none;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+      padding-right: 0;
+    }
+
+    .marquee-group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>
