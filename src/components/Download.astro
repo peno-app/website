@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { REPO_URL, RELEASES_URL } from '../consts';
+import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
 
 const agents = [
   'Claude Code',
@@ -33,8 +33,8 @@ const roads = [
         <h2>Download, open a folder, <em>start coding.</em></h2>
       </div>
       <p class="lead">
-        Peno is free and open source for macOS. Use an agent you already have — if it's installed
-        and signed in, Peno will find it.
+        Peno is free and open source, with apps for macOS and Android. Use an agent you already
+        have — if it's installed and signed in, Peno will find it.
       </p>
     </div>
 
@@ -90,8 +90,8 @@ const roads = [
         <div class="dc-head">
           <img src="/logo.png" alt="" width="56" height="56" />
           <div>
-            <strong>Peno for macOS</strong>
-            <span>Free download · macOS</span>
+            <strong>Peno</strong>
+            <span>Free download · macOS & Android</span>
           </div>
         </div>
 
@@ -110,17 +110,30 @@ const roads = [
           </li>
         </ul>
 
-        <a
-          class="btn btn-primary dc-btn"
-          href={RELEASES_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download for macOS <span class="arrow">→</span>
-        </a>
+        <div class="dc-downloads">
+          <a
+            class="btn btn-primary dc-btn"
+            href={RELEASES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download for macOS <span class="arrow">→</span>
+          </a>
+          <a
+            class="btn btn-ghost dc-btn"
+            href={ANDROID_APK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download for Android <span class="arrow">→</span>
+          </a>
+          <button class="btn dc-btn dc-soon" type="button" disabled>
+            Download for iOS <span class="soon-tag">Coming soon</span>
+          </button>
+        </div>
 
         <p class="dc-note">
-          Downloads open on GitHub Releases. New versions are verified before they install.
+          Downloads come from GitHub Releases. New versions are verified before they install.
         </p>
 
         <a
@@ -335,10 +348,42 @@ const roads = [
     color: var(--orange);
   }
 
+  .dc-downloads {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .dc-btn {
     width: 100%;
     padding: 14px 20px;
     font-size: 15px;
+  }
+
+  .dc-soon {
+    border: 1px dashed rgba(255, 249, 238, 0.18);
+    background: rgba(255, 249, 238, 0.03);
+    color: rgba(255, 249, 238, 0.42);
+    cursor: not-allowed;
+  }
+
+  .dc-soon:disabled {
+    opacity: 1;
+  }
+
+  .dc-soon:hover {
+    transform: none;
+  }
+
+  .dc-soon .soon-tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 249, 238, 0.08);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.55);
   }
 
   .dc-note {

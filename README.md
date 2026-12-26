@@ -48,5 +48,5 @@ Run from this directory:
 ```
 
 The site speaks to end users, not Peno contributors: keep copy focused on outcomes and avoid
-internal architecture terms. The GitHub repository link is `REPO_URL` and all macOS download
-buttons point to `RELEASES_URL` in `src/consts.ts`.
+internal architecture terms. The GitHub repository link is `REPO_URL`, macOS download buttons
+point to `RELEASES_URL`, and the Android APK link is `ANDROID_APK_URL` in `src/consts.ts`.

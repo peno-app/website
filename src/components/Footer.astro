@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { REPO_URL, RELEASES_URL } from '../consts';
+import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
 
 const agents = [
   'Claude Code',
@@ -34,6 +34,7 @@ const agents = [
         <a href="#privacy">Privacy</a>
         <a href="#mobile">Mobile</a>
         <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">Download</a>
+        <a href={ANDROID_APK_URL} target="_blank" rel="noopener noreferrer">Android APK</a>
         <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
 

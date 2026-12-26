@@ -1,6 +1,6 @@
 ---
 import AppMockup from './AppMockup.astro';
-import { RELEASES_URL } from '../consts';
+import { ANDROID_APK_URL, RELEASES_URL } from '../consts';
 
 const agents = [
   'Claude Code',
@@ -42,7 +42,21 @@ const agents = [
           >
             Download for macOS <span class="arrow">→</span>
           </a>
-          <a class="btn btn-ghost" href="#features">See what's inside</a>
+          <a
+            class="btn btn-ghost"
+            href={ANDROID_APK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download for Android <span class="arrow">→</span>
+          </a>
+        </div>
+        <div class="hero-secondary" data-reveal style="--reveal-delay: .21s">
+          <button class="ios-soon" type="button" disabled>
+            Download for iOS
+            <span class="soon-tag">Coming soon</span>
+          </button>
+          <a class="hero-explore" href="#features">See what's inside <span class="arrow">→</span></a>
         </div>
         <ul class="hero-meta" data-reveal style="--reveal-delay: .24s">
           <li>Native macOS app</li>
@@ -183,11 +197,73 @@ const agents = [
     margin-top: 30px;
   }
 
+  .hero-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 16px;
+  }
+
+  .ios-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 8px 5px 12px;
+    border: 1px dashed rgba(255, 249, 238, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 249, 238, 0.03);
+    font-size: 12.5px;
+    color: rgba(255, 249, 238, 0.42);
+    cursor: not-allowed;
+  }
+
+  .ios-soon:disabled {
+    opacity: 1;
+  }
+
+  .soon-tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 249, 238, 0.08);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 249, 238, 0.55);
+  }
+
+  .hero-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(255, 249, 238, 0.22);
+    font-size: 13.5px;
+    color: rgba(255, 249, 238, 0.62);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .hero-explore:hover {
+    color: var(--cream);
+    border-color: rgba(255, 249, 238, 0.5);
+  }
+
+  .hero-explore .arrow {
+    transition: transform 0.25s ease;
+  }
+
+  .hero-explore:hover .arrow {
+    transform: translateX(3px);
+  }
+
   .hero-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 22px;
-    margin-top: 28px;
+    margin-top: 24px;
     font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.08em;
