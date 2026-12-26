@@ -6,7 +6,7 @@ remote control from your phone.
 
 Built with Astro 7 as a static single-page site. No UI or CSS framework — the design uses the
 Peno logo palette: warm charcoal `#332F2B`, cream `#FFF9EE`, and orange `#FE8006`, with
-Instrument Serif, Geist and Geist Mono.
+self-hosted Inter Tight (display), Inter (body) and JetBrains Mono (labels) in `public/fonts/`.
 
 ## Commands
 
