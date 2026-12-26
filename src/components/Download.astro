@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { RELEASES_URL } from '../consts';
+import { REPO_URL, RELEASES_URL } from '../consts';
 
 const agents = [
   'Claude Code',
@@ -33,8 +33,8 @@ const roads = [
         <h2>Download, open a folder, <em>start coding.</em></h2>
       </div>
       <p class="lead">
-        Peno is free to download for macOS. Use an agent you already have — if it's installed and
-        signed in, Peno will find it.
+        Peno is free and open source for macOS. Use an agent you already have — if it's installed
+        and signed in, Peno will find it.
       </p>
     </div>
 
@@ -122,6 +122,17 @@ const roads = [
         <p class="dc-note">
           Downloads open on GitHub Releases. New versions are verified before they install.
         </p>
+
+        <a
+          class="dc-source"
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="github" size={15} />
+          <span>Open source on GitHub</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
       </aside>
     </div>
 
@@ -334,6 +345,29 @@ const roads = [
     font-size: 11.5px;
     line-height: 1.6;
     color: rgba(255, 249, 238, 0.42);
+  }
+
+  .dc-source {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    padding-top: 2px;
+    font-size: 12.5px;
+    color: rgba(255, 249, 238, 0.68);
+    transition: color 0.2s ease;
+  }
+
+  .dc-source:hover {
+    color: var(--cream);
+  }
+
+  .dc-source .arrow {
+    transition: transform 0.25s ease;
+  }
+
+  .dc-source:hover .arrow {
+    transform: translate(2px, -2px);
   }
 
   /* ---------- roadmap ---------- */

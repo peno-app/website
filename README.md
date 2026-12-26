@@ -28,7 +28,7 @@ Run from this directory:
 ├── public/
 │   └── logo.png                 # Peno app icon / favicon
 ├── src/
-│   ├── consts.ts                # Shared links (GitHub Releases download URL)
+│   ├── consts.ts                # Shared links (GitHub repo and Releases URL)
 │   ├── components/
 │   │   ├── Nav.astro
 │   │   ├── Hero.astro           # Hero copy + agent marquee
@@ -48,5 +48,5 @@ Run from this directory:
 ```
 
 The site speaks to end users, not Peno contributors: keep copy focused on outcomes and avoid
-internal architecture terms. All download buttons point to
-`https://github.com/peno-app/peno/releases` via `RELEASES_URL` in `src/consts.ts`.
+internal architecture terms. The GitHub repository link is `REPO_URL` and all macOS download
+buttons point to `RELEASES_URL` in `src/consts.ts`.

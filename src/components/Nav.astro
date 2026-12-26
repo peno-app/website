@@ -1,6 +1,7 @@
 ---
+import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { RELEASES_URL } from '../consts';
+import { REPO_URL, RELEASES_URL } from '../consts';
 ---
 
 <header class="nav">
@@ -12,14 +13,27 @@ import { RELEASES_URL } from '../consts';
       <a href="#mobile">Mobile</a>
       <a href="#privacy">Privacy</a>
     </nav>
-    <a
-      class="btn btn-primary nav-cta"
-      href={RELEASES_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Download
-    </a>
+    <div class="nav-actions">
+      <a
+        class="nav-github"
+        href={REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Peno on GitHub"
+        title="Peno on GitHub"
+      >
+        <Icon name="github" size={18} />
+        <span>GitHub</span>
+      </a>
+      <a
+        class="btn btn-primary nav-cta"
+        href={RELEASES_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download
+      </a>
+    </div>
   </div>
 </header>
 
@@ -64,6 +78,33 @@ import { RELEASES_URL } from '../consts';
     background: rgba(255, 249, 238, 0.07);
   }
 
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 249, 238, 0.12);
+    border-radius: 999px;
+    font-size: 13.5px;
+    color: rgba(255, 249, 238, 0.72);
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .nav-github:hover {
+    color: var(--cream);
+    background: rgba(255, 249, 238, 0.07);
+    border-color: rgba(255, 249, 238, 0.26);
+  }
+
   .nav-cta {
     padding: 9px 16px;
     font-size: 13.5px;
@@ -76,6 +117,14 @@ import { RELEASES_URL } from '../consts';
 
     .nav-inner {
       height: 62px;
+    }
+
+    .nav-github {
+      padding: 9px;
+    }
+
+    .nav-github span {
+      display: none;
     }
   }
 </style>
