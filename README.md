@@ -27,20 +27,25 @@ Run from this directory:
 | `astro dev status` / `stop` | Inspect or stop the background dev server  |
 | `bun build`                 | Build the production site to `./dist/`     |
 | `bun preview`               | Preview the production build locally       |
+| `bun run check`             | Astro + TypeScript diagnostics             |
+| `bun run check:links`       | Verify internal links and anchors in dist  |
 
 ## Structure
 
 ```text
 /
 ├── public/
-│   ├── logo.png                 # Peno app icon / favicon
+│   ├── logo.png                 # Peno app icon source (1024×1024)
+│   ├── favicon.ico              # 16/32/48 favicon
+│   ├── favicon-32x32.png / favicon-48x48.png / apple-touch-icon.png
+│   ├── icon-192.png / icon-512.png / site.webmanifest
 │   ├── og.png                   # 1200×630 social share cards (en / zh / ja)
 │   ├── og-zh.png
 │   ├── og-ja.png
 │   ├── fonts/                   # Self-hosted Inter Tight, Inter, JetBrains Mono
 │   └── mockups/                 # V2 product screens (WebP, light + dark) for the showcase
 ├── src/
-│   ├── consts.ts                # Shared links (GitHub repo and Releases URL)
+│   ├── consts.ts                # Download links (macOS, Windows, Android, iOS TestFlight)
 │   ├── i18n.ts                  # Locales, dictionaries and shared agent list
 │   ├── legal.ts                 # Privacy policy + support copy and paths
 │   ├── assets/agents/           # Provider marks copied from peno-provider-icons
@@ -67,6 +72,8 @@ Run from this directory:
 │   │   ├── index.astro           # English (/)
 │   │   ├── privacy.astro         # English privacy policy (/privacy/)
 │   │   ├── support.astro         # English support page (/support/)
+│   │   ├── robots.txt.ts         # robots.txt endpoint
+│   │   ├── 404.astro             # Custom noindex 404 page
 │   │   ├── zh/index.astro        # Simplified Chinese (/zh/)
 │   │   ├── zh/privacy.astro      # Chinese privacy policy (/zh/privacy/)
 │   │   ├── zh/support.astro      # Chinese support page (/zh/support/)
@@ -74,13 +81,15 @@ Run from this directory:
 │   │   ├── ja/privacy.astro      # Japanese privacy policy (/ja/privacy/)
 │   │   └── ja/support.astro      # Japanese support page (/ja/support/)
 │   └── styles/global.css        # V2 design tokens, buttons, shared layout
+├── scripts/check-links.mjs      # Internal link + anchor checker for dist/
+├── .github/workflows/ci.yml     # Type check, build and link check on push/PR
 └── package.json
 ```
 
 The site speaks to end users, not Peno contributors: keep copy focused on outcomes and avoid
 internal architecture terms. The GitHub repository link is `REPO_URL`, macOS download buttons
-point to the platform download links (`MACOS_ARM64_URL`, `MACOS_X64_URL`, `WINDOWS_X64_URL`) and
-`ANDROID_APK_URL` in `src/consts.ts`.
+point to the platform download links (`MACOS_ARM64_URL`, `MACOS_X64_URL`, `WINDOWS_X64_URL`),
+`ANDROID_APK_URL` and `IOS_TESTFLIGHT_URL` in `src/consts.ts`.
 
 To add or change copy, edit the `en` dictionary in `src/i18n.ts` first; `zh` and `ja` are typed
 against it so missing keys fail at build time. Product screenshots and the small sample data inside
@@ -100,7 +109,9 @@ locales. The canonical origin is `https://peno.app` (override with the `SITE_URL
 variable at build time).
 
 The privacy policy lives at `/privacy/` and the support page at `/support/` (plus `/zh/…` and
-`/ja/…`), both linked from the footer. Copy for all three languages is in `src/legal.ts`; the
+`/ja/…`), both linked from the footer. `@astrojs/sitemap` generates localized sitemap files with
+`hreflang` alternates (`/sitemap-index.xml`), and `/robots.txt` points crawlers at the sitemap.
+A custom noindex `404.html` links back to the homepage and support page. Copy for all three languages is in `src/legal.ts`; the
 pages use `Legal.astro` (simplified legal header/footer), `Layout.astro` with `jsonLd={false}`
 and their own `hreflang` alternates. The support page lists `hi@peno.app`, GitHub Issues and a
 short FAQ with native `<details>` disclosure.
