@@ -8,6 +8,7 @@ import {
   MACOS_ARM64_URL,
   MACOS_X64_URL,
   WINDOWS_X64_URL,
+  LINUX_X64_URL,
 } from '../consts';
 import { t, agents, type Locale } from '../i18n';
 
@@ -43,10 +44,12 @@ const copy = t(locale);
           data-platform="mac-arm"
           data-label-mac={copy.hero.macos}
           data-label-win={copy.hero.windows}
+          data-label-linux={copy.hero.linux}
           data-label-generic={copy.hero.desktopDownloads}
           data-tag-arm={copy.hero.macArmTag}
           data-tag-intel={copy.hero.macIntelTag}
           data-tag-win={copy.hero.winTag}
+          data-tag-linux={copy.hero.linuxTag}
         >
           <div class="dl-split">
             <a
@@ -125,6 +128,20 @@ const copy = t(locale);
               <span class="dl-current">{copy.hero.currentDevice}</span>
               <span class="dl-go"><Icon name="arrow" size={15} /></span>
             </a>
+            <a
+              href={LINUX_X64_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-platform="linux-x64"
+            >
+              <span class="dl-ic"><Icon name="terminal" size={16} /></span>
+              <span class="dl-info">
+                <strong>{copy.hero.linuxTitle}</strong>
+                <small>{copy.hero.linuxSub}</small>
+              </span>
+              <span class="dl-current">{copy.hero.currentDevice}</span>
+              <span class="dl-go"><Icon name="arrow" size={15} /></span>
+            </a>
           </div>
         </div>
 
@@ -193,7 +210,7 @@ const copy = t(locale);
 </section>
 
 <script>
-  type Platform = 'mac-arm' | 'mac-intel' | 'win-x64' | 'other';
+  type Platform = 'mac-arm' | 'mac-intel' | 'win-x64' | 'linux-x64' | 'other';
 
   const dl = document.querySelector<HTMLElement>('[data-dl]');
   const main = document.querySelector<HTMLAnchorElement>('[data-dl-main]');
@@ -242,6 +259,9 @@ const copy = t(locale);
       if (platform === 'win-x64') {
         labelEl.textContent = dl.dataset.labelWin || '';
         tagEl.textContent = dl.dataset.tagWin || '';
+      } else if (platform === 'linux-x64') {
+        labelEl.textContent = dl.dataset.labelLinux || '';
+        tagEl.textContent = dl.dataset.tagLinux || '';
       } else {
         labelEl.textContent = dl.dataset.labelMac || '';
         tagEl.textContent = platform === 'mac-intel' ? dl.dataset.tagIntel || '' : dl.dataset.tagArm || '';
@@ -255,6 +275,7 @@ const copy = t(locale);
 
       if (/iPhone|iPad|iPod|Android/i.test(ua)) return 'other';
       if (/Windows/i.test(ua) || /^Win/i.test(platform)) return 'win-x64';
+      if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) return 'linux-x64';
 
       const isMac = /Macintosh|Mac OS X/i.test(ua) || /Mac/i.test(platform);
       if (!isMac || navigator.maxTouchPoints > 1) return 'other';
