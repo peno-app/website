@@ -36,7 +36,7 @@ const pillars = [
 
     <div class="pillar-grid">
       {pillars.map((pillar, index) => (
-        <article class="pillar" data-reveal style={`--reveal-delay: ${index * 0.08}s`}>
+        <article class="pillar" data-reveal style={`--reveal-delay: ${index * 0.07}s`}>
           {pillar.visual === 'cli' && (
             <div class="visual">
               <div class="term">
@@ -78,7 +78,7 @@ const pillars = [
                 <span class="mini-notch"></span>
                 <div class="mini-line"></div>
                 <div class="mini-line short"></div>
-                <div class="mini-approval">Approve?</div>
+                <div class="mini-approval">Allow</div>
               </div>
               <div class="remote-chips">
                 <span class="rchip"><i></i>Paired · encrypted</span>
@@ -103,10 +103,9 @@ const pillars = [
 <style>
   .pillars {
     position: relative;
-    padding: 104px 0 110px;
-    background:
-      radial-gradient(700px 420px at 12% 0%, rgba(254, 128, 6, 0.06), transparent 70%),
-      var(--paper);
+    padding: 96px 0 104px;
+    background: var(--page);
+    border-top: 1px solid var(--border);
   }
 
   .pillar-grid {
@@ -118,43 +117,43 @@ const pillars = [
   .pillar {
     display: flex;
     flex-direction: column;
-    padding: 18px;
-    border: 1px solid var(--line-light);
-    border-radius: 22px;
-    background: var(--paper-bright);
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow-window);
     transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease,
-      border-color 0.3s ease;
+      transform var(--timed) var(--ease),
+      box-shadow var(--timed) var(--ease),
+      border-color var(--timed) var(--ease);
   }
 
   .pillar:hover {
-    transform: translateY(-4px);
-    border-color: rgba(254, 128, 6, 0.32);
-    box-shadow: 0 26px 52px -34px rgba(51, 47, 43, 0.42);
+    transform: translateY(-3px);
+    border-color: var(--outline);
+    box-shadow: var(--shadow-lift);
   }
 
   /* ---------- visuals ---------- */
   .visual {
     position: relative;
-    height: 170px;
+    height: 176px;
     overflow: hidden;
-    border-radius: 15px;
-    background:
-      radial-gradient(300px 180px at 82% 18%, rgba(254, 128, 6, 0.22), transparent 70%),
-      #26221f;
-    color: var(--cream);
+    border: 1px solid var(--d-border);
+    border-radius: 12px;
+    background: var(--d-bg);
+    color: var(--d-ink);
   }
 
   .visual::after {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255, 249, 238, 0.14) 1px, transparent 1.1px);
+    background-image: radial-gradient(rgba(255, 249, 239, 0.16) 1px, transparent 1.1px);
     background-size: 20px 20px;
-    mask-image: linear-gradient(135deg, transparent 40%, #000);
-    -webkit-mask-image: linear-gradient(135deg, transparent 40%, #000);
-    opacity: 0.35;
+    mask-image: linear-gradient(135deg, transparent 42%, #000);
+    -webkit-mask-image: linear-gradient(135deg, transparent 42%, #000);
+    opacity: 0.3;
     pointer-events: none;
   }
 
@@ -167,7 +166,7 @@ const pillars = [
     font-size: 8.8px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 249, 238, 0.4);
+    color: var(--d-muted);
   }
 
   /* cli terminal */
@@ -178,9 +177,9 @@ const pillars = [
     right: 14px;
     z-index: 1;
     overflow: hidden;
-    border: 1px solid rgba(255, 249, 238, 0.12);
+    border: 1px solid var(--d-border);
     border-radius: 10px;
-    background: rgba(30, 27, 24, 0.88);
+    background: var(--d-soot);
     font-family: var(--font-mono);
     font-size: 9.2px;
   }
@@ -188,50 +187,62 @@ const pillars = [
   .term-top {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 9px;
-    border-bottom: 1px solid rgba(255, 249, 238, 0.07);
-    background: rgba(255, 249, 238, 0.03);
+    gap: 8px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--d-border);
+    background: rgba(255, 249, 239, 0.03);
   }
 
   .dots {
     display: flex;
-    gap: 3px;
+    gap: 4px;
   }
 
   .dots i {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: rgba(255, 249, 238, 0.22);
+    background: var(--orange);
+  }
+
+  .dots i:nth-child(1) {
+    background: #ff625b;
+  }
+
+  .dots i:nth-child(2) {
+    background: #ffbf43;
+  }
+
+  .dots i:nth-child(3) {
+    background: #38c75b;
   }
 
   .term-title {
     font-size: 7.6px;
-    color: rgba(255, 249, 238, 0.35);
+    color: var(--d-muted);
   }
 
   .term-body {
     display: flex;
     flex-direction: column;
     gap: 5px;
-    padding: 8px 10px 9px;
-    color: #ece4d7;
-    line-height: 1.35;
+    padding: 9px 10px 10px;
+    color: var(--d-ink);
+    line-height: 1.4;
   }
 
   .prompt {
-    margin-right: 4px;
+    margin-right: 5px;
     color: var(--orange);
   }
 
   .tag {
-    margin-left: 5px;
-    padding: 1px 4px;
-    border-radius: 3px;
-    background: rgba(255, 249, 238, 0.08);
+    margin-left: 6px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--d-quiet);
     font-size: 7.2px;
-    color: rgba(255, 249, 238, 0.45);
+    color: var(--d-muted);
   }
 
   .caret {
@@ -254,11 +265,11 @@ const pillars = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 11px;
-    border: 1px dashed rgba(255, 249, 238, 0.16);
+    padding: 9px 11px;
+    border: 1px dashed var(--d-outline);
     border-radius: 10px;
-    background: rgba(255, 249, 238, 0.03);
-    color: rgba(255, 249, 238, 0.35);
+    background: rgba(255, 249, 239, 0.03);
+    color: var(--d-muted);
   }
 
   .ghost-title {
@@ -273,24 +284,24 @@ const pillars = [
     width: 16px;
     height: 16px;
     border-radius: 5px;
-    background: rgba(255, 249, 238, 0.08);
+    background: var(--d-quiet);
     font-size: 7px;
   }
 
   .stay-card {
     position: absolute;
-    top: 64px;
+    top: 66px;
     left: 16px;
     right: 16px;
     z-index: 2;
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 10px 11px;
-    border: 1px solid rgba(254, 128, 6, 0.34);
-    border-radius: 11px;
-    background: rgba(34, 30, 27, 0.94);
-    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9);
+    padding: 11px;
+    border: 1px solid rgba(255, 128, 1, 0.65);
+    border-radius: 12px;
+    background: var(--d-surface);
+    box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.9);
   }
 
   .live-dot {
@@ -300,7 +311,7 @@ const pillars = [
     height: 24px;
     flex-shrink: 0;
     border-radius: 7px;
-    background: rgba(254, 128, 6, 0.16);
+    background: var(--d-tint);
   }
 
   .live-dot i {
@@ -309,7 +320,7 @@ const pillars = [
     height: 7px;
     border-radius: 50%;
     background: var(--orange);
-    box-shadow: 0 0 12px rgba(254, 128, 6, 0.9);
+    box-shadow: 0 0 10px rgba(255, 128, 1, 0.8);
     animation: pulse 2s ease-in-out infinite;
   }
 
@@ -328,8 +339,8 @@ const pillars = [
   .stay-card > div span {
     display: block;
     font-size: 8.4px;
-    color: rgba(255, 249, 238, 0.5);
     line-height: 1.4;
+    color: var(--d-dim);
   }
 
   .stay-card em {
@@ -337,7 +348,7 @@ const pillars = [
     font-size: 7.2px;
     font-style: normal;
     letter-spacing: 0.1em;
-    color: var(--orange);
+    color: var(--d-accent);
   }
 
   /* phone */
@@ -351,10 +362,10 @@ const pillars = [
     gap: 4px;
     width: 62px;
     height: 112px;
-    padding: 13px 7px 8px;
-    border: 1.5px solid rgba(255, 249, 238, 0.28);
+    padding: 14px 7px 8px;
+    border: 1.5px solid var(--d-outline);
     border-radius: 14px;
-    background: rgba(255, 251, 243, 0.92);
+    background: var(--page);
   }
 
   .mini-notch {
@@ -364,15 +375,15 @@ const pillars = [
     width: 18px;
     height: 4px;
     border-radius: 99px;
-    background: #26221f;
+    background: var(--d-bg);
     transform: translateX(-50%);
   }
 
   .mini-line {
+    width: 90%;
     height: 4px;
     border-radius: 99px;
-    background: rgba(51, 47, 43, 0.16);
-    width: 90%;
+    background: rgba(49, 47, 44, 0.16);
   }
 
   .mini-line.short {
@@ -384,7 +395,7 @@ const pillars = [
     padding: 4px 5px;
     border-radius: 5px;
     background: var(--orange);
-    color: #2b1a08;
+    color: var(--coal);
     font-size: 7.2px;
     font-weight: 600;
     text-align: center;
@@ -392,7 +403,7 @@ const pillars = [
 
   .remote-chips {
     position: absolute;
-    top: 28px;
+    top: 26px;
     left: 100px;
     right: 14px;
     z-index: 1;
@@ -408,14 +419,14 @@ const pillars = [
     gap: 5px;
     max-width: 100%;
     padding: 5px 8px;
-    border: 1px solid rgba(255, 249, 238, 0.14);
-    border-radius: 7px;
-    background: rgba(255, 249, 238, 0.06);
-    font-size: 8.2px;
-    color: rgba(255, 249, 238, 0.78);
-    white-space: nowrap;
     overflow: hidden;
+    border: 1px solid var(--d-border);
+    border-radius: 7px;
+    background: var(--d-surface);
+    font-size: 8.2px;
+    color: var(--d-ink);
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .rchip i {
@@ -423,38 +434,38 @@ const pillars = [
     height: 5px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #7fc087;
+    background: var(--d-good);
   }
 
   .rchip.hot {
-    border-color: rgba(254, 128, 6, 0.42);
-    background: rgba(254, 128, 6, 0.15);
-    color: #ffd7aa;
+    border-color: rgba(255, 128, 1, 0.5);
+    background: var(--d-tint);
+    color: var(--d-accent);
   }
 
   .rchip.dim {
-    color: rgba(255, 249, 238, 0.5);
+    color: var(--d-muted);
   }
 
   /* ---------- card copy ---------- */
   .pillar-body {
     display: flex;
     flex-direction: column;
-    padding: 22px 8px 10px;
+    padding: 20px 8px 8px;
   }
 
   .num {
     font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.12em;
-    color: var(--orange-ink);
+    color: var(--accent);
   }
 
   .pillar h3 {
-    margin: 11px 0 10px;
+    margin: 10px 0 9px;
     max-width: 15ch;
     font-family: var(--font-display);
-    font-size: 29px;
+    font-size: 27px;
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.025em;
@@ -463,7 +474,7 @@ const pillars = [
   .pillar p {
     font-size: 14.5px;
     line-height: 1.66;
-    color: var(--muted-light);
+    color: var(--dim);
   }
 
   @keyframes blink {
@@ -491,7 +502,7 @@ const pillars = [
 
   @media (max-width: 960px) {
     .pillars {
-      padding: 80px 0;
+      padding: 76px 0;
     }
 
     .pillar-grid {
@@ -506,7 +517,7 @@ const pillars = [
 
   @media (max-width: 560px) {
     .pillars {
-      padding: 68px 0;
+      padding: 64px 0;
     }
 
     .pillar {
@@ -514,7 +525,7 @@ const pillars = [
     }
 
     .visual {
-      height: 162px;
+      height: 164px;
     }
   }
 </style>

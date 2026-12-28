@@ -59,7 +59,7 @@ const roads = [
           </div>
         </li>
 
-        <li class="step" data-reveal style="--reveal-delay: .07s">
+        <li class="step" data-reveal style="--reveal-delay: .06s">
           <span class="step-num">02</span>
           <div class="step-body">
             <h3>Use your own agent</h3>
@@ -74,7 +74,7 @@ const roads = [
           </div>
         </li>
 
-        <li class="step" data-reveal style="--reveal-delay: .14s">
+        <li class="step" data-reveal style="--reveal-delay: .12s">
           <span class="step-num">03</span>
           <div class="step-body">
             <h3>Open a folder and go</h3>
@@ -86,7 +86,7 @@ const roads = [
         </li>
       </ol>
 
-      <aside class="download-card" data-reveal style="--reveal-delay: .1s">
+      <aside class="download-card" data-reveal style="--reveal-delay: .08s">
         <div class="dc-head">
           <img src="/logo.png" alt="" width="56" height="56" />
           <div>
@@ -112,7 +112,7 @@ const roads = [
 
         <div class="dc-downloads">
           <a
-            class="btn btn-primary dc-btn"
+            class="btn btn-inverse dc-btn"
             href={RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -120,14 +120,14 @@ const roads = [
             Download for macOS <span class="arrow">→</span>
           </a>
           <a
-            class="btn btn-ghost dc-btn"
+            class="btn btn-dark-soft dc-btn"
             href={ANDROID_APK_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
             Download for Android <span class="arrow">→</span>
           </a>
-          <button class="btn dc-btn dc-soon" type="button" disabled>
+          <button class="btn btn-disabled on-dark dc-btn" type="button" disabled>
             Download for iOS <span class="soon-tag">Coming soon</span>
           </button>
         </div>
@@ -163,11 +163,9 @@ const roads = [
 <style>
   .download {
     position: relative;
-    padding: 104px 0 100px;
-    background:
-      radial-gradient(680px 400px at 8% 4%, rgba(254, 128, 6, 0.07), transparent 70%),
-      var(--paper);
-    border-top: 1px solid var(--line-light);
+    padding: 96px 0 92px;
+    background: var(--page);
+    border-top: 1px solid var(--border);
   }
 
   .download-grid {
@@ -187,7 +185,7 @@ const roads = [
     grid-template-columns: 42px minmax(0, 1fr);
     gap: 16px;
     padding: 22px 0;
-    border-top: 1px solid var(--line-light);
+    border-top: 1px solid var(--border);
   }
 
   .step:first-child {
@@ -204,20 +202,20 @@ const roads = [
     place-items: center;
     width: 34px;
     height: 34px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: var(--paper-bright);
-    border: 1px solid var(--line-light);
+    background: var(--side);
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.08em;
-    color: var(--orange-ink);
+    color: var(--accent);
   }
 
   .step h3 {
     margin: 2px 0 8px;
     font-family: var(--font-display);
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.022em;
@@ -227,7 +225,7 @@ const roads = [
     max-width: 46ch;
     font-size: 14px;
     line-height: 1.66;
-    color: var(--muted-light);
+    color: var(--dim);
   }
 
   .step-link {
@@ -236,19 +234,19 @@ const roads = [
     gap: 6px;
     margin-top: 12px;
     padding-bottom: 2px;
-    border-bottom: 1px solid rgba(254, 128, 6, 0.45);
+    border-bottom: 1px solid rgba(255, 128, 1, 0.5);
     font-size: 13.5px;
     font-weight: 550;
-    color: var(--orange-ink);
-    transition: color 0.2s ease;
+    color: var(--accent);
+    transition: color var(--fade) var(--ease);
   }
 
   .step-link:hover {
-    color: #9d4a00;
+    color: var(--ink);
   }
 
   .step-link .arrow {
-    transition: transform 0.25s ease;
+    transition: transform var(--fade) var(--ease);
   }
 
   .step-link:hover .arrow {
@@ -264,12 +262,12 @@ const roads = [
 
   .cli-chips span {
     padding: 4px 8px;
-    border: 1px solid var(--line-light);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--paper-bright);
+    background: var(--surface);
     font-family: var(--font-mono);
     font-size: 10px;
-    color: #6f665c;
+    color: var(--dim);
   }
 
   /* ---------- download card ---------- */
@@ -281,14 +279,11 @@ const roads = [
     gap: 20px;
     overflow: hidden;
     padding: 28px;
+    border: 1px solid var(--d-border);
     border-radius: 22px;
-    background:
-      radial-gradient(340px 220px at 85% 0%, rgba(254, 128, 6, 0.22), transparent 70%),
-      #1e1b18;
-    color: var(--cream);
-    box-shadow:
-      0 42px 80px -42px rgba(51, 47, 43, 0.7),
-      0 0 0 1px rgba(51, 47, 43, 0.2);
+    background: var(--d-bg);
+    color: var(--d-ink);
+    box-shadow: 0 36px 70px -44px rgba(23, 22, 20, 0.65);
   }
 
   .dc-head {
@@ -301,24 +296,25 @@ const roads = [
     width: 56px;
     height: 56px;
     flex-shrink: 0;
-    border-radius: 22%;
-    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.8);
+    border-radius: 26%;
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8);
   }
 
   .dc-head strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.025em;
+    color: var(--d-ink);
   }
 
   .dc-head span {
     display: block;
     margin-top: 4px;
     font-size: 12px;
-    color: rgba(255, 249, 238, 0.5);
+    color: var(--d-muted);
   }
 
   .dc-list {
@@ -326,8 +322,8 @@ const roads = [
     flex-direction: column;
     gap: 10px;
     padding: 18px 0;
-    border-top: 1px solid rgba(255, 249, 238, 0.08);
-    border-bottom: 1px solid rgba(255, 249, 238, 0.08);
+    border-top: 1px solid var(--d-border);
+    border-bottom: 1px solid var(--d-border);
   }
 
   .dc-list li {
@@ -335,7 +331,7 @@ const roads = [
     align-items: center;
     gap: 9px;
     font-size: 13.5px;
-    color: rgba(255, 249, 238, 0.76);
+    color: var(--d-dim);
   }
 
   .dc-check {
@@ -345,8 +341,8 @@ const roads = [
     height: 20px;
     flex-shrink: 0;
     border-radius: 6px;
-    background: rgba(254, 128, 6, 0.16);
-    color: var(--orange);
+    background: var(--d-tint);
+    color: var(--d-accent);
   }
 
   .dc-downloads {
@@ -357,40 +353,15 @@ const roads = [
 
   .dc-btn {
     width: 100%;
-    padding: 14px 20px;
+    height: 46px;
+    padding: 0 20px;
     font-size: 15px;
-  }
-
-  .dc-soon {
-    border: 1px dashed rgba(255, 249, 238, 0.18);
-    background: rgba(255, 249, 238, 0.03);
-    color: rgba(255, 249, 238, 0.42);
-    cursor: not-allowed;
-  }
-
-  .dc-soon:disabled {
-    opacity: 1;
-  }
-
-  .dc-soon:hover {
-    transform: none;
-  }
-
-  .dc-soon .soon-tag {
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(255, 249, 238, 0.08);
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 249, 238, 0.55);
   }
 
   .dc-note {
     font-size: 11.5px;
     line-height: 1.6;
-    color: rgba(255, 249, 238, 0.42);
+    color: var(--d-muted);
   }
 
   .dc-source {
@@ -400,16 +371,16 @@ const roads = [
     gap: 8px;
     padding-top: 2px;
     font-size: 12.5px;
-    color: rgba(255, 249, 238, 0.68);
-    transition: color 0.2s ease;
+    color: var(--d-dim);
+    transition: color var(--fade) var(--ease);
   }
 
   .dc-source:hover {
-    color: var(--cream);
+    color: var(--d-ink);
   }
 
   .dc-source .arrow {
-    transition: transform 0.25s ease;
+    transition: transform var(--fade) var(--ease);
   }
 
   .dc-source:hover .arrow {
@@ -424,7 +395,7 @@ const roads = [
     gap: 10px 14px;
     margin-top: 52px;
     padding-top: 26px;
-    border-top: 1px solid var(--line-light);
+    border-top: 1px solid var(--border);
   }
 
   .roadmap-label {
@@ -432,7 +403,7 @@ const roads = [
     font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted-light);
+    color: var(--dim);
     white-space: nowrap;
   }
 
@@ -444,17 +415,17 @@ const roads = [
 
   .roadmap li {
     padding: 6px 11px;
-    border: 1px solid var(--line-light);
-    border-radius: 999px;
-    background: var(--paper-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
     font-size: 12px;
-    color: #6f665c;
+    color: var(--dim);
     white-space: nowrap;
   }
 
   @media (max-width: 980px) {
     .download {
-      padding: 80px 0;
+      padding: 76px 0;
     }
 
     .download-grid {
@@ -469,7 +440,7 @@ const roads = [
 
   @media (max-width: 560px) {
     .download {
-      padding: 68px 0;
+      padding: 64px 0;
     }
 
     .step {
@@ -478,7 +449,7 @@ const roads = [
     }
 
     .step h3 {
-      font-size: 24px;
+      font-size: 23px;
     }
 
     .download-card {
@@ -491,7 +462,7 @@ const roads = [
     }
 
     .dc-head strong {
-      font-size: 27px;
+      font-size: 26px;
     }
 
     .roadmap {

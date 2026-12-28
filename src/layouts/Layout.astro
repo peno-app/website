@@ -20,7 +20,8 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#1E1B18" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F9F4EB" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -41,6 +42,13 @@ const {
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      as="image"
+      href="/mockups/desktop-sessions-light.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <noscript>
       <style>
         [data-reveal] {
@@ -53,19 +61,24 @@ const {
   <body>
     <slot />
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in');
-              observer.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
-      );
+      const reveal = document.querySelectorAll('[data-reveal]');
 
-      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -5% 0px' },
+        );
+        reveal.forEach((el) => observer.observe(el));
+      } else {
+        reveal.forEach((el) => el.classList.add('in'));
+      }
     </script>
   </body>
 </html>

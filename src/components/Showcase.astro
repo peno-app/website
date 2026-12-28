@@ -1,0 +1,564 @@
+---
+const screens = [
+  {
+    id: 'sessions',
+    mobile: 'chat',
+    board: 'Sessions',
+    label: 'Sessions',
+    caption:
+      'Follow live replies, file edits and test results in one calm conversation — with token and context counts in reach.',
+    desktopAlt:
+      'Peno desktop app showing a Claude Code session with a file diff and passing test results',
+    phoneAlt: 'Peno on a phone showing the same Claude Code session',
+  },
+  {
+    id: 'approval',
+    mobile: 'approval',
+    board: 'Approval',
+    label: 'Approval',
+    caption:
+      'Review the exact command before it runs, then allow once, allow for the session or deny.',
+    desktopAlt:
+      'Peno asking for approval before running a test command, with deny and allow options',
+    phoneAlt: 'Peno on a phone asking for approval to run a test command',
+  },
+  {
+    id: 'usage',
+    mobile: 'usage',
+    board: 'Usage',
+    label: 'Usage',
+    caption:
+      'Plan limits for every signed-in agent in one place, refreshed in place without losing the last values.',
+    desktopAlt:
+      'Peno plan usage screen showing limits for Claude Code, Codex, Qoder and DeepSeek Harness',
+    phoneAlt: 'Peno on a phone showing plan usage details',
+  },
+  {
+    id: 'agents',
+    mobile: 'agents',
+    board: 'Agents',
+    label: 'Agents',
+    caption:
+      'Peno finds the agents installed on your Mac. Pick a default agent and model for new sessions.',
+    desktopAlt:
+      'Peno local agents settings with detected agents, default agent and default model pickers',
+    phoneAlt: 'Peno on a phone choosing an agent for a new session',
+  },
+  {
+    id: 'remote',
+    mobile: 'remote',
+    board: 'Remote',
+    label: 'Remote',
+    caption:
+      'Share a session with your phone, choose a connection route and approve or prompt from anywhere.',
+    desktopAlt:
+      'Peno remote connection settings with share sessions, connection route and LAN access controls',
+    phoneAlt: 'Peno on a phone showing paired computers and approval notifications',
+  },
+];
+
+const json = JSON.stringify(screens).replace(/</g, '\\u003c');
+---
+
+<div class="showcase" data-showcase data-screens={json}>
+  <div class="showcase-bar">
+    <div class="board-title">
+      <img src="/logo.png" alt="" width="28" height="28" />
+      <span>Peno</span>
+      <i>/</i>
+      <strong data-showcase-title>Sessions</strong>
+    </div>
+    <div class="bar-right">
+      <span class="board-meta">Desktop + Mobile / 02</span>
+      <div class="seg" role="group" aria-label="Preview appearance">
+        <button type="button" data-mode="light" aria-pressed="true">Light</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-stage" id="showcase-stage" role="tabpanel" aria-label="Selected product screen">
+    <div class="shot-desktop">
+      <img
+        data-desktop
+        src="/mockups/desktop-sessions-light.webp"
+        width="1600"
+        height="1050"
+        alt="Peno desktop app showing a Claude Code session with a file diff and passing test results"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="shot-phone">
+      <img
+        data-phone
+        src="/mockups/mobile-chat-light.webp"
+        width="780"
+        height="1688"
+        alt="Peno on a phone showing the same Claude Code session"
+        decoding="async"
+      />
+    </div>
+  </div>
+
+  <div class="showcase-foot">
+    <div class="showcase-tabs" role="tablist" aria-label="Product screens">
+      {screens.map((screen, index) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls="showcase-stage"
+          tabindex={index === 0 ? 0 : -1}
+          data-screen={screen.id}
+        >
+          <span class="tab-num">0{index + 1}</span>
+          {screen.label}
+        </button>
+      ))}
+    </div>
+    <p class="showcase-caption" data-showcase-caption aria-live="polite">{screens[0].caption}</p>
+  </div>
+</div>
+
+<script>
+  type Mode = 'light' | 'dark';
+  interface Screen {
+    id: string;
+    mobile: string;
+    board: string;
+    label: string;
+    caption: string;
+    desktopAlt: string;
+    phoneAlt: string;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-showcase]');
+
+  if (root) {
+    let screens: Screen[] = [];
+    try {
+      screens = JSON.parse(root.dataset.screens || '[]');
+    } catch {
+      screens = [];
+    }
+
+    const desktop = root.querySelector<HTMLImageElement>('[data-desktop]');
+    const phone = root.querySelector<HTMLImageElement>('[data-phone]');
+    const titleEl = root.querySelector<HTMLElement>('[data-showcase-title]');
+    const captionEl = root.querySelector<HTMLElement>('[data-showcase-caption]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-screen]'));
+    const modeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mode]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (desktop && phone && screens.length) {
+      desktop.dataset.current = desktop.getAttribute('src') || '';
+      phone.dataset.current = phone.getAttribute('src') || '';
+
+      let active = screens[0].id;
+      let mode: Mode = 'light';
+
+      const srcFor = (kind: 'desktop' | 'mobile', screen: string, m: Mode) =>
+        `/mockups/${kind}-${screen}-${m}.webp`;
+
+      const cache = new Map<string, Promise<void>>();
+      const preload = (src: string) => {
+        if (!cache.has(src)) {
+          cache.set(
+            src,
+            new Promise<void>((resolve) => {
+              const img = new Image();
+              img.onload = () => resolve();
+              img.onerror = () => resolve();
+              img.src = src;
+            }),
+          );
+        }
+        return cache.get(src)!;
+      };
+
+      const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+      const swap = async (img: HTMLImageElement, src: string, alt: string) => {
+        if (img.dataset.current === src) return;
+        img.dataset.current = src;
+        await preload(src);
+        if (img.dataset.current !== src) return;
+        if (!reduce.matches) {
+          img.classList.add('is-swapping');
+          await wait(130);
+        }
+        if (img.dataset.current !== src) return;
+        img.alt = alt;
+        img.src = src;
+        img.classList.remove('is-swapping');
+      };
+
+      const apply = () => {
+        const screen = screens.find((s) => s.id === active) ?? screens[0];
+        swap(desktop, srcFor('desktop', screen.id, mode), screen.desktopAlt);
+        swap(phone, srcFor('mobile', screen.mobile, mode), screen.phoneAlt);
+        if (titleEl) titleEl.textContent = screen.board;
+        if (captionEl) captionEl.textContent = screen.caption;
+      };
+
+      const select = (id: string, focus = false) => {
+        active = id;
+        tabs.forEach((tab) => {
+          const on = tab.dataset.screen === id;
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          if (on && focus) tab.focus();
+        });
+        apply();
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => select(tab.dataset.screen || active));
+      });
+
+      const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+      tablist?.addEventListener('keydown', (event) => {
+        const key = event.key;
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) return;
+        event.preventDefault();
+        const current = tabs.findIndex((tab) => tab.dataset.screen === active);
+        let next = current;
+        if (key === 'ArrowRight') next = (current + 1) % tabs.length;
+        if (key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+        if (key === 'Home') next = 0;
+        if (key === 'End') next = tabs.length - 1;
+        const target = tabs[next];
+        if (target?.dataset.screen) select(target.dataset.screen, true);
+      });
+
+      modeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const next = (button.dataset.mode as Mode) || 'light';
+          if (next === mode) return;
+          mode = next;
+          modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          apply();
+        });
+      });
+
+      const warm = () => {
+        screens.forEach((screen) => {
+          preload(srcFor('desktop', screen.id, 'light'));
+          preload(srcFor('desktop', screen.id, 'dark'));
+          preload(srcFor('mobile', screen.mobile, 'light'));
+          preload(srcFor('mobile', screen.mobile, 'dark'));
+        });
+      };
+
+      root.addEventListener('pointerenter', warm, { once: true });
+      root.addEventListener('focusin', warm, { once: true });
+      window.addEventListener('load', () => {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(() => warm(), { timeout: 2500 });
+        } else {
+          setTimeout(warm, 1200);
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .showcase {
+    position: relative;
+    width: 100%;
+  }
+
+  .showcase-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 4px 16px;
+  }
+
+  .board-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .board-title img {
+    flex-shrink: 0;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(23, 22, 20, 0.2);
+  }
+
+  .board-title i {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--outline);
+  }
+
+  .board-title strong {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+
+  .bar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .board-meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+
+  .seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--quiet);
+  }
+
+  .seg button {
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--dim);
+    cursor: pointer;
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease),
+      box-shadow var(--fade) var(--ease);
+  }
+
+  .seg button:hover {
+    color: var(--ink);
+  }
+
+  .seg button[aria-pressed='true'] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(49, 47, 44, 0.16);
+  }
+
+  .showcase-stage {
+    position: relative;
+    padding-bottom: 22px;
+  }
+
+  .showcase-stage::before {
+    content: '';
+    position: absolute;
+    inset: -8% 4% -4% 4%;
+    z-index: 0;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 128, 1, 0.14),
+      rgba(255, 128, 1, 0.04) 48%,
+      transparent 78%
+    );
+    pointer-events: none;
+  }
+
+  .shot-desktop {
+    position: relative;
+    z-index: 1;
+    width: 85%;
+    overflow: hidden;
+    border: 1px solid rgba(49, 47, 44, 0.14);
+    border-radius: 16px;
+    background: var(--page);
+    box-shadow:
+      0 30px 70px -34px rgba(23, 22, 20, 0.48),
+      0 4px 14px rgba(49, 47, 44, 0.08);
+  }
+
+  .shot-desktop img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 840;
+    object-fit: cover;
+    transition:
+      opacity var(--timed) var(--ease),
+      transform var(--timed) var(--ease);
+  }
+
+  .shot-phone {
+    position: absolute;
+    right: 0.5%;
+    bottom: 0;
+    z-index: 2;
+    width: 17%;
+    max-width: 200px;
+    overflow: hidden;
+    border: 1px solid rgba(49, 47, 44, 0.18);
+    border-radius: 28px;
+    background: var(--page);
+    box-shadow:
+      0 30px 60px -24px rgba(23, 22, 20, 0.5),
+      0 2px 8px rgba(49, 47, 44, 0.12);
+    transition:
+      background var(--timed) var(--ease),
+      border-color var(--timed) var(--ease);
+  }
+
+  .shot-phone img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 844;
+    object-fit: cover;
+    transition:
+      opacity var(--timed) var(--ease),
+      transform var(--timed) var(--ease);
+  }
+
+  .shot-desktop img.is-swapping,
+  .shot-phone img.is-swapping {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .showcase-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .showcase-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .showcase-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--page);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim);
+    cursor: pointer;
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
+  }
+
+  .showcase-tabs button:hover {
+    color: var(--ink);
+    border-color: var(--outline);
+    background: var(--surface);
+  }
+
+  .showcase-tabs button[aria-selected='true'] {
+    border-color: var(--coal);
+    background: var(--coal);
+    color: var(--ivory);
+  }
+
+  .tab-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.55;
+  }
+
+  .showcase-caption {
+    min-height: 1.5em;
+    max-width: 58ch;
+    margin: 0 auto;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--dim);
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 760px) {
+    .board-meta {
+      display: none;
+    }
+
+    .shot-desktop {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .shot-phone {
+      display: none;
+    }
+
+    .showcase-stage {
+      padding-bottom: 0;
+    }
+
+    .showcase-tabs {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .showcase-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .showcase-tabs button {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .showcase-bar {
+      padding-bottom: 12px;
+    }
+
+    .board-title {
+      gap: 8px;
+      font-size: 17px;
+    }
+
+    .board-title img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .seg button {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 12px;
+    }
+
+    .showcase-tabs button {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 12.5px;
+    }
+  }
+</style>

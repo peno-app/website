@@ -1,5 +1,5 @@
 ---
-import AppMockup from './AppMockup.astro';
+import Showcase from './Showcase.astro';
 import { ANDROID_APK_URL, RELEASES_URL } from '../consts';
 
 const agents = [
@@ -17,57 +17,56 @@ const agents = [
 ---
 
 <section class="hero" id="top">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="pill" data-reveal>
-          <i></i>
-          AI coding workspace · macOS
-        </span>
-        <h1 data-reveal style="--reveal-delay: .06s">
-          All your agents.<br />
-          <em>One native workspace.</em>
-        </h1>
-        <p class="hero-lead" data-reveal style="--reveal-delay: .12s">
-          Peno brings Claude Code, Codex, Pi and seven more AI coding agents into one beautiful
-          macOS app. Chat, approve changes and keep every session running — with the plans you
-          already use.
-        </p>
-        <div class="hero-actions" data-reveal style="--reveal-delay: .18s">
-          <a
-            class="btn btn-primary"
-            href={RELEASES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download for macOS <span class="arrow">→</span>
-          </a>
-          <a
-            class="btn btn-ghost"
-            href={ANDROID_APK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download for Android <span class="arrow">→</span>
-          </a>
-        </div>
-        <div class="hero-secondary" data-reveal style="--reveal-delay: .21s">
-          <button class="ios-soon" type="button" disabled>
-            Download for iOS
-            <span class="soon-tag">Coming soon</span>
-          </button>
-          <a class="hero-explore" href="#features">See what's inside <span class="arrow">→</span></a>
-        </div>
-        <ul class="hero-meta" data-reveal style="--reveal-delay: .24s">
-          <li>Native macOS app</li>
-          <li>Use your existing plans</li>
-          <li>Private by design</li>
-        </ul>
-      </div>
+  <div class="hero-bg" aria-hidden="true"></div>
 
-      <div class="hero-stage" data-reveal style="--reveal-delay: .14s">
-        <AppMockup />
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="hero-pill" data-reveal>
+        <i></i>
+        AI coding workspace · macOS
+      </span>
+      <h1 data-reveal style="--reveal-delay: .05s">
+        All your agents.<br />
+        <em>One native workspace.</em>
+      </h1>
+      <p class="hero-lead" data-reveal style="--reveal-delay: .1s">
+        Peno brings Claude Code, Codex, Pi and seven more AI coding agents into one beautiful
+        macOS app. Chat, approve changes and keep every session running — with the plans you
+        already use.
+      </p>
+      <div class="hero-actions" data-reveal style="--reveal-delay: .15s">
+        <a
+          class="btn btn-primary"
+          href={RELEASES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download for macOS <span class="arrow">→</span>
+        </a>
+        <a
+          class="btn btn-soft"
+          href={ANDROID_APK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download for Android <span class="arrow">→</span>
+        </a>
+        <button class="btn btn-disabled" type="button" disabled>
+          Download for iOS <span class="soon-tag">Coming soon</span>
+        </button>
       </div>
+      <div class="hero-sub" data-reveal style="--reveal-delay: .18s">
+        <a class="hero-explore" href="#features">See what's inside <span class="arrow">→</span></a>
+      </div>
+      <ul class="hero-meta" data-reveal style="--reveal-delay: .21s">
+        <li>Native macOS app</li>
+        <li>Use your existing plans</li>
+        <li>Private by design</li>
+      </ul>
+    </div>
+
+    <div class="hero-showcase" data-reveal style="--reveal-delay: .1s">
+      <Showcase />
     </div>
   </div>
 
@@ -103,134 +102,99 @@ const agents = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 138px 0 0;
-    background: var(--ink-deep);
-    color: var(--cream);
+    padding: 126px 0 0;
+    background: var(--haze);
+    color: var(--ink);
   }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background:
-      radial-gradient(760px 560px at 82% 30%, rgba(254, 128, 6, 0.17), transparent 68%),
-      radial-gradient(560px 460px at 2% 82%, rgba(254, 128, 6, 0.1), transparent 70%),
-      radial-gradient(900px 540px at 50% -20%, rgba(255, 249, 238, 0.07), transparent 72%);
-  }
-
-  .hero::after {
-    content: '';
+  .hero-bg {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(rgba(255, 249, 238, 0.16) 1px, transparent 1.2px);
-    background-size: 28px 28px;
-    mask-image: radial-gradient(780px 580px at 78% 34%, #000, transparent 78%);
-    -webkit-mask-image: radial-gradient(780px 580px at 78% 34%, #000, transparent 78%);
-    opacity: 0.45;
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(255, 128, 1, 0.1), transparent 66%),
+      radial-gradient(760px 480px at 92% 18%, rgba(255, 219, 179, 0.42), transparent 72%);
     pointer-events: none;
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 44px;
-    align-items: center;
-    padding-bottom: 68px;
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(49, 47, 44, 0.14) 1px, transparent 1.1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(760px 440px at 50% 8%, #000, transparent 78%);
+    -webkit-mask-image: radial-gradient(760px 440px at 50% 8%, #000, transparent 78%);
+    opacity: 0.5;
+  }
+
+  .hero-inner {
+    position: relative;
   }
 
   .hero-copy {
-    max-width: 540px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
   }
 
-  .pill {
+  .hero-pill {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 7px 13px;
-    border: 1px solid rgba(255, 249, 238, 0.14);
-    border-radius: 999px;
-    background: rgba(255, 249, 238, 0.045);
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--tint);
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.03em;
-    color: rgba(255, 249, 238, 0.8);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--accent);
   }
 
-  .pill i {
+  .hero-pill i {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: var(--orange);
-    box-shadow: 0 0 0 4px rgba(254, 128, 6, 0.16);
-    animation: pulse 2.4s ease-in-out infinite;
   }
 
   h1 {
-    margin-top: 26px;
+    margin-top: 22px;
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 4.4vw, 4rem);
+    font-size: clamp(2.9rem, 5.6vw, 4.5rem);
     font-weight: 600;
-    line-height: 1.03;
-    letter-spacing: -0.035em;
+    line-height: 1.02;
+    letter-spacing: -0.038em;
     text-wrap: balance;
   }
 
   h1 em {
-    color: var(--orange);
-    font-weight: 600;
+    color: var(--accent);
   }
 
   .hero-lead {
-    margin-top: 22px;
-    max-width: 47ch;
-    font-size: 16.5px;
-    line-height: 1.66;
-    color: rgba(255, 249, 238, 0.62);
+    max-width: 62ch;
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--dim);
+    text-wrap: pretty;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 30px;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
   }
 
-  .hero-secondary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 20px;
+  .hero-sub {
     margin-top: 16px;
-  }
-
-  .ios-soon {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 5px 8px 5px 12px;
-    border: 1px dashed rgba(255, 249, 238, 0.2);
-    border-radius: 999px;
-    background: rgba(255, 249, 238, 0.03);
-    font-size: 12.5px;
-    color: rgba(255, 249, 238, 0.42);
-    cursor: not-allowed;
-  }
-
-  .ios-soon:disabled {
-    opacity: 1;
-  }
-
-  .soon-tag {
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(255, 249, 238, 0.08);
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255, 249, 238, 0.55);
   }
 
   .hero-explore {
@@ -238,21 +202,22 @@ const agents = [
     align-items: center;
     gap: 6px;
     padding-bottom: 2px;
-    border-bottom: 1px solid rgba(255, 249, 238, 0.22);
+    border-bottom: 1px solid var(--outline);
     font-size: 13.5px;
-    color: rgba(255, 249, 238, 0.62);
+    font-weight: 500;
+    color: var(--dim);
     transition:
-      color 0.2s ease,
-      border-color 0.2s ease;
+      color var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
   }
 
   .hero-explore:hover {
-    color: var(--cream);
-    border-color: rgba(255, 249, 238, 0.5);
+    color: var(--ink);
+    border-color: var(--dim);
   }
 
   .hero-explore .arrow {
-    transition: transform 0.25s ease;
+    transition: transform var(--fade) var(--ease);
   }
 
   .hero-explore:hover .arrow {
@@ -262,13 +227,14 @@ const agents = [
   .hero-meta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px 22px;
-    margin-top: 24px;
+    margin-top: 22px;
     font-family: var(--font-mono);
     font-size: 10.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 249, 238, 0.44);
+    color: var(--dim);
   }
 
   .hero-meta li {
@@ -285,37 +251,37 @@ const agents = [
     background: var(--orange);
   }
 
-  .hero-stage {
-    width: 100%;
-    transform: rotate(0.7deg);
-    transform-origin: center;
+  .hero-showcase {
+    max-width: 1120px;
+    margin: 48px auto 0;
   }
 
   /* ---------- agent marquee ---------- */
   .agents {
     position: relative;
-    border-top: 1px solid rgba(255, 249, 238, 0.08);
-    border-bottom: 1px solid rgba(255, 249, 238, 0.08);
-    background: rgba(255, 249, 238, 0.025);
+    margin-top: 64px;
+    border-top: 1px solid rgba(49, 47, 44, 0.1);
+    border-bottom: 1px solid rgba(49, 47, 44, 0.1);
+    background: rgba(255, 254, 252, 0.5);
   }
 
   .agents-inner {
     display: flex;
     align-items: center;
     gap: 26px;
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding-top: 17px;
+    padding-bottom: 17px;
   }
 
   .agents-label {
     flex-shrink: 0;
-    max-width: 158px;
+    max-width: 164px;
     font-family: var(--font-mono);
     font-size: 10px;
     line-height: 1.55;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255, 249, 238, 0.42);
+    color: var(--dim);
   }
 
   .marquee {
@@ -329,7 +295,7 @@ const agents = [
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 48s linear infinite;
+    animation: marquee 46s linear infinite;
   }
 
   .marquee:hover .marquee-track {
@@ -338,27 +304,27 @@ const agents = [
 
   .marquee-group {
     display: flex;
-    gap: 9px;
-    padding-right: 9px;
+    gap: 8px;
+    padding-right: 8px;
   }
 
   .agent-pill {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 7px 12px;
-    border: 1px solid rgba(255, 249, 238, 0.1);
-    border-radius: 999px;
-    background: rgba(255, 249, 238, 0.035);
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--page);
     white-space: nowrap;
     transition:
-      border-color 0.2s ease,
-      background 0.2s ease;
+      border-color var(--fade) var(--ease),
+      background var(--fade) var(--ease);
   }
 
   .agent-pill:hover {
-    border-color: rgba(254, 128, 6, 0.5);
-    background: rgba(254, 128, 6, 0.08);
+    border-color: var(--orange);
+    background: var(--tint);
   }
 
   .agent-pill i {
@@ -366,13 +332,12 @@ const agents = [
     height: 5px;
     border-radius: 1.5px;
     background: var(--orange);
-    opacity: 0.85;
   }
 
   .agent-pill b {
     font-size: 12.5px;
     font-weight: 500;
-    color: rgba(255, 249, 238, 0.86);
+    color: var(--ink);
   }
 
   @keyframes marquee {
@@ -381,65 +346,38 @@ const agents = [
     }
   }
 
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.5;
-      transform: scale(0.86);
-    }
-  }
-
-  @media (max-width: 1020px) {
-    .hero {
-      padding-top: 118px;
-    }
-
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 54px;
-      padding-bottom: 60px;
-    }
-
-    .hero-copy {
-      max-width: 640px;
-    }
-
-    .hero-stage {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto;
-      transform: rotate(0.4deg);
-    }
-  }
-
   @media (max-width: 720px) {
     .hero {
-      padding-top: 96px;
-    }
-
-    .hero-grid {
-      gap: 44px;
-      padding-bottom: 44px;
+      padding-top: 100px;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 12vw, 3.4rem);
+      font-size: clamp(2.45rem, 10.5vw, 3.4rem);
     }
 
     .hero-lead {
       font-size: 15.5px;
     }
 
+    .hero-actions {
+      gap: 8px;
+      width: 100%;
+    }
+
+    .hero-showcase {
+      margin-top: 36px;
+    }
+
+    .agents {
+      margin-top: 48px;
+    }
+
     .agents-inner {
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
-      padding-top: 15px;
-      padding-bottom: 15px;
+      padding-top: 14px;
+      padding-bottom: 14px;
     }
 
     .agents-label {
@@ -449,6 +387,22 @@ const agents = [
     .marquee {
       width: 100%;
       flex: none;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .hero-meta {
+      gap: 7px 14px;
+      font-size: 10px;
     }
   }
 
