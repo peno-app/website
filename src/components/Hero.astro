@@ -34,24 +34,51 @@ const copy = t(locale);
       <p class="hero-lead" data-reveal style="--reveal-delay: .1s">
         {copy.hero.lead}
       </p>
+
       <div class="hero-actions" data-reveal style="--reveal-delay: .15s">
-        <div class="dl" data-dl>
-          <button
-            class="btn btn-primary dl-btn"
-            type="button"
-            aria-expanded="false"
-            aria-haspopup="true"
-            aria-controls="mac-download-menu"
-            aria-label={`${copy.hero.macos} — ${copy.hero.macMenuLabel}`}
-            data-dl-toggle
-          >
-            {copy.hero.macos}
-            <Icon name="down" size={14} />
-          </button>
+        <div
+          class="dl"
+          data-dl
+          data-platform="mac-arm"
+          data-label-mac={copy.hero.macos}
+          data-label-win={copy.hero.windows}
+          data-label-generic={copy.hero.desktopDownloads}
+          data-tag-arm={copy.hero.macArmTag}
+          data-tag-intel={copy.hero.macIntelTag}
+          data-tag-win={copy.hero.winTag}
+        >
+          <div class="dl-split">
+            <a
+              class="btn btn-primary dl-main"
+              href={MACOS_ARM64_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dl-main
+            >
+              <span class="dl-main-ic" aria-hidden="true">
+                <span class="dl-ic-mac"><Icon name="apple" size={15} /></span>
+                <span class="dl-ic-win"><Icon name="monitor" size={16} /></span>
+              </span>
+              <span class="dl-main-label" data-dl-main-label>{copy.hero.macos}</span>
+              <span class="dl-main-tag" data-dl-main-tag>{copy.hero.macArmTag}</span>
+            </a>
+            <button
+              class="btn btn-primary dl-toggle"
+              type="button"
+              aria-label={copy.hero.desktopMenuLabel}
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="desktop-download-menu"
+              data-dl-toggle
+            >
+              <Icon name="down" size={15} />
+            </button>
+          </div>
+
           <div
             class="dl-menu"
-            id="mac-download-menu"
-            aria-label={copy.hero.macMenuLabel}
+            id="desktop-download-menu"
+            aria-label={copy.hero.desktopMenuLabel}
             data-dl-menu
             hidden
           >
@@ -59,48 +86,62 @@ const copy = t(locale);
               href={MACOS_ARM64_URL}
               target="_blank"
               rel="noopener noreferrer"
-              data-dl-item
+              data-platform="mac-arm"
             >
+              <span class="dl-ic"><Icon name="apple" size={16} /></span>
               <span class="dl-info">
                 <strong>{copy.hero.macArmTitle}</strong>
                 <small>{copy.hero.macArmSub}</small>
               </span>
+              <span class="dl-current">{copy.hero.currentDevice}</span>
               <span class="dl-go"><Icon name="arrow" size={15} /></span>
             </a>
             <a
               href={MACOS_X64_URL}
               target="_blank"
               rel="noopener noreferrer"
-              data-dl-item
+              data-platform="mac-intel"
             >
+              <span class="dl-ic"><Icon name="apple" size={16} /></span>
               <span class="dl-info">
                 <strong>{copy.hero.macIntelTitle}</strong>
                 <small>{copy.hero.macIntelSub}</small>
               </span>
+              <span class="dl-current">{copy.hero.currentDevice}</span>
+              <span class="dl-go"><Icon name="arrow" size={15} /></span>
+            </a>
+            <a
+              href={WINDOWS_X64_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-platform="win-x64"
+            >
+              <span class="dl-ic"><Icon name="monitor" size={16} /></span>
+              <span class="dl-info">
+                <strong>{copy.hero.winTitle}</strong>
+                <small>{copy.hero.winSub}</small>
+              </span>
+              <span class="dl-current">{copy.hero.currentDevice}</span>
               <span class="dl-go"><Icon name="arrow" size={15} /></span>
             </a>
           </div>
         </div>
+
         <a
-          class="btn btn-soft"
-          href={WINDOWS_X64_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {copy.hero.windows} <span class="arrow">→</span>
-        </a>
-        <a
-          class="btn btn-soft"
+          class="btn btn-soft hero-platform-btn"
           href={ANDROID_APK_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
+          <Icon name="android" size={16} />
           {copy.hero.android} <span class="arrow">→</span>
         </a>
-        <button class="btn btn-disabled" type="button" disabled>
+        <button class="btn btn-disabled hero-platform-btn" type="button" disabled>
+          <Icon name="apple" size={15} />
           {copy.hero.ios} <span class="soon-tag">{copy.hero.soon}</span>
         </button>
       </div>
+
       <div class="hero-sub" data-reveal style="--reveal-delay: .18s">
         <a class="hero-explore" href="#features">{copy.hero.explore} <span class="arrow">→</span></a>
       </div>
@@ -142,19 +183,122 @@ const copy = t(locale);
 </section>
 
 <script>
-  const dl = document.querySelector<HTMLElement>('[data-dl]');
-  const dlToggle = document.querySelector<HTMLButtonElement>('[data-dl-toggle]');
-  const dlMenu = document.querySelector<HTMLElement>('[data-dl-menu]');
+  type Platform = 'mac-arm' | 'mac-intel' | 'win-x64' | 'other';
 
-  if (dl && dlToggle && dlMenu) {
+  const dl = document.querySelector<HTMLElement>('[data-dl]');
+  const main = document.querySelector<HTMLAnchorElement>('[data-dl-main]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-dl-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-dl-menu]');
+
+  if (dl && main && toggle && menu) {
+    const labelEl = main.querySelector<HTMLElement>('[data-dl-main-label]');
+    const tagEl = main.querySelector<HTMLElement>('[data-dl-main-tag]');
+    const items = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a[data-platform]'));
+    const hrefs: Record<string, string> = {};
+    items.forEach((item) => {
+      if (item.dataset.platform) hrefs[item.dataset.platform] = item.href;
+    });
+
+    let current: Platform = 'mac-arm';
+
     const setOpen = (open: boolean) => {
-      dlToggle.setAttribute('aria-expanded', String(open));
-      dlMenu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
     };
 
-    dlToggle.addEventListener('click', (event) => {
+    const applyPlatform = (platform: Platform) => {
+      current = platform;
+      dl.dataset.platform = platform;
+
+      items.forEach((item) => {
+        if (item.dataset.platform === platform) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      });
+
+      if (!labelEl || !tagEl) return;
+
+      if (platform === 'other') {
+        main.href = '#desktop-download-menu';
+        main.removeAttribute('target');
+        labelEl.textContent = dl.dataset.labelGeneric || '';
+        tagEl.hidden = true;
+        return;
+      }
+
+      main.href = hrefs[platform] || main.href;
+      main.target = '_blank';
+      main.rel = 'noopener noreferrer';
+
+      if (platform === 'win-x64') {
+        labelEl.textContent = dl.dataset.labelWin || '';
+        tagEl.textContent = dl.dataset.tagWin || '';
+      } else {
+        labelEl.textContent = dl.dataset.labelMac || '';
+        tagEl.textContent = platform === 'mac-intel' ? dl.dataset.tagIntel || '' : dl.dataset.tagArm || '';
+      }
+      tagEl.hidden = false;
+    };
+
+    const detectPlatform = async (): Promise<Platform> => {
+      const ua = navigator.userAgent || '';
+      const platform = navigator.platform || '';
+
+      if (/iPhone|iPad|iPod|Android/i.test(ua)) return 'other';
+      if (/Windows/i.test(ua) || /^Win/i.test(platform)) return 'win-x64';
+
+      const isMac = /Macintosh|Mac OS X/i.test(ua) || /Mac/i.test(platform);
+      if (!isMac || navigator.maxTouchPoints > 1) return 'other';
+
+      const uaData = (
+        navigator as Navigator & {
+          userAgentData?: {
+            getHighEntropyValues?: (
+              hints: string[],
+            ) => Promise<{ architecture?: string; bitness?: string }>;
+          };
+        }
+      ).userAgentData;
+
+      if (uaData?.getHighEntropyValues) {
+        try {
+          const hints = await uaData.getHighEntropyValues(['architecture', 'bitness']);
+          if (hints.architecture === 'x86' && hints.bitness === '64') return 'mac-intel';
+          if (hints.architecture === 'arm') return 'mac-arm';
+        } catch {
+          /* fall through to WebGL check */
+        }
+      }
+
+      // Safari reports MacIntel on Apple Silicon, so check the GPU renderer.
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl') as WebGLRenderingContext | null;
+        const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+        if (gl && ext) {
+          const key = (ext as unknown as { UNMASKED_RENDERER_WEBGL: number }).UNMASKED_RENDERER_WEBGL;
+          const renderer = String(gl.getParameter(key));
+          if (/intel/i.test(renderer)) return 'mac-intel';
+          if (/apple/i.test(renderer)) return 'mac-arm';
+        }
+      } catch {
+        /* fall through */
+      }
+
+      return 'mac-arm';
+    };
+
+    toggle.addEventListener('click', (event) => {
       event.stopPropagation();
-      setOpen(dlToggle.getAttribute('aria-expanded') !== 'true');
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    main.addEventListener('click', (event) => {
+      if (current === 'other') {
+        event.preventDefault();
+        setOpen(true);
+        return;
+      }
+      setOpen(false);
     });
 
     document.addEventListener('click', (event) => {
@@ -162,15 +306,19 @@ const copy = t(locale);
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && dlToggle.getAttribute('aria-expanded') === 'true') {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
-        dlToggle.focus();
+        toggle.focus();
       }
     });
 
-    dlMenu.addEventListener('click', (event) => {
+    menu.addEventListener('click', (event) => {
       if ((event.target as HTMLElement).closest('a')) setOpen(false);
     });
+
+    detectPlatform()
+      .then(applyPlatform)
+      .catch(() => {});
   }
 </script>
 
@@ -272,28 +420,107 @@ const copy = t(locale);
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 10px;
     margin-top: 28px;
   }
 
-  /* ---------- macOS architecture menu ---------- */
+  /* ---------- desktop download split button ---------- */
   .dl {
     position: relative;
     display: inline-flex;
   }
 
-  .dl-btn {
-    padding: 0 14px 0 18px;
-    gap: 8px;
+  .dl-split {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 12px;
+    box-shadow:
+      0 1px 2px rgba(23, 22, 20, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
-  .dl-btn :global(svg) {
+  .dl-split .btn {
+    height: 44px;
+    border-radius: 0;
+    background: var(--coal);
+    color: var(--ivory);
+    box-shadow: none;
+  }
+
+  .dl-split .btn:hover {
+    background: #3d3a36;
+  }
+
+  .dl-split .btn:active {
+    transform: scale(0.97);
+  }
+
+  .dl .dl-main {
+    gap: 8px;
+    padding: 0 12px 0 15px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .dl .dl-toggle {
+    flex-shrink: 0;
+    padding: 0 11px;
+    border-left: 1px solid rgba(255, 249, 239, 0.18);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .dl-toggle :global(svg) {
     transition: transform var(--fade) var(--ease);
   }
 
-  .dl-btn[aria-expanded='true'] :global(svg) {
+  .dl-toggle[aria-expanded='true'] :global(svg) {
     transform: rotate(180deg);
+  }
+
+  .dl-main-ic {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .dl-main-ic > span {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .dl-main-ic .dl-ic-win {
+    display: none;
+  }
+
+  .dl[data-platform='win-x64'] .dl-ic-mac,
+  .dl[data-platform='other'] .dl-ic-mac {
+    display: none;
+  }
+
+  .dl[data-platform='win-x64'] .dl-main-ic .dl-ic-win,
+  .dl[data-platform='other'] .dl-main-ic .dl-ic-win {
+    display: inline-grid;
+  }
+
+  .dl-main-label {
+    font-size: 14px;
+    font-weight: 550;
+    white-space: nowrap;
+  }
+
+  .dl-main-tag {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 249, 239, 0.14);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: rgba(255, 249, 239, 0.75);
+    white-space: nowrap;
   }
 
   .dl-menu {
@@ -304,7 +531,7 @@ const copy = t(locale);
     display: flex;
     flex-direction: column;
     gap: 2px;
-    width: 292px;
+    width: 344px;
     padding: 6px;
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -318,9 +545,8 @@ const copy = t(locale);
   .dl-menu a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 12px;
+    gap: 10px;
+    padding: 9px 10px;
     border-radius: 10px;
     color: var(--ink);
     transition: background var(--fade) var(--ease);
@@ -330,25 +556,69 @@ const copy = t(locale);
     background: var(--side);
   }
 
+  .dl-menu a[aria-current='true'] {
+    background: var(--side);
+  }
+
+  .dl-ic {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--quiet);
+    color: var(--ink);
+    transition:
+      background var(--fade) var(--ease),
+      color var(--fade) var(--ease);
+  }
+
+  .dl-menu a[aria-current='true'] .dl-ic {
+    background: var(--tint);
+    color: var(--accent);
+  }
+
   .dl-info {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
   }
 
   .dl-info strong {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--ink);
+    white-space: nowrap;
   }
 
   .dl-info small {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     letter-spacing: 0.02em;
     color: var(--dim);
+    white-space: nowrap;
+  }
+
+  .dl-current {
+    display: none;
+    flex-shrink: 0;
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: var(--tint);
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .dl-menu a[aria-current='true'] .dl-current {
+    display: inline-block;
   }
 
   .dl-go {
@@ -572,19 +842,31 @@ const copy = t(locale);
     }
   }
 
-  @media (max-width: 440px) {
+  @media (max-width: 640px) {
     .hero-actions {
       flex-direction: column;
       align-items: stretch;
     }
 
-    .hero-actions .btn {
+    .hero-actions > .btn,
+    .hero-actions > .hero-platform-btn {
       width: 100%;
     }
 
     .hero-actions .dl {
       display: block;
       width: 100%;
+    }
+
+    .dl-split {
+      display: flex;
+      width: 100%;
+    }
+
+    .dl .dl-main {
+      flex: 1;
+      min-width: 0;
+      justify-content: center;
     }
 
     .dl-menu {
@@ -595,6 +877,26 @@ const copy = t(locale);
     .hero-meta {
       gap: 7px 14px;
       font-size: 10px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .dl .dl-main {
+      gap: 6px;
+      padding: 0 10px 0 12px;
+    }
+
+    .dl-main-label {
+      font-size: 13px;
+    }
+
+    .dl-main-tag {
+      padding: 2px 5px;
+      font-size: 8.5px;
+    }
+
+    .dl .dl-toggle {
+      padding: 0 9px;
     }
   }
 

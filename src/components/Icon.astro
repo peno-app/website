@@ -8,6 +8,7 @@ import Globe from '@lucide/astro/icons/globe';
 import Layers from '@lucide/astro/icons/layers';
 import Lock from '@lucide/astro/icons/lock';
 import MessageSquare from '@lucide/astro/icons/message-square';
+import Monitor from '@lucide/astro/icons/monitor';
 import Paperclip from '@lucide/astro/icons/paperclip';
 import Pin from '@lucide/astro/icons/pin';
 import Plus from '@lucide/astro/icons/plus';
@@ -16,6 +17,8 @@ import Smartphone from '@lucide/astro/icons/smartphone';
 import Sparkles from '@lucide/astro/icons/sparkles';
 import Terminal from '@lucide/astro/icons/terminal';
 import Zap from '@lucide/astro/icons/zap';
+import androidMark from 'simple-icons/icons/android.svg?raw';
+import appleMark from 'simple-icons/icons/apple.svg?raw';
 import githubMark from 'simple-icons/icons/github.svg?raw';
 
 interface Props {
@@ -37,6 +40,7 @@ const icons = {
   globe: Globe,
   layers: Layers,
   lock: Lock,
+  monitor: Monitor,
   paperclip: Paperclip,
   phone: Smartphone,
   pin: Pin,
@@ -48,21 +52,31 @@ const icons = {
 };
 
 const Glyph = icons[name as keyof typeof icons];
-const githubPaths = githubMark
-  .replace(/^<svg[^>]*>/, '')
-  .replace(/<\/svg>\s*$/, '')
-  .replace(/<title>[\s\S]*?<\/title>/, '');
+
+const brandMarks: Record<string, string> = {
+  android: androidMark,
+  apple: appleMark,
+  github: githubMark,
+};
+const brandInner = (markup?: string) =>
+  markup
+    ? markup
+        .replace(/^<svg[^>]*>/, '')
+        .replace(/<\/svg>\s*$/, '')
+        .replace(/<title>[\s\S]*?<\/title>/, '')
+    : '';
+const brand = brandInner(brandMarks[name]);
 ---
 
 {
-  name === 'github' ? (
+  brand ? (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
-      set:html={githubPaths}
+      set:html={brand}
     />
   ) : (
     Glyph && <Glyph size={size} stroke-width={stroke} aria-hidden="true" />
