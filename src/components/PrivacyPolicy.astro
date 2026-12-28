@@ -55,13 +55,7 @@ const p = privacyCopy[locale];
       <h2>{p.contactTitle}</h2>
       <p>
         {p.contactBody}{' '}
-        <a
-          href="https://github.com/peno-app/peno/issues"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {p.contactLinkLabel} <span aria-hidden="true">↗</span>
-        </a>
+        <a href={`mailto:${p.contactLinkLabel}`}>{p.contactLinkLabel}</a>
       </p>
     </section>
   </article>

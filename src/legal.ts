@@ -77,8 +77,8 @@ const en: PrivacyCopy = {
     },
   ],
   contactTitle: 'Contact',
-  contactBody: 'Questions about privacy? Open an issue in our GitHub repository:',
-  contactLinkLabel: 'github.com/peno-app/peno/issues',
+  contactBody: 'Questions about privacy? Email us at',
+  contactLinkLabel: 'hi@peno.app',
   backHome: 'Back to home',
 };
 
@@ -130,8 +130,8 @@ const zh: PrivacyCopy = {
     },
   ],
   contactTitle: '联系我们',
-  contactBody: '如有隐私相关问题，欢迎在 GitHub 仓库提交 issue：',
-  contactLinkLabel: 'github.com/peno-app/peno/issues',
+  contactBody: '如有隐私相关问题，请发送邮件至',
+  contactLinkLabel: 'hi@peno.app',
   backHome: '返回首页',
 };
 
@@ -185,8 +185,8 @@ const ja: PrivacyCopy = {
     },
   ],
   contactTitle: 'お問い合わせ',
-  contactBody: 'プライバシーに関するご質問は、GitHub リポジトリの Issue でお知らせください：',
-  contactLinkLabel: 'github.com/peno-app/peno/issues',
+  contactBody: 'プライバシーに関するご質問は、メールでお問い合わせください：',
+  contactLinkLabel: 'hi@peno.app',
   backHome: 'ホームに戻る',
 };
 
