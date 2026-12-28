@@ -349,7 +349,7 @@ const zh: Dictionary = {
     description:
       'Peno 将 Claude Code、Codex、Pi 等智能体汇聚到一个优雅的 macOS 应用中。关闭窗口后会话继续运行，还能在手机上随时接着处理。',
     image: '/og-zh.png',
-    imageAlt: 'Peno — 所有 AI 编程智能体。一个原生工作区。',
+    imageAlt: 'Peno — 所有 AI 编程智能体，一个原生工作区',
   },
   nav: {
     links: [
@@ -371,8 +371,8 @@ const zh: Dictionary = {
   },
   hero: {
     pill: 'AI 编程工作区 · macOS',
-    title1: '所有智能体。',
-    title2: '一个原生工作区。',
+    title1: '所有智能体',
+    title2: '一个原生工作区',
     lead: 'Peno 将 Claude Code、Codex、Pi 等十款 AI 编程智能体汇聚到一个优雅的 macOS 应用中。直接聊天、审批改动，让每个会话持续运行——继续使用你已有的订阅。',
     macos: '下载 macOS 版',
     android: '下载 Android 版',
@@ -444,22 +444,22 @@ const zh: Dictionary = {
     eyebrow: '为什么选 Peno',
     headingPre: '为你',
     headingEm: '现有',
-    headingPost: '的工作方式而建。',
+    headingPost: '的工作方式而建',
     lead: '无需注册新账号、无需绑定信用卡、没有迁移成本。Peno 围绕你已经在用的工具、文件夹和订阅展开。',
     items: [
       {
         num: '01',
-        title: '继续用你已有的智能体。',
+        title: '继续用你已有的智能体',
         copy: 'Claude Code、Codex、Pi 等等——保留你正在使用的订阅和项目文件夹。Peno 绝不会把你的工作转到云端智能体上。',
       },
       {
         num: '02',
-        title: '关掉窗口，会话继续。',
+        title: '关掉窗口，会话继续',
         copy: '开始一个长任务后直接关掉窗口。Peno 会在后台让会话持续运行，等你回来时工作已经就绪。',
       },
       {
         num: '03',
-        title: '离开电脑也能继续。',
+        title: '离开电脑也能继续',
         copy: '手机配对一次，就能随时跟进实时会话、发送提示词或照片，并在任何地方审批改动。',
       },
     ],
@@ -472,7 +472,7 @@ const zh: Dictionary = {
   features: {
     eyebrow: '工作区',
     headingPre: '一个会话所需的',
-    headingEm: '全部。',
+    headingEm: '全部',
     lead: '围绕每个智能体的完整工作区——无需浏览器标签页，无需复制粘贴，上下文不丢失。',
     cards: {
       chat: {
@@ -520,7 +520,7 @@ const zh: Dictionary = {
   privacy: {
     eyebrow: '隐私优先',
     headingPre: '你的代码始终',
-    headingEm: '属于你。',
+    headingEm: '属于你',
     lead: 'Peno 直接运行在你的 Mac 上，使用你已有的账号和订阅。没有 Peno 账号，没有云端工作区，也没有横在你和智能体之间的中间商。',
     macLabel: '在你的 Mac 上',
     phoneLabel: '在你的手机上',
@@ -555,7 +555,7 @@ const zh: Dictionary = {
   mobile: {
     eyebrow: '随时随地',
     headingLead: '离开桌面，',
-    headingEm: '会话继续。',
+    headingEm: '会话继续',
     lead: '手机配对一次，就能在任何地方继续工作——实时查看回复、发送提示词、随时审批改动。',
     bullets: [
       {
@@ -607,7 +607,7 @@ const zh: Dictionary = {
   download: {
     eyebrow: '获取 Peno',
     headingPre: '下载，打开文件夹，',
-    headingEm: '开始编码。',
+    headingEm: '开始编码',
     lead: 'Peno 免费且开源，提供 macOS 和 Android 应用。使用你已有的智能体——只要安装并登录，Peno 就能找到它。',
     steps: [
       {
@@ -650,7 +650,7 @@ const zh: Dictionary = {
       github: 'GitHub',
     },
     agentsLabel: '支持的智能体',
-    copyright: '© 2026 Peno. 隐私优先。',
+    copyright: '© 2026 Peno. 隐私优先',
     langs: 'macOS · English / 简体中文 / 日本語',
   },
 };
