@@ -150,6 +150,10 @@ const copy = t(locale);
 
       <div class="hero-sub" data-reveal style="--reveal-delay: .18s">
         <a class="hero-explore" href="#features">{copy.hero.explore} <span class="arrow">→</span></a>
+        <a class="hero-explore hero-film-link" href="#film">
+          <span class="hero-film-ic" aria-hidden="true"><Icon name="play" size={11} /></span>
+          {copy.hero.watchFilm}
+        </a>
       </div>
       <ul class="hero-meta" data-reveal style="--reveal-delay: .21s">
         {copy.hero.meta.map((item) => <li>{item}</li>)}
@@ -647,6 +651,11 @@ const copy = t(locale);
   }
 
   .hero-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 22px;
     margin-top: 16px;
   }
 
@@ -675,6 +684,29 @@ const copy = t(locale);
 
   .hero-explore:hover .arrow {
     transform: translateX(3px);
+  }
+
+  .hero-film-ic {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--accent);
+    transition:
+      background var(--fade) var(--ease),
+      color var(--fade) var(--ease);
+  }
+
+  .hero-film-ic :global(svg) {
+    fill: currentColor;
+    margin-left: 1px;
+  }
+
+  .hero-film-link:hover .hero-film-ic {
+    background: var(--orange);
+    color: var(--coal);
   }
 
   .hero-meta {

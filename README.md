@@ -43,6 +43,7 @@ Run from this directory:
 │   ├── og-zh.png
 │   ├── og-ja.png
 │   ├── fonts/                   # Self-hosted Inter Tight, Inter, JetBrains Mono
+│   ├── video/                   # 45s promo film (1080p + 720p faststart MP4) + WebP poster
 │   └── mockups/                 # V2 product screens (WebP, light + dark) for the showcase
 ├── src/
 │   ├── consts.ts                # Download links (macOS, Windows, Android, iOS TestFlight)
@@ -53,6 +54,7 @@ Run from this directory:
 │   │   ├── Nav.astro            # Sticky glass nav, scrollspy, mobile menu, language switcher
 │   │   ├── Hero.astro           # Hero copy, CTA buttons, agent marquee
 │   │   ├── Showcase.astro       # Interactive product tour: desktop + phone, screens, light/dark
+│   │   ├── Film.astro           # Click-to-play promo film with poster and chapter captions
 │   │   ├── Pillars.astro        # Three product promises with V2-style mini visuals
 │   │   ├── FeatureBento.astro   # Feature grid with mini product UIs + approval demo
 │   │   ├── Privacy.astro        # User-facing privacy and trust section
