@@ -12,8 +12,11 @@ Inter (body) and JetBrains Mono (labels) in `public/fonts/`. UI icons come from
 [Lucide](https://lucide.dev) (`@lucide/astro`) and the GitHub mark from
 [Simple Icons](https://simpleicons.org) — no hand-drawn SVG paths.
 
-The site is available in English (`/`), Simplified Chinese (`/zh/`) and Japanese (`/ja/`), with a
-language switcher in the navigation, localized metadata and `hreflang` alternates.
+The site is available in 11 languages, matching the Orca language list: English (`/`),
+Simplified Chinese (`/zh/`), Traditional Chinese (`/zh-tw/`), Korean (`/ko/`), Japanese (`/ja/`),
+Spanish (`/es/`), French (`/fr/`), Brazilian Portuguese (`/pt-br/`), Russian (`/ru/`),
+Turkish (`/tr/`) and German (`/de/`). Every page has a language switcher, localized metadata
+and `hreflang` alternates.
 
 ## Commands
 
@@ -39,16 +42,23 @@ Run from this directory:
 │   ├── favicon.ico              # 16/32/48 favicon
 │   ├── favicon-32x32.png / favicon-48x48.png / apple-touch-icon.png
 │   ├── icon-192.png / icon-512.png / site.webmanifest
-│   ├── og.png                   # 1200×630 social share cards (en / zh / ja)
-│   ├── og-zh.png
-│   ├── og-ja.png
-│   ├── fonts/                   # Self-hosted Inter Tight, Inter, JetBrains Mono
+│   ├── og.png                   # 1200×630 social share cards (one per locale)
+│   ├── og-<locale>.png
+│   ├── fonts/                   # Self-hosted Inter Tight, Inter, JetBrains Mono (latin / latin-ext / cyrillic)
 │   ├── video/                   # 45s promo film (1080p + 720p faststart MP4) + WebP poster
 │   └── mockups/                 # V2 product screens (WebP, light + dark) for the showcase
 ├── src/
 │   ├── consts.ts                # Download links (macOS, Windows, Android, iOS TestFlight)
-│   ├── i18n.ts                  # Locales, dictionaries and shared agent list
-│   ├── legal.ts                 # Privacy policy + support copy and paths
+│   ├── i18n/
+│   │   ├── index.ts             # Locales, locale metadata, dictionaries and shared agent list
+│   │   ├── en.ts                # English copy — source of truth for the Dictionary type
+│   │   ├── zh.ts / zh-tw.ts / ko.ts / ja.ts / es.ts / fr.ts / pt-br.ts / ru.ts / tr.ts / de.ts
+│   │   └── ...                  # Each locale is typed against Dictionary, so missing keys fail at build
+│   ├── legal.ts                 # Privacy policy + support copy types and path helpers
+│   ├── legal/
+│   │   ├── en.ts                # Privacy policy + support copy per locale
+│   │   ├── zh.ts / zh-tw.ts / ...
+│   │   └── de.ts
 │   ├── assets/agents/           # Provider marks copied from peno-provider-icons
 │   ├── components/              # All copy comes from the locale dictionary
 │   │   ├── Nav.astro            # Sticky glass nav, scrollspy, mobile menu, language switcher
@@ -71,18 +81,16 @@ Run from this directory:
 │   │   ├── Site.astro           # Shared page shell for every locale
 │   │   └── Legal.astro          # Simplified header/footer shell for legal pages
 │   ├── pages/
-│   │   ├── index.astro           # English (/)
+│   │   ├── index.astro           # English homepage (/)
 │   │   ├── privacy.astro         # English privacy policy (/privacy/)
 │   │   ├── support.astro         # English support page (/support/)
+│   │   ├── [locale]/
+│   │   │   ├── index.astro       # All non-default locale homepages
+│   │   │   ├── privacy.astro     # All non-default locale privacy policies
+│   │   │   └── support.astro     # All non-default locale support pages
 │   │   ├── robots.txt.ts         # robots.txt endpoint
-│   │   ├── 404.astro             # Custom noindex 404 page
-│   │   ├── zh/index.astro        # Simplified Chinese (/zh/)
-│   │   ├── zh/privacy.astro      # Chinese privacy policy (/zh/privacy/)
-│   │   ├── zh/support.astro      # Chinese support page (/zh/support/)
-│   │   ├── ja/index.astro        # Japanese (/ja/)
-│   │   ├── ja/privacy.astro      # Japanese privacy policy (/ja/privacy/)
-│   │   └── ja/support.astro      # Japanese support page (/ja/support/)
-│   └── styles/global.css        # V2 design tokens, buttons, shared layout
+│   │   └── 404.astro             # Custom noindex 404 page
+│   └── styles/global.css        # V2 design tokens, buttons, shared layout, fonts
 ├── scripts/check-links.mjs      # Internal link + anchor checker for dist/
 ├── .github/workflows/ci.yml     # Type check, build and link check on push/PR
 └── package.json
@@ -94,9 +102,11 @@ point to the platform download links (`MACOS_ARM64_URL`, `MACOS_X64_URL`, `WINDO
 `LINUX_X64_URL`), `ANDROID_APK_URL` (the latest independent `android-v*` release) and
 `IOS_TESTFLIGHT_URL` in `src/consts.ts`.
 
-To add or change copy, edit the `en` dictionary in `src/i18n.ts` first; `zh` and `ja` are typed
-against it so missing keys fail at build time. Product screenshots and the small sample data inside
-the mini mockups stay in English to match the real app UI.
+To add or change copy, edit the `en` dictionary in `src/i18n/en.ts` first; every other locale is
+typed against the same `Dictionary`, so missing or extra keys fail at build time. Add a new locale
+by adding its dictionary and legal copy, registering it in `src/i18n/index.ts`, `src/legal.ts`,
+`astro.config.mjs` and adding its `public/og-<locale>.png` share card. Product screenshots and the
+small sample data inside the mini mockups stay in English to match the real app UI.
 
 Agent marks in the marquee, download steps, bento mockups and footer are the same SVG assets
 shipped by the apps (`../peno/apps/peno-provider-icons/assets`) copied into `src/assets/agents/`
@@ -106,15 +116,14 @@ Motion follows the design handoff: 120 ms hover washes, 180 ms crossfades, no lo
 unless it carries state, and every animation is disabled under `prefers-reduced-motion`.
 
 Social sharing uses canonical Open Graph, Twitter card and JSON-LD tags built in
-`src/layouts/Layout.astro`, including localized titles, descriptions, `og:locale`, share images
-(`og.png`, `og-zh.png`, `og-ja.png`, each 1200×630) and `hreflang` alternates for all three
-locales. The canonical origin is `https://peno.app` (override with the `SITE_URL` environment
+`src/layouts/Layout.astro`, including localized titles, descriptions, `og:locale`, a localized
+1200×630 share image (`og.png`, `og-<locale>.png`) and `hreflang` alternates for all 11 locales. The canonical origin is `https://peno.app` (override with the `SITE_URL` environment
 variable at build time).
 
-The privacy policy lives at `/privacy/` and the support page at `/support/` (plus `/zh/…` and
-`/ja/…`), both linked from the footer. `@astrojs/sitemap` generates localized sitemap files with
+The privacy policy lives at `/privacy/` and the support page at `/support/` (plus a localized
+`/<locale>/…` path for every other language), both linked from the footer. `@astrojs/sitemap` generates localized sitemap files with
 `hreflang` alternates (`/sitemap-index.xml`), and `/robots.txt` points crawlers at the sitemap.
-A custom noindex `404.html` links back to the homepage and support page. Copy for all three languages is in `src/legal.ts`; the
+A custom noindex `404.html` links back to the homepage and support page. Copy for all languages is split under `src/legal/` and re-exported by `src/legal.ts`; the
 pages use `Legal.astro` (simplified legal header/footer), `Layout.astro` with `jsonLd={false}`
 and their own `hreflang` alternates. The support page lists `hi@peno.app`, GitHub Issues and a
 short FAQ with native `<details>` disclosure.

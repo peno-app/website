@@ -439,6 +439,13 @@ const copy = t(locale);
     white-space: pre-line;
   }
 
+  :global(html[lang='ko']) h1 {
+    font-size: clamp(1.85rem, 3.4vw + 0.8rem, 4rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    white-space: pre-line;
+  }
+
   .hero-lead {
     max-width: 62ch;
     margin-top: 20px;
