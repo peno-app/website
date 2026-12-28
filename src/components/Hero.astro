@@ -1,7 +1,13 @@
 ---
 import Showcase from './Showcase.astro';
 import AgentIcon from './AgentIcon.astro';
-import { ANDROID_APK_URL, RELEASES_URL } from '../consts';
+import Icon from './Icon.astro';
+import {
+  ANDROID_APK_URL,
+  MACOS_ARM64_URL,
+  MACOS_X64_URL,
+  WINDOWS_X64_URL,
+} from '../consts';
 import { t, agents, type Locale } from '../i18n';
 
 interface Props {
@@ -29,13 +35,59 @@ const copy = t(locale);
         {copy.hero.lead}
       </p>
       <div class="hero-actions" data-reveal style="--reveal-delay: .15s">
+        <div class="dl" data-dl>
+          <button
+            class="btn btn-primary dl-btn"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="mac-download-menu"
+            aria-label={`${copy.hero.macos} — ${copy.hero.macMenuLabel}`}
+            data-dl-toggle
+          >
+            {copy.hero.macos}
+            <Icon name="down" size={14} />
+          </button>
+          <div
+            class="dl-menu"
+            id="mac-download-menu"
+            aria-label={copy.hero.macMenuLabel}
+            data-dl-menu
+            hidden
+          >
+            <a
+              href={MACOS_ARM64_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dl-item
+            >
+              <span class="dl-info">
+                <strong>{copy.hero.macArmTitle}</strong>
+                <small>{copy.hero.macArmSub}</small>
+              </span>
+              <span class="dl-go"><Icon name="arrow" size={15} /></span>
+            </a>
+            <a
+              href={MACOS_X64_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dl-item
+            >
+              <span class="dl-info">
+                <strong>{copy.hero.macIntelTitle}</strong>
+                <small>{copy.hero.macIntelSub}</small>
+              </span>
+              <span class="dl-go"><Icon name="arrow" size={15} /></span>
+            </a>
+          </div>
+        </div>
         <a
-          class="btn btn-primary"
-          href={RELEASES_URL}
+          class="btn btn-soft"
+          href={WINDOWS_X64_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {copy.hero.macos} <span class="arrow">→</span>
+          {copy.hero.windows} <span class="arrow">→</span>
         </a>
         <a
           class="btn btn-soft"
@@ -89,6 +141,39 @@ const copy = t(locale);
   </div>
 </section>
 
+<script>
+  const dl = document.querySelector<HTMLElement>('[data-dl]');
+  const dlToggle = document.querySelector<HTMLButtonElement>('[data-dl-toggle]');
+  const dlMenu = document.querySelector<HTMLElement>('[data-dl-menu]');
+
+  if (dl && dlToggle && dlMenu) {
+    const setOpen = (open: boolean) => {
+      dlToggle.setAttribute('aria-expanded', String(open));
+      dlMenu.hidden = !open;
+    };
+
+    dlToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setOpen(dlToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!dl.contains(event.target as Node)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && dlToggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        dlToggle.focus();
+      }
+    });
+
+    dlMenu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+  }
+</script>
+
 <style>
   .hero {
     position: relative;
@@ -128,7 +213,7 @@ const copy = t(locale);
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 780px;
+    max-width: 980px;
     margin: 0 auto;
     text-align: center;
   }
@@ -190,6 +275,99 @@ const copy = t(locale);
     justify-content: center;
     gap: 10px;
     margin-top: 28px;
+  }
+
+  /* ---------- macOS architecture menu ---------- */
+  .dl {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .dl-btn {
+    padding: 0 14px 0 18px;
+    gap: 8px;
+  }
+
+  .dl-btn :global(svg) {
+    transition: transform var(--fade) var(--ease);
+  }
+
+  .dl-btn[aria-expanded='true'] :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .dl-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 292px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow:
+      0 18px 44px -18px rgba(23, 22, 20, 0.35),
+      0 2px 6px rgba(23, 22, 20, 0.08);
+    text-align: left;
+  }
+
+  .dl-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--ink);
+    transition: background var(--fade) var(--ease);
+  }
+
+  .dl-menu a:hover {
+    background: var(--side);
+  }
+
+  .dl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .dl-info strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .dl-info small {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    color: var(--dim);
+  }
+
+  .dl-go {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--quiet);
+    color: var(--dim);
+    transition:
+      background var(--fade) var(--ease),
+      color var(--fade) var(--ease);
+  }
+
+  .dl-menu a:hover .dl-go {
+    background: var(--tint);
+    color: var(--accent);
   }
 
   .hero-sub {
@@ -401,6 +579,16 @@ const copy = t(locale);
     }
 
     .hero-actions .btn {
+      width: 100%;
+    }
+
+    .hero-actions .dl {
+      display: block;
+      width: 100%;
+    }
+
+    .dl-menu {
+      right: 0;
       width: 100%;
     }
 

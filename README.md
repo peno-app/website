@@ -69,7 +69,8 @@ Run from this directory:
 
 The site speaks to end users, not Peno contributors: keep copy focused on outcomes and avoid
 internal architecture terms. The GitHub repository link is `REPO_URL`, macOS download buttons
-point to `RELEASES_URL`, and the Android APK link is `ANDROID_APK_URL` in `src/consts.ts`.
+point to the platform download links (`MACOS_ARM64_URL`, `MACOS_X64_URL`, `WINDOWS_X64_URL`) and
+`ANDROID_APK_URL` in `src/consts.ts`.
 
 To add or change copy, edit the `en` dictionary in `src/i18n.ts` first; `zh` and `ja` are typed
 against it so missing keys fail at build time. Product screenshots and the small sample data inside

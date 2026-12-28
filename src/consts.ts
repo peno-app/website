@@ -1,4 +1,23 @@
 export const REPO_URL = 'https://github.com/peno-app/peno';
 export const RELEASES_URL = `${REPO_URL}/releases`;
-export const ANDROID_APK_URL =
-  'https://github.com/peno-app/peno/releases/download/v1.0.0/peno-mobile-1.0.0-android.apk';
+
+export const RELEASE_VERSION = '1.0.0';
+
+const releaseAsset = (name: string) =>
+  `${REPO_URL}/releases/download/v${RELEASE_VERSION}/${name}`;
+
+/** macOS Apple Silicon build (published in v1.0.0). */
+export const MACOS_ARM64_URL = releaseAsset(`Peno-${RELEASE_VERSION}-macos-arm64.zip`);
+
+/**
+ * macOS Intel and Windows builds are not part of the v1.0.0 release yet.
+ * They fall back to the Releases page until those assets ship, then switch
+ * these two to releaseAsset(`Peno-${RELEASE_VERSION}-macos-x64.zip`) and
+ * releaseAsset(`Peno-${RELEASE_VERSION}-windows-x64.zip`).
+ */
+export const MACOS_X64_URL = RELEASES_URL;
+export const WINDOWS_X64_URL = RELEASES_URL;
+
+export const ANDROID_APK_URL = releaseAsset(
+  `peno-mobile-${RELEASE_VERSION}-android.apk`,
+);
