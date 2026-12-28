@@ -1,0 +1,80 @@
+---
+/*
+ * Provider marks shared with the Peno apps
+ * (peno/apps/peno-provider-icons/assets), inlined so they inherit currentColor.
+ */
+import antigravity from '../assets/agents/antigravity.svg?raw';
+import claude from '../assets/agents/claude.svg?raw';
+import codebuddy from '../assets/agents/codebuddy.svg?raw';
+import codex from '../assets/agents/codex.svg?raw';
+import commandcode from '../assets/agents/commandcode.svg?raw';
+import dsh from '../assets/agents/dsh.svg?raw';
+import fx from '../assets/agents/fx.svg?raw';
+import opencode from '../assets/agents/opencode.svg?raw';
+import pi from '../assets/agents/pi.svg?raw';
+import qoder from '../assets/agents/qoder.svg?raw';
+
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 14 } = Astro.props;
+
+const marks: Record<string, string> = {
+  claude,
+  pi,
+  codex,
+  qoder,
+  codebuddy,
+  antigravity,
+  commandcode,
+  opencode,
+  dsh,
+  fx,
+};
+
+const byDisplayName: Record<string, string> = {
+  'Claude Code': 'claude',
+  Pi: 'pi',
+  Codex: 'codex',
+  Qoder: 'qoder',
+  CodeBuddy: 'codebuddy',
+  Antigravity: 'antigravity',
+  'Command Code': 'commandcode',
+  OpenCode: 'opencode',
+  'DeepSeek Harness': 'dsh',
+  fx: 'fx',
+};
+
+const id = byDisplayName[name] ?? name;
+const mark = marks[id];
+---
+
+{
+  mark && (
+    <span
+      class="agent-mark"
+      aria-hidden="true"
+      style={`--agent-size:${size}px`}
+      set:html={mark}
+    />
+  )
+}
+
+<style>
+  .agent-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--agent-size, 14px);
+    height: var(--agent-size, 14px);
+    line-height: 0;
+  }
+
+  .agent-mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

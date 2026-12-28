@@ -42,6 +42,7 @@ Run from this directory:
 ├── src/
 │   ├── consts.ts                # Shared links (GitHub repo and Releases URL)
 │   ├── i18n.ts                  # Locales, dictionaries and shared agent list
+│   ├── assets/agents/           # Provider marks copied from peno-provider-icons
 │   ├── components/              # All copy comes from the locale dictionary
 │   │   ├── Nav.astro            # Sticky glass nav, scrollspy, mobile menu, language switcher
 │   │   ├── Hero.astro           # Hero copy, CTA buttons, agent marquee
@@ -53,6 +54,7 @@ Run from this directory:
 │   │   ├── Download.astro       # Download steps, release card and roadmap
 │   │   ├── Footer.astro
 │   │   ├── Logo.astro
+│   │   ├── AgentIcon.astro       # Monochrome provider marks (currentColor)
 │   │   └── Icon.astro            # Lucide + Simple Icons wrapper
 │   ├── layouts/
 │   │   ├── Layout.astro         # Head, meta, hreflang, JSON-LD, fonts, scroll reveal
@@ -72,6 +74,10 @@ point to `RELEASES_URL`, and the Android APK link is `ANDROID_APK_URL` in `src/c
 To add or change copy, edit the `en` dictionary in `src/i18n.ts` first; `zh` and `ja` are typed
 against it so missing keys fail at build time. Product screenshots and the small sample data inside
 the mini mockups stay in English to match the real app UI.
+
+Agent marks in the marquee, download steps, bento mockups and footer are the same SVG assets
+shipped by the apps (`../peno/apps/peno-provider-icons/assets`) copied into `src/assets/agents/`
+and rendered through `AgentIcon.astro` so they follow the surrounding text color.
 
 Motion follows the design handoff: 120 ms hover washes, 180 ms crossfades, no looping motion
 unless it carries state, and every animation is disabled under `prefers-reduced-motion`.

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import AgentIcon from './AgentIcon.astro';
 import { t, type Locale } from '../i18n';
 
 interface Props {
@@ -33,7 +34,7 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
         <div class="chat-ui" aria-hidden="true">
           <div class="ui-user">Cache recent searches and make the cache keys case-insensitive.</div>
           <div class="ui-agent">
-            <span class="ui-avatar"><Icon name="sparkle" size={12} /></span>
+            <span class="ui-avatar"><AgentIcon name="Claude Code" size={13} /></span>
             <div class="ui-agent-meta"><strong>Claude Code</strong><span>10:42 AM</span></div>
           </div>
           <div class="ui-reply">
@@ -126,7 +127,7 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
             <span class="comp-plus"><Icon name="plus" size={12} /></span>
             <span class="comp-attach"><Icon name="paperclip" size={10} /> theme.ts</span>
             <span class="comp-right">
-              <span class="comp-model"><Icon name="sparkle" size={10} /> Sonnet 4.6</span>
+              <span class="comp-model"><AgentIcon name="Claude Code" size={11} /> Sonnet 4.6</span>
               <span class="comp-send"><Icon name="arrow" size={11} /></span>
             </span>
           </div>
@@ -146,12 +147,12 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
             <Icon name="down" size={11} />
           </div>
           <div class="ws-session current">
-            <span class="ws-tile"><Icon name="sparkle" size={11} /></span>
+            <span class="ws-tile"><AgentIcon name="Claude Code" size={12} /></span>
             <span>Cache search results</span>
             <em>2m</em>
           </div>
           <div class="ws-session">
-            <span class="ws-tile"><Icon name="terminal" size={11} /></span>
+            <span class="ws-tile"><AgentIcon name="Codex" size={12} /></span>
             <span>Review offline sync</span>
             <i class="ws-run"></i>
           </div>
@@ -162,7 +163,7 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
             <Icon name="down" size={11} />
           </div>
           <div class="ws-session">
-            <span class="ws-tile"><Icon name="sparkle" size={11} /></span>
+            <span class="ws-tile"><AgentIcon name="Claude Code" size={12} /></span>
             <span>Export recordings</span>
             <em>1d</em>
           </div>
@@ -176,7 +177,7 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
 
         <div class="sess-ui" aria-hidden="true">
           <div class="sess-row">
-            <span class="sess-tile"><Icon name="sparkle" size={12} /></span>
+            <span class="sess-tile"><AgentIcon name="Claude Code" size={13} /></span>
             <div>
               <strong>Cache search results</strong>
               <span class="sess-status hot"><Icon name="shield" size={9} /> Approval · Run the tests?</span>
@@ -184,7 +185,7 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
             <em>2m</em>
           </div>
           <div class="sess-row">
-            <span class="sess-tile"><Icon name="terminal" size={12} /></span>
+            <span class="sess-tile"><AgentIcon name="Codex" size={13} /></span>
             <div>
               <strong>Review offline sync</strong>
               <span class="sess-status hot"><i class="sess-dot"></i> Running · Reading sync.ts…</span>
@@ -192,7 +193,7 @@ const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
             <em>9m</em>
           </div>
           <div class="sess-row">
-            <span class="sess-tile"><Icon name="layers" size={12} /></span>
+            <span class="sess-tile"><AgentIcon name="Pi" size={13} /></span>
             <div>
               <strong>Fix tab navigation</strong>
               <span class="sess-status"><Icon name="pin" size={9} /> Pinned · Focus order fixed.</span>

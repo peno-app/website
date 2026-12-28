@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import AgentIcon from './AgentIcon.astro';
 import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
 import { t, agents, type Locale } from '../i18n';
 
@@ -34,7 +35,12 @@ const f = copy.footer;
       <div class="footer-col">
         <span class="col-label">{f.agentsLabel}</span>
         <ul class="agent-list">
-          {agents.map((agent) => <li>{agent}</li>)}
+          {agents.map((agent) => (
+            <li>
+              <AgentIcon name={agent} size={14} />
+              {agent}
+            </li>
+          ))}
         </ul>
       </div>
     </div>
@@ -98,9 +104,16 @@ const f = copy.footer;
   }
 
   .agent-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 12.5px;
     color: var(--d-dim);
     white-space: nowrap;
+  }
+
+  .agent-list :global(.agent-mark) {
+    color: var(--d-muted);
   }
 
   .footer-bottom {

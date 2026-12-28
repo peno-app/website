@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import AgentIcon from './AgentIcon.astro';
 import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
 import { t, agents, type Locale } from '../i18n';
 
@@ -42,7 +43,12 @@ const d = copy.download;
               )}
               {index === 1 && (
                 <div class="cli-chips">
-                  {agents.map((agent) => <span>{agent}</span>)}
+                  {agents.map((agent) => (
+                    <span class="cli-chip">
+                      <AgentIcon name={agent} size={13} />
+                      {agent}
+                    </span>
+                  ))}
                 </div>
               )}
             </div>
@@ -218,13 +224,20 @@ const d = copy.download;
   }
 
   .cli-chips span {
-    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background: var(--surface);
     font-family: var(--font-mono);
     font-size: 10px;
     color: var(--dim);
+  }
+
+  .cli-chips :global(.agent-mark) {
+    color: var(--accent);
   }
 
   /* ---------- download card ---------- */
