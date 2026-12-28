@@ -8,7 +8,9 @@ Built with Astro 7 as a static single-page site. No UI or CSS framework — the 
 V2 app design ("Signal"): the Peno logo palette of charcoal `#312F2C`, ivory `#FFF9EF` and signal
 orange `#FF8001`, set on a warm haze canvas `#F9F4EB` with fine hairline borders, tinted
 selections and matching light/dark app surfaces. Typography is self-hosted Inter Tight (display),
-Inter (body) and JetBrains Mono (labels) in `public/fonts/`.
+Inter (body) and JetBrains Mono (labels) in `public/fonts/`. UI icons come from
+[Lucide](https://lucide.dev) (`@lucide/astro`) and the GitHub mark from
+[Simple Icons](https://simpleicons.org) — no hand-drawn SVG paths.
 
 ## Commands
 
@@ -44,7 +46,7 @@ Run from this directory:
 │   │   ├── Download.astro       # Download steps, release card and roadmap
 │   │   ├── Footer.astro
 │   │   ├── Logo.astro
-│   │   └── Icon.astro
+│   │   └── Icon.astro            # Lucide + Simple Icons wrapper
 │   ├── layouts/Layout.astro     # Head, fonts, scroll reveal script
 │   ├── pages/index.astro        # Page composition
 │   └── styles/global.css        # V2 design tokens, buttons, shared layout

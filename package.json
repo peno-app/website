@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.2",
+    "simple-icons": "^16.42.0"
   }
 }
