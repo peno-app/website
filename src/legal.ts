@@ -30,6 +30,8 @@ export interface PrivacyCopy {
   contactTitle: string;
   contactBody: string;
   contactLinkLabel: string;
+  helpText: string;
+  helpCta: string;
 }
 
 const en: PrivacyCopy = {
@@ -84,6 +86,8 @@ const en: PrivacyCopy = {
   contactTitle: 'Contact',
   contactBody: 'Questions about privacy? Email us at',
   contactLinkLabel: 'hi@peno.app',
+  helpText: 'Looking for help with the app? Visit',
+  helpCta: 'Support',
 };
 
 const zh: PrivacyCopy = {
@@ -136,6 +140,8 @@ const zh: PrivacyCopy = {
   contactTitle: '联系我们',
   contactBody: '如有隐私相关问题，请发送邮件至',
   contactLinkLabel: 'hi@peno.app',
+  helpText: '需要应用方面的帮助？前往',
+  helpCta: '支持',
 };
 
 const ja: PrivacyCopy = {
