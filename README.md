@@ -31,6 +31,7 @@ Run from this directory:
 /
 ├── public/
 │   ├── logo.png                 # Peno app icon / favicon
+│   ├── og.png                   # 1200×630 social share card
 │   ├── fonts/                   # Self-hosted Inter Tight, Inter, JetBrains Mono
 │   └── mockups/                 # V2 product screens (WebP, light + dark) for the showcase
 ├── src/
@@ -59,3 +60,8 @@ point to `RELEASES_URL`, and the Android APK link is `ANDROID_APK_URL` in `src/c
 
 Motion follows the design handoff: 120 ms hover washes, 180 ms crossfades, no looping motion
 unless it carries state, and every animation is disabled under `prefers-reduced-motion`.
+
+Social sharing uses canonical Open Graph, Twitter card and JSON-LD tags built in
+`src/layouts/Layout.astro`. The canonical origin is `https://peno.app` (override with the
+`SITE_URL` environment variable at build time), and the share image is `public/og.png`
+(1200×630).
