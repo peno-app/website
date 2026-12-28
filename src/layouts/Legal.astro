@@ -93,12 +93,21 @@ const homeHref = info.path;
     display: flex;
     align-items: center;
     gap: 16px;
+    min-width: 0;
   }
 
   .legal-langs {
     display: flex;
     align-items: center;
     gap: 2px;
+    min-width: 0;
+    max-width: min(52vw, 560px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .legal-langs::-webkit-scrollbar {
+    display: none;
   }
 
   .legal-langs a {
@@ -162,7 +171,13 @@ const homeHref = info.path;
     }
 
     .legal-actions {
+      flex: 1;
+      justify-content: flex-end;
       gap: 8px;
+    }
+
+    .legal-langs {
+      max-width: 100%;
     }
 
     .legal-langs a {

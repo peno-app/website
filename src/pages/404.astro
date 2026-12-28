@@ -1,5 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { locales, localeInfo } from '../i18n';
 ---
 
 <Legal
@@ -7,7 +8,7 @@ import Legal from '../layouts/Legal.astro';
   title="Page not found — Peno"
   description="The page you are looking for could not be found."
   path="/404/"
-  alternatePaths={{ en: '/', zh: '/zh/', ja: '/ja/' }}
+  alternatePaths={Object.fromEntries(locales.map((l) => [l, localeInfo[l].path]))}
   noindex
 >
   <div class="not-found">
@@ -22,8 +23,13 @@ import Legal from '../layouts/Legal.astro';
       <a class="btn btn-soft" href="/support/">Support</a>
     </div>
     <div class="nf-langs">
-      <a href="/zh/" lang="zh-CN" hreflang="zh-CN">简体中文首页 →</a>
-      <a href="/ja/" lang="ja" hreflang="ja">日本語ホーム →</a>
+      {locales
+        .filter((l) => l !== 'en')
+        .map((l) => (
+          <a href={localeInfo[l].path} lang={localeInfo[l].htmlLang} hreflang={localeInfo[l].htmlLang}>
+            {localeInfo[l].label} →
+          </a>
+        ))}
     </div>
   </div>
 </Legal>

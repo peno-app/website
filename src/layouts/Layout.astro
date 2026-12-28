@@ -130,6 +130,26 @@ const structuredData = jsonLd
       type="font/woff2"
       crossorigin
     />
+    {
+      locale === 'ru' && (
+        <>
+          <link
+            rel="preload"
+            href="/fonts/inter-cyrillic.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+          <link
+            rel="preload"
+            href="/fonts/inter-tight-cyrillic.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+        </>
+      )
+    }
     <link
       rel="preload"
       as="image"
