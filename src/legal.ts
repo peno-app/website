@@ -242,7 +242,7 @@ const supportEn: SupportCopy = {
     {
       question: 'Which platforms does Peno support?',
       answer:
-        'Peno is a native desktop app for macOS with an Android app for remote control. Check the download menu on the home page for the latest builds — iOS and additional desktop platforms are on the way.',
+        'Peno is a native desktop app for macOS with an Android app for remote control, and an iOS app currently in beta on TestFlight. Check the download menu on the home page for the latest desktop builds.',
     },
     {
       question: 'Peno cannot find my agent. What should I do?',
@@ -293,7 +293,7 @@ const supportZh: SupportCopy = {
     {
       question: 'Peno 支持哪些平台？',
       answer:
-        'Peno 目前提供原生 macOS 桌面应用，以及用于远程控制的 Android 应用。最新版本请查看首页的下载菜单——iOS 与更多桌面平台正在路上。',
+        'Peno 提供原生 macOS 桌面应用、用于远程控制的 Android 应用，以及正在 TestFlight 公测的 iOS 应用。最新桌面版本请查看首页的下载菜单。',
     },
     {
       question: 'Peno 找不到我的智能体怎么办？',
@@ -342,7 +342,7 @@ const supportJa: SupportCopy = {
     {
       question: 'Peno はどのプラットフォームに対応していますか？',
       answer:
-        'Peno は macOS 向けのネイティブデスクトップアプリと、リモート操作用の Android アプリを提供しています。最新のビルドはホームページのダウンロードメニューでご確認ください。iOS やその他のデスクトッププラットフォームも準備中です。',
+        'Peno は macOS 向けのネイティブデスクトップアプリと、リモート操作用の Android アプリを提供しています。iOS アプリは TestFlight でベータ公開中です。最新のデスクトップ版はホームページのダウンロードメニューでご確認ください。',
     },
     {
       question: 'エージェントが見つかりません。どうすればよいですか？',

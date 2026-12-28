@@ -21,3 +21,5 @@ export const WINDOWS_X64_URL = RELEASES_URL;
 export const ANDROID_APK_URL = releaseAsset(
   `peno-mobile-${RELEASE_VERSION}-android.apk`,
 );
+
+export const IOS_TESTFLIGHT_URL = 'https://testflight.apple.com/join/pxnvTX7e';

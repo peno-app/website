@@ -4,6 +4,7 @@ import AgentIcon from './AgentIcon.astro';
 import Icon from './Icon.astro';
 import {
   ANDROID_APK_URL,
+  IOS_TESTFLIGHT_URL,
   MACOS_ARM64_URL,
   MACOS_X64_URL,
   WINDOWS_X64_URL,
@@ -136,10 +137,15 @@ const copy = t(locale);
           <Icon name="android" size={16} />
           {copy.hero.android} <span class="arrow">→</span>
         </a>
-        <button class="btn btn-disabled hero-platform-btn" type="button" disabled>
+        <a
+          class="btn btn-soft hero-platform-btn"
+          href={IOS_TESTFLIGHT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Icon name="apple" size={15} />
-          {copy.hero.ios} <span class="soon-tag">{copy.hero.soon}</span>
-        </button>
+          {copy.hero.ios} <span class="btn-tag">{copy.hero.beta}</span>
+        </a>
       </div>
 
       <div class="hero-sub" data-reveal style="--reveal-delay: .18s">

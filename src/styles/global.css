@@ -415,6 +415,24 @@ html[lang='ja'] body .mobile-copy h2 {
   color: var(--d-dim);
 }
 
+.btn .btn-tag {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--quiet);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.btn-dark-soft .btn-tag,
+.btn-inverse .btn-tag {
+  background: var(--d-quiet);
+  color: var(--d-dim);
+}
+
 /* ----------------------------------------------------------------
    Scroll reveal
 ----------------------------------------------------------------- */

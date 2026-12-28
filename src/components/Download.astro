@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import AgentIcon from './AgentIcon.astro';
-import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
+import { ANDROID_APK_URL, IOS_TESTFLIGHT_URL, REPO_URL, RELEASES_URL } from '../consts';
 import { t, agents, type Locale } from '../i18n';
 
 interface Props {
@@ -91,9 +91,14 @@ const d = copy.download;
           >
             {d.card.android} <span class="arrow">→</span>
           </a>
-          <button class="btn btn-disabled on-dark dc-btn" type="button" disabled>
-            {d.card.ios} <span class="soon-tag">{d.card.soon}</span>
-          </button>
+          <a
+            class="btn btn-dark-soft dc-btn"
+            href={IOS_TESTFLIGHT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {d.card.ios} <span class="btn-tag">{d.card.beta}</span>
+          </a>
         </div>
 
         <p class="dc-note">{d.card.note}</p>

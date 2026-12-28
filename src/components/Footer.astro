@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import AgentIcon from './AgentIcon.astro';
-import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
+import { ANDROID_APK_URL, IOS_TESTFLIGHT_URL, REPO_URL, RELEASES_URL } from '../consts';
 import { t, agents, type Locale } from '../i18n';
 import { privacyPaths, supportPaths } from '../legal';
 
@@ -37,6 +37,7 @@ const f = copy.footer;
         <a href={`${homeHref}#mobile`}>{f.links.mobile}</a>
         <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">{f.links.download}</a>
         <a href={ANDROID_APK_URL} target="_blank" rel="noopener noreferrer">{f.links.android}</a>
+        <a href={IOS_TESTFLIGHT_URL} target="_blank" rel="noopener noreferrer">{f.links.ios}</a>
         <a href={REPO_URL} target="_blank" rel="noopener noreferrer">{f.links.github}</a>
       </nav>
 
