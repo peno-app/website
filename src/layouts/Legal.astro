@@ -3,19 +3,17 @@ import Layout from './Layout.astro';
 import Logo from '../components/Logo.astro';
 import Footer from '../components/Footer.astro';
 import { locales, localeInfo, t, type Locale } from '../i18n';
-import { privacyPaths, privacyCopy } from '../legal';
-
 interface Props {
   locale: Locale;
   title: string;
   description: string;
   path: string;
+  alternatePaths: Partial<Record<Locale, string>>;
 }
 
-const { locale, title, description, path } = Astro.props;
+const { locale, title, description, path, alternatePaths } = Astro.props;
 const copy = t(locale);
 const info = localeInfo[locale];
-const lp = privacyCopy[locale];
 const homeHref = info.path;
 ---
 
@@ -24,7 +22,7 @@ const homeHref = info.path;
   title={title}
   description={description}
   path={path}
-  alternatePaths={privacyPaths}
+  alternatePaths={alternatePaths}
   jsonLd={false}
 >
   <div class="legal-shell">
@@ -35,7 +33,7 @@ const homeHref = info.path;
           <nav class="legal-langs" aria-label={copy.nav.languageLabel}>
             {locales.map((l) => (
               <a
-                href={privacyPaths[l]}
+                href={alternatePaths[l] ?? info.path}
                 hreflang={localeInfo[l].htmlLang}
                 lang={localeInfo[l].htmlLang}
                 aria-current={l === locale ? 'true' : undefined}
@@ -45,7 +43,7 @@ const homeHref = info.path;
             ))}
           </nav>
           <a class="legal-back" href={homeHref}>
-            {lp.backHome} <span aria-hidden="true">→</span>
+            {copy.nav.backHome} <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

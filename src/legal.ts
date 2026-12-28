@@ -6,6 +6,12 @@ export const privacyPaths: Record<Locale, string> = {
   ja: '/ja/privacy/',
 };
 
+export const supportPaths: Record<Locale, string> = {
+  en: '/support/',
+  zh: '/zh/support/',
+  ja: '/ja/support/',
+};
+
 export interface PolicySection {
   heading: string;
   paragraphs: string[];
@@ -24,7 +30,6 @@ export interface PrivacyCopy {
   contactTitle: string;
   contactBody: string;
   contactLinkLabel: string;
-  backHome: string;
 }
 
 const en: PrivacyCopy = {
@@ -79,7 +84,6 @@ const en: PrivacyCopy = {
   contactTitle: 'Contact',
   contactBody: 'Questions about privacy? Email us at',
   contactLinkLabel: 'hi@peno.app',
-  backHome: 'Back to home',
 };
 
 const zh: PrivacyCopy = {
@@ -132,7 +136,6 @@ const zh: PrivacyCopy = {
   contactTitle: '联系我们',
   contactBody: '如有隐私相关问题，请发送邮件至',
   contactLinkLabel: 'hi@peno.app',
-  backHome: '返回首页',
 };
 
 const ja: PrivacyCopy = {
@@ -187,7 +190,191 @@ const ja: PrivacyCopy = {
   contactTitle: 'お問い合わせ',
   contactBody: 'プライバシーに関するご質問は、メールでお問い合わせください：',
   contactLinkLabel: 'hi@peno.app',
-  backHome: 'ホームに戻る',
 };
 
 export const privacyCopy: Record<Locale, PrivacyCopy> = { en, zh, ja };
+
+
+export interface SupportFaq {
+  question: string;
+  answer: string;
+}
+
+export interface SupportCopy {
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  contactTitle: string;
+  contactBody: string;
+  contactEmail: string;
+  issuesTitle: string;
+  issuesBody: string;
+  issuesCta: string;
+  faqTitle: string;
+  faq: SupportFaq[];
+  resourcesTitle: string;
+  links: {
+    privacy: string;
+    releases: string;
+    repo: string;
+  };
+}
+
+const supportEn: SupportCopy = {
+  metaTitle: 'Support — Peno',
+  metaDescription:
+    'Contact the Peno team by email at hi@peno.app, report issues on GitHub, and find quick answers to common questions.',
+  eyebrow: 'Support',
+  title: 'How can we help?',
+  intro:
+    'Questions, feedback or something not working? Reach us by email or open an issue on GitHub. You can also check the quick answers below.',
+  contactTitle: 'Email us',
+  contactBody: 'For privacy, billing, App Store or general questions, email us at',
+  contactEmail: 'hi@peno.app',
+  issuesTitle: 'Report a bug or request a feature',
+  issuesBody:
+    'Open an issue on GitHub. Including your Peno version, OS version and steps to reproduce helps us fix things faster.',
+  issuesCta: 'Open an issue on GitHub',
+  faqTitle: 'Quick answers',
+  faq: [
+    {
+      question: 'Which platforms does Peno support?',
+      answer:
+        'Peno is a native desktop app for macOS with an Android app for remote control. Check the download menu on the home page for the latest builds — iOS and additional desktop platforms are on the way.',
+    },
+    {
+      question: 'Peno cannot find my agent. What should I do?',
+      answer:
+        'Install and sign in to the agent in your terminal first (for example claude or codex). Then open Settings → Agents in Peno and click Rescan.',
+    },
+    {
+      question: 'Why will my phone not connect?',
+      answer:
+        'Make sure your Mac is awake and Remote connection is enabled in Settings, then pair again with the QR code. If the local network is blocked, choose a different connection route. Only sessions that ask before running tools can be controlled from a phone.',
+    },
+    {
+      question: 'How do I update Peno?',
+      answer:
+        'Peno checks for updates automatically. You can also download the latest release from GitHub Releases.',
+    },
+    {
+      question: 'Is my code uploaded to Peno?',
+      answer:
+        'No. Projects, chats, sessions and credentials stay on your device. Read the Privacy Policy for details.',
+    },
+  ],
+  resourcesTitle: 'Links',
+  links: {
+    privacy: 'Privacy Policy',
+    releases: 'GitHub Releases',
+    repo: 'GitHub repository',
+  },
+};
+
+const supportZh: SupportCopy = {
+  metaTitle: '支持 — Peno',
+  metaDescription:
+    '通过 hi@peno.app 联系 Peno 团队，在 GitHub 反馈问题，并查看常见问题的快速解答。',
+  eyebrow: '支持',
+  title: '我们能帮你什么？',
+  intro:
+    '有问题、建议或遇到故障？可以通过邮件联系我们，或在 GitHub 提交 issue。也可以先看看下面的常见解答。',
+  contactTitle: '发送邮件',
+  contactBody: '隐私、账单、App Store 或一般问题，请发送邮件至',
+  contactEmail: 'hi@peno.app',
+  issuesTitle: '反馈问题或功能建议',
+  issuesBody:
+    '在 GitHub 提交 issue。附上 Peno 版本、系统版本和复现步骤，能帮助我们更快定位问题。',
+  issuesCta: '在 GitHub 提交 issue',
+  faqTitle: '常见问题',
+  faq: [
+    {
+      question: 'Peno 支持哪些平台？',
+      answer:
+        'Peno 目前提供原生 macOS 桌面应用，以及用于远程控制的 Android 应用。最新版本请查看首页的下载菜单——iOS 与更多桌面平台正在路上。',
+    },
+    {
+      question: 'Peno 找不到我的智能体怎么办？',
+      answer:
+        '请先在终端安装并登录对应的智能体（例如 claude 或 codex），然后打开 Peno 的「设置 → 智能体」，点击「重新扫描」。',
+    },
+    {
+      question: '手机无法连接怎么办？',
+      answer:
+        '确认你的 Mac 保持唤醒，并在设置中开启「远程连接」，然后用二维码重新配对。如果本地网络受限，可以尝试其他连接线路。只有会在执行工具前请求确认的会话，才能从手机端控制。',
+    },
+    {
+      question: '如何更新 Peno？',
+      answer: 'Peno 会自动检查更新。你也可以从 GitHub Releases 下载最新版本。',
+    },
+    {
+      question: '我的代码会被上传到 Peno 吗？',
+      answer: '不会。项目、对话、会话与凭据都保存在你的设备上。详情请查看隐私政策。',
+    },
+  ],
+  resourcesTitle: '相关链接',
+  links: {
+    privacy: '隐私政策',
+    releases: 'GitHub Releases',
+    repo: 'GitHub 仓库',
+  },
+};
+
+const supportJa: SupportCopy = {
+  metaTitle: 'サポート — Peno',
+  metaDescription:
+    'hi@peno.app へのメール、GitHub での Issue、よくある質問で Peno のサポート情報をご案内します。',
+  eyebrow: 'サポート',
+  title: 'どのようなご用件でしょうか？',
+  intro:
+    'ご質問、ご意見、不具合などは、メールまたは GitHub の Issue でお知らせください。よくある質問も下にまとめています。',
+  contactTitle: 'メールで問い合わせる',
+  contactBody: 'プライバシー、お支払い、App Store、その他のご質問は、次のメールアドレスまでお送りください：',
+  contactEmail: 'hi@peno.app',
+  issuesTitle: '不具合の報告・機能のリクエスト',
+  issuesBody:
+    'GitHub で Issue を作成してください。Peno のバージョン、OS のバージョン、再現手順を添えていただくと、原因の特定がスムーズになります。',
+  issuesCta: 'GitHub で Issue を作成',
+  faqTitle: 'よくある質問',
+  faq: [
+    {
+      question: 'Peno はどのプラットフォームに対応していますか？',
+      answer:
+        'Peno は macOS 向けのネイティブデスクトップアプリと、リモート操作用の Android アプリを提供しています。最新のビルドはホームページのダウンロードメニューでご確認ください。iOS やその他のデスクトッププラットフォームも準備中です。',
+    },
+    {
+      question: 'エージェントが見つかりません。どうすればよいですか？',
+      answer:
+        'まずターミナルでエージェントをインストールしてログインしてください（例：claude、codex）。その後、Peno の「設定 → エージェント」で「再スキャン」をクリックします。',
+    },
+    {
+      question: 'スマートフォンが接続できません。',
+      answer:
+        'Mac がスリープしていないこと、設定で「リモート接続」が有効になっていることを確認し、QR コードで再度ペアリングしてください。ローカルネットワークが制限されている場合は、別の接続ルートをお試しください。スマートフォンから操作できるのは、ツール実行前に確認を求めるセッションのみです。',
+    },
+    {
+      question: 'Peno のアップデート方法は？',
+      answer:
+        'Peno は自動的にアップデートを確認します。GitHub Releases から最新版をダウンロードすることもできます。',
+    },
+    {
+      question: 'コードが Peno にアップロードされることはありますか？',
+      answer:
+        'いいえ。プロジェクト、チャット、セッション、認証情報はお使いのデバイスに保存されます。詳しくはプライバシーポリシーをご覧ください。',
+    },
+  ],
+  resourcesTitle: '関連リンク',
+  links: {
+    privacy: 'プライバシーポリシー',
+    releases: 'GitHub Releases',
+    repo: 'GitHub リポジトリ',
+  },
+};
+
+export const supportCopy: Record<Locale, SupportCopy> = {
+  en: supportEn,
+  zh: supportZh,
+  ja: supportJa,
+};

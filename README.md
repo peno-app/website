@@ -42,7 +42,7 @@ Run from this directory:
 ├── src/
 │   ├── consts.ts                # Shared links (GitHub repo and Releases URL)
 │   ├── i18n.ts                  # Locales, dictionaries and shared agent list
-│   ├── legal.ts                 # Privacy policy copy + paths for en / zh / ja
+│   ├── legal.ts                 # Privacy policy + support copy and paths
 │   ├── assets/agents/           # Provider marks copied from peno-provider-icons
 │   ├── components/              # All copy comes from the locale dictionary
 │   │   ├── Nav.astro            # Sticky glass nav, scrollspy, mobile menu, language switcher
@@ -56,6 +56,7 @@ Run from this directory:
 │   │   ├── Footer.astro
 │   │   ├── Logo.astro
 │   │   ├── PrivacyPolicy.astro  # Shared privacy policy page body
+│   │   ├── SupportPage.astro    # Shared support page body (email, GitHub, FAQ)
 │   │   ├── AgentIcon.astro       # Monochrome provider marks (currentColor)
 │   │   └── Icon.astro            # Lucide + Simple Icons wrapper
 │   ├── layouts/
@@ -65,10 +66,13 @@ Run from this directory:
 │   ├── pages/
 │   │   ├── index.astro           # English (/)
 │   │   ├── privacy.astro         # English privacy policy (/privacy/)
+│   │   ├── support.astro         # English support page (/support/)
 │   │   ├── zh/index.astro        # Simplified Chinese (/zh/)
 │   │   ├── zh/privacy.astro      # Chinese privacy policy (/zh/privacy/)
+│   │   ├── zh/support.astro      # Chinese support page (/zh/support/)
 │   │   ├── ja/index.astro        # Japanese (/ja/)
-│   │   └── ja/privacy.astro      # Japanese privacy policy (/ja/privacy/)
+│   │   ├── ja/privacy.astro      # Japanese privacy policy (/ja/privacy/)
+│   │   └── ja/support.astro      # Japanese support page (/ja/support/)
 │   └── styles/global.css        # V2 design tokens, buttons, shared layout
 └── package.json
 ```
@@ -95,6 +99,8 @@ Social sharing uses canonical Open Graph, Twitter card and JSON-LD tags built in
 locales. The canonical origin is `https://peno.app` (override with the `SITE_URL` environment
 variable at build time).
 
-The privacy policy lives at `/privacy/` (plus `/zh/privacy/` and `/ja/privacy/`) and is linked
-from the footer. Copy for all three languages is in `src/legal.ts`; the pages use `Layout.astro`
-with `jsonLd={false}` and their own `hreflang` alternates.
+The privacy policy lives at `/privacy/` and the support page at `/support/` (plus `/zh/…` and
+`/ja/…`), both linked from the footer. Copy for all three languages is in `src/legal.ts`; the
+pages use `Legal.astro` (simplified legal header/footer), `Layout.astro` with `jsonLd={false}`
+and their own `hreflang` alternates. The support page lists `hi@peno.app`, GitHub Issues and a
+short FAQ with native `<details>` disclosure.

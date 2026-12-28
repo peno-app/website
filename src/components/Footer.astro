@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import AgentIcon from './AgentIcon.astro';
 import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
 import { t, agents, type Locale } from '../i18n';
-import { privacyPaths } from '../legal';
+import { privacyPaths, supportPaths } from '../legal';
 
 interface Props {
   locale: Locale;
@@ -30,6 +30,9 @@ const f = copy.footer;
         <a href={`${homeHref}#privacy`}>{f.links.privacy}</a>
         <a href={privacyPaths[locale]} aria-current={Astro.url.pathname === privacyPaths[locale] ? 'page' : undefined}>
           {f.links.privacyPolicy}
+        </a>
+        <a href={supportPaths[locale]} aria-current={Astro.url.pathname === supportPaths[locale] ? 'page' : undefined}>
+          {f.links.support}
         </a>
         <a href={`${homeHref}#mobile`}>{f.links.mobile}</a>
         <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">{f.links.download}</a>

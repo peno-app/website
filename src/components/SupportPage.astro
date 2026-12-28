@@ -1,0 +1,297 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Icon from './Icon.astro';
+import { supportCopy, supportPaths, privacyPaths } from '../legal';
+import { REPO_URL, RELEASES_URL } from '../consts';
+import type { Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const p = supportCopy[locale];
+const issuesUrl = `${REPO_URL}/issues`;
+---
+
+<Legal
+  locale={locale}
+  title={p.metaTitle}
+  description={p.metaDescription}
+  path={supportPaths[locale]}
+  alternatePaths={supportPaths}
+>
+  <div class="support">
+    <header class="support-head">
+      <span class="eyebrow">{p.eyebrow}</span>
+      <h1>{p.title}</h1>
+      <p class="support-intro">{p.intro}</p>
+    </header>
+
+    <div class="support-grid">
+      <section class="support-card">
+        <span class="support-ic"><Icon name="mail" size={18} /></span>
+        <h2>{p.contactTitle}</h2>
+        <p>{p.contactBody}</p>
+        <a class="btn btn-primary support-btn" href={`mailto:${p.contactEmail}`}>
+          {p.contactEmail}
+        </a>
+      </section>
+
+      <section class="support-card">
+        <span class="support-ic"><Icon name="github" size={18} /></span>
+        <h2>{p.issuesTitle}</h2>
+        <p>{p.issuesBody}</p>
+        <a
+          class="btn btn-soft support-btn"
+          href={issuesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {p.issuesCta} <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </div>
+
+    <section class="support-faq" aria-labelledby="support-faq-title">
+      <h2 id="support-faq-title" class="support-h2">{p.faqTitle}</h2>
+      <div class="faq-list">
+        {p.faq.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span>{item.question}</span>
+              <Icon name="plus" size={16} />
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="support-resources" aria-labelledby="support-links-title">
+      <h2 id="support-links-title" class="support-h2">{p.resourcesTitle}</h2>
+      <div class="support-links">
+        <a href={privacyPaths[locale]}>
+          {p.links.privacy} <span aria-hidden="true">→</span>
+        </a>
+        <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
+          {p.links.releases} <span aria-hidden="true">↗</span>
+        </a>
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          {p.links.repo} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</Legal>
+
+<style>
+  .support {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 0 84px;
+    color: var(--ink);
+  }
+
+  .support-head h1 {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .support-intro {
+    max-width: 62ch;
+    margin-top: 18px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--dim);
+    text-wrap: pretty;
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .support-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(49, 47, 44, 0.04);
+  }
+
+  .support-ic {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  .support-card h2 {
+    margin: 14px 0 7px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .support-card p {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--dim);
+  }
+
+  .support-btn {
+    height: 38px;
+    margin-top: auto;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .support-h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+  }
+
+  .support-faq {
+    margin-top: 38px;
+  }
+
+  .faq-list {
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .faq-item + .faq-item {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    list-style: none;
+    font-size: 14.5px;
+    font-weight: 550;
+    line-height: 1.5;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background var(--fade) var(--ease);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    background: var(--side);
+  }
+
+  .faq-item summary :global(svg) {
+    flex-shrink: 0;
+    color: var(--dim);
+    transition:
+      transform var(--fade) var(--ease),
+      color var(--fade) var(--ease);
+  }
+
+  .faq-item[open] summary :global(svg) {
+    color: var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .faq-item p {
+    padding: 0 18px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dim);
+  }
+
+  .support-resources {
+    margin-top: 34px;
+  }
+
+  .support-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .support-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim);
+    transition:
+      color var(--fade) var(--ease),
+      border-color var(--fade) var(--ease),
+      background var(--fade) var(--ease);
+  }
+
+  .support-links a:hover {
+    color: var(--ink);
+    border-color: var(--outline);
+    background: var(--side);
+  }
+
+  .support-links a span {
+    color: var(--dim);
+  }
+
+  @media (max-width: 640px) {
+    .support {
+      padding: 36px 0 60px;
+    }
+
+    .support-intro {
+      font-size: 15.5px;
+    }
+
+    .support-grid {
+      grid-template-columns: 1fr;
+      margin-top: 24px;
+    }
+
+    .support-h2 {
+      font-size: 22px;
+    }
+
+    .faq-item summary {
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .faq-item p {
+      padding: 0 16px 14px;
+    }
+  }
+</style>

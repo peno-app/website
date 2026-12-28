@@ -35,6 +35,7 @@ const en = {
     closeMenu: 'Close menu',
     languageLabel: 'Language',
     homeLabel: 'Peno — home',
+    backHome: 'Back to home',
   },
   hero: {
     pill: 'AI coding workspace · macOS',
@@ -344,6 +345,7 @@ const en = {
       features: 'Features',
       privacy: 'Privacy',
       privacyPolicy: 'Privacy Policy',
+      support: 'Support',
       mobile: 'Mobile',
       download: 'Download',
       android: 'Android APK',
@@ -382,6 +384,7 @@ const zh: Dictionary = {
     closeMenu: '关闭菜单',
     languageLabel: '语言',
     homeLabel: 'Peno — 首页',
+    backHome: '返回首页',
   },
   hero: {
     pill: 'AI 编程工作区 · macOS',
@@ -672,6 +675,7 @@ const zh: Dictionary = {
       features: '功能',
       privacy: '隐私',
       privacyPolicy: '隐私政策',
+      support: '支持',
       mobile: '手机端',
       download: '下载',
       android: 'Android APK',
@@ -708,6 +712,7 @@ const ja: Dictionary = {
     closeMenu: 'メニューを閉じる',
     languageLabel: '言語',
     homeLabel: 'Peno — ホーム',
+    backHome: 'ホームに戻る',
   },
   hero: {
     pill: 'AI コーディングワークスペース · macOS',
@@ -1016,6 +1021,7 @@ const ja: Dictionary = {
       features: '機能',
       privacy: 'プライバシー',
       privacyPolicy: 'プライバシーポリシー',
+      support: 'サポート',
       mobile: 'モバイル',
       download: 'ダウンロード',
       android: 'Android APK',
