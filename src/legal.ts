@@ -196,6 +196,8 @@ const ja: PrivacyCopy = {
   contactTitle: 'お問い合わせ',
   contactBody: 'プライバシーに関するご質問は、メールでお問い合わせください：',
   contactLinkLabel: 'hi@peno.app',
+  helpText: 'アプリのサポートが必要ですか？',
+  helpCta: 'サポート',
 };
 
 export const privacyCopy: Record<Locale, PrivacyCopy> = { en, zh, ja };

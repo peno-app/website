@@ -7,7 +7,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = t(locale);
-const pillars = copy.pillars.items;
+const visuals = ['cli', 'stay', 'phone'] as const;
+const pillars = copy.pillars.items.map((item, index) => ({ ...item, visual: visuals[index] }));
 ---
 
 <section class="pillars section-light" id="why">
