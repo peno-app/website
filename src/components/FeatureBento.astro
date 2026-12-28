@@ -1,36 +1,33 @@
 ---
 import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
 
-const also = [
-  'Ten AI agents in one picker',
-  'Default agent and model',
-  'Switch models or effort mid-session',
-  'Themes and language — English / 简体中文',
-  'Verified in-app updates',
-];
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const f = copy.features;
+const composerParts = f.cards.composer.copy.split(/(\{at\}|\{slash\})/);
 ---
 
 <section class="features section-dark" id="features">
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">The workspace</span>
-        <h2>Everything a session <em>needs.</em></h2>
+        <span class="eyebrow">{f.eyebrow}</span>
+        <h2>{f.headingPre}<br /><em>{f.headingEm}</em></h2>
       </div>
-      <p class="lead">
-        A complete workspace around every agent — no browser tabs, no copy-paste, no lost context.
-      </p>
+      <p class="lead">{f.lead}</p>
     </div>
 
     <div class="bento">
       <article class="card card-chat" data-reveal>
         <div class="chat-copy">
           <span class="card-icon"><Icon name="chat" /></span>
-          <h3>Chat that keeps up</h3>
-          <p>
-            Watch replies stream in with formatted code blocks, copy buttons, thinking steps,
-            collapsible tool calls, and live token, speed and context indicators.
-          </p>
+          <h3>{f.cards.chat.title}</h3>
+          <p>{f.cards.chat.copy}</p>
         </div>
 
         <div class="chat-ui" aria-hidden="true">
@@ -81,29 +78,31 @@ const also = [
 
       <article class="card card-approval" data-reveal style="--reveal-delay: .07s">
         <span class="card-icon"><Icon name="shield" /></span>
-        <h3>Approvals in reach</h3>
-        <p>
-          Allow once, allow for the session, or decline. Stopping a task dismisses anything still
-          waiting.
-        </p>
+        <h3>{f.cards.approval.title}</h3>
+        <p>{f.cards.approval.copy}</p>
 
-        <div class="appr-ui" data-approval data-state="waiting">
+        <div
+          class="appr-ui"
+          data-approval
+          data-state="waiting"
+          data-approval-messages={JSON.stringify(f.approval.messages)}
+        >
           <div class="appr-head">
             <span class="appr-ic"><Icon name="shield" size={13} /></span>
-            <strong>Allow Claude Code to run this command?</strong>
+            <strong>{f.approval.question}</strong>
           </div>
           <div class="appr-cmd"><span class="prompt">&gt;_</span> pnpm test --filter search</div>
           <div class="appr-actions" data-approval-actions>
-            <button type="button" class="appr-btn deny" data-decision="deny">Deny</button>
+            <button type="button" class="appr-btn deny" data-decision="deny">{f.approval.deny}</button>
             <span class="appr-spacer"></span>
             <button type="button" class="appr-btn session" data-decision="session">
-              Allow for session
+              {f.approval.session}
             </button>
-            <button type="button" class="appr-btn once" data-decision="once">Allow once</button>
+            <button type="button" class="appr-btn once" data-decision="once">{f.approval.once}</button>
           </div>
           <div class="appr-result" data-approval-result hidden>
             <span class="result-msg" data-approval-text></span>
-            <button type="button" class="appr-reset" data-approval-reset>Reset</button>
+            <button type="button" class="appr-reset" data-approval-reset>{f.approval.reset}</button>
           </div>
           <p class="sr-only" aria-live="polite" data-approval-live></p>
         </div>
@@ -111,10 +110,11 @@ const also = [
 
       <article class="card card-composer" data-reveal>
         <span class="card-icon"><Icon name="sparkle" /></span>
-        <h3>Composer built for flow</h3>
+        <h3>{f.cards.composer.title}</h3>
         <p>
-          Per-session drafts, attachments via picker, drop or paste, <code>@</code> file mentions,
-          and <code>/</code> commands from your own setup.
+          {composerParts.map((part) =>
+            part === '{at}' ? <code>@</code> : part === '{slash}' ? <code>/</code> : part,
+          )}
         </p>
 
         <div class="composer-ui" aria-hidden="true">
@@ -135,11 +135,8 @@ const also = [
 
       <article class="card card-workspaces" data-reveal style="--reveal-delay: .07s">
         <span class="card-icon"><Icon name="folder" /></span>
-        <h3>Workspaces, organised</h3>
-        <p>
-          Open folders from your Mac, search and organize them, give each an icon, and see which
-          sessions are running or need you at a glance.
-        </p>
+        <h3>{f.cards.workspaces.title}</h3>
+        <p>{f.cards.workspaces.copy}</p>
 
         <div class="ws-ui" aria-hidden="true">
           <div class="ws-row group">
@@ -174,11 +171,8 @@ const also = [
 
       <article class="card card-sessions" data-reveal style="--reveal-delay: .14s">
         <span class="card-icon"><Icon name="pin" /></span>
-        <h3>Sessions that stay yours</h3>
-        <p>
-          Give sessions clear titles, pin or archive them, and resume any conversation straight
-          from your agent's history.
-        </p>
+        <h3>{f.cards.sessions.title}</h3>
+        <p>{f.cards.sessions.copy}</p>
 
         <div class="sess-ui" aria-hidden="true">
           <div class="sess-row">
@@ -210,9 +204,9 @@ const also = [
     </div>
 
     <div class="also" data-reveal>
-      <span class="also-label">Also included</span>
+      <span class="also-label">{f.alsoLabel}</span>
       <ul>
-        {also.map((item) => (
+        {f.also.map((item) => (
           <li>
             <Icon name="check" size={12} />
             {item}
@@ -224,13 +218,11 @@ const also = [
 </section>
 
 <script>
-  const approvalMessages: Record<string, string> = {
-    once: 'Approved once — pnpm test --filter search is running.',
-    session: 'Approved for this session — matching commands run without asking.',
-    deny: 'Denied — the command was not run.',
-  };
-
   document.querySelectorAll<HTMLElement>('[data-approval]').forEach((root) => {
+    const approvalMessages = JSON.parse(root.dataset.approvalMessages || '{}') as Record<
+      string,
+      string
+    >;
     const actions = root.querySelector<HTMLElement>('[data-approval-actions]');
     const result = root.querySelector<HTMLElement>('[data-approval-result]');
     const text = root.querySelector<HTMLElement>('[data-approval-text]');

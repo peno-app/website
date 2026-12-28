@@ -1,101 +1,76 @@
 ---
 import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
 
-const specs = [
-  {
-    icon: 'folder',
-    title: 'Your folders, in place',
-    copy: 'Projects open straight from your Mac. Nothing is copied into the cloud and nothing is uploaded to a hosted AI service.',
-  },
-  {
-    icon: 'shield',
-    title: 'No account, no markup',
-    copy: "Keep the subscription you already pay for. Peno doesn't resell tokens, add usage fees or lock features behind a plan.",
-  },
-  {
-    icon: 'zap',
-    title: 'Native, not a browser tab',
-    copy: 'Peno is built specifically for macOS — quick to open, light on memory and at home on your desktop.',
-  },
-];
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const p = copy.privacy;
+const macIcons = ['folder', 'sparkle', 'chat'];
 ---
 
 <section class="privacy section-haze" id="privacy">
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">Private by design</span>
-        <h2>Your code stays <em>yours.</em></h2>
+        <span class="eyebrow">{p.eyebrow}</span>
+        <h2>{p.headingPre}<br /><em>{p.headingEm}</em></h2>
       </div>
-      <p class="lead">
-        Peno works on your Mac with the accounts and plans you already have. There's no Peno
-        account, no cloud workspace and no middleman between you and your agents.
-      </p>
+      <p class="lead">{p.lead}</p>
     </div>
 
     <div class="trust-panel" data-reveal>
       <div class="tp-grid">
         <div class="tp-zone">
-          <span class="tp-label">On your Mac</span>
+          <span class="tp-label">{p.macLabel}</span>
 
-          <div class="tp-item">
-            <span class="tp-ic"><Icon name="folder" /></span>
-            <div>
-              <strong>Your folders</strong>
-              <span>Projects open in place, right on your disk.</span>
+          {p.macItems.map((item, index) => (
+            <div class:list={['tp-item', { hot: index === 1 }]}>
+              <span class="tp-ic"><Icon name={macIcons[index]} /></span>
+              <div>
+                <strong>{item.title}</strong>
+                <span>{item.copy}</span>
+              </div>
+              {index === 1 && <em>{p.hotTag}</em>}
             </div>
-          </div>
-
-          <div class="tp-item hot">
-            <span class="tp-ic"><Icon name="sparkle" /></span>
-            <div>
-              <strong>Your agents</strong>
-              <span>Claude Code · Codex · Pi · Qoder · more</span>
-            </div>
-            <em>YOUR PLANS</em>
-          </div>
-
-          <div class="tp-item">
-            <span class="tp-ic"><Icon name="chat" /></span>
-            <div>
-              <strong>Your sessions</strong>
-              <span>Chats, drafts and approvals stay with you.</span>
-            </div>
-          </div>
+          ))}
         </div>
 
         <div class="tp-side">
-          <span class="tp-label">On your phone</span>
+          <span class="tp-label">{p.phoneLabel}</span>
 
           <div class="tp-remote">
             <div class="tp-remote-head">
               <span class="tp-ic hot"><Icon name="phone" /></span>
               <div>
-                <strong>Private remote control</strong>
-                <span>Watch, prompt and approve on the go.</span>
+                <strong>{p.remote.title}</strong>
+                <span>{p.remote.copy}</span>
               </div>
             </div>
 
             <ul class="tp-points">
-              <li><Icon name="lock" size={13} /> End-to-end encrypted</li>
-              <li><Icon name="check" size={13} /> Pair once with a QR code</li>
-              <li><Icon name="check" size={13} /> Share only the sessions you choose</li>
+              {p.points.map((point, index) => (
+                <li>
+                  <Icon name={index === 0 ? 'lock' : 'check'} size={13} /> {point}
+                </li>
+              ))}
             </ul>
 
-            <div class="tp-badge"><i></i> No account needed</div>
+            <div class="tp-badge"><i></i> {p.badge}</div>
           </div>
         </div>
       </div>
 
       <div class="tp-footer">
-        <span>Your Mac, not our cloud</span>
-        <span>No sign-up</span>
-        <span>No token markup</span>
+        {p.footer.map((item) => <span>{item}</span>)}
       </div>
     </div>
 
     <div class="specs">
-      {specs.map((spec, index) => (
+      {p.specs.map((spec, index) => (
         <article class="spec" data-reveal style={`--reveal-delay: ${index * 0.07}s`}>
           <span class="spec-icon"><Icon name={spec.icon} size={17} /></span>
           <h3>{spec.title}</h3>

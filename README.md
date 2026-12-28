@@ -12,6 +12,9 @@ Inter (body) and JetBrains Mono (labels) in `public/fonts/`. UI icons come from
 [Lucide](https://lucide.dev) (`@lucide/astro`) and the GitHub mark from
 [Simple Icons](https://simpleicons.org) — no hand-drawn SVG paths.
 
+The site is available in English (`/`), Simplified Chinese (`/zh/`) and Japanese (`/ja/`), with a
+language switcher in the navigation, localized metadata and `hreflang` alternates.
+
 ## Commands
 
 Run from this directory:
@@ -31,13 +34,16 @@ Run from this directory:
 /
 ├── public/
 │   ├── logo.png                 # Peno app icon / favicon
-│   ├── og.png                   # 1200×630 social share card
+│   ├── og.png                   # 1200×630 social share cards (en / zh / ja)
+│   ├── og-zh.png
+│   ├── og-ja.png
 │   ├── fonts/                   # Self-hosted Inter Tight, Inter, JetBrains Mono
 │   └── mockups/                 # V2 product screens (WebP, light + dark) for the showcase
 ├── src/
 │   ├── consts.ts                # Shared links (GitHub repo and Releases URL)
-│   ├── components/
-│   │   ├── Nav.astro            # Sticky glass nav, scrollspy, mobile menu
+│   ├── i18n.ts                  # Locales, dictionaries and shared agent list
+│   ├── components/              # All copy comes from the locale dictionary
+│   │   ├── Nav.astro            # Sticky glass nav, scrollspy, mobile menu, language switcher
 │   │   ├── Hero.astro           # Hero copy, CTA buttons, agent marquee
 │   │   ├── Showcase.astro       # Interactive product tour: desktop + phone, screens, light/dark
 │   │   ├── Pillars.astro        # Three product promises with V2-style mini visuals
@@ -48,8 +54,13 @@ Run from this directory:
 │   │   ├── Footer.astro
 │   │   ├── Logo.astro
 │   │   └── Icon.astro            # Lucide + Simple Icons wrapper
-│   ├── layouts/Layout.astro     # Head, fonts, scroll reveal script
-│   ├── pages/index.astro        # Page composition
+│   ├── layouts/
+│   │   ├── Layout.astro         # Head, meta, hreflang, JSON-LD, fonts, scroll reveal
+│   │   └── Site.astro           # Shared page shell for every locale
+│   ├── pages/
+│   │   ├── index.astro           # English (/)
+│   │   ├── zh/index.astro        # Simplified Chinese (/zh/)
+│   │   └── ja/index.astro        # Japanese (/ja/)
 │   └── styles/global.css        # V2 design tokens, buttons, shared layout
 └── package.json
 ```
@@ -58,10 +69,15 @@ The site speaks to end users, not Peno contributors: keep copy focused on outcom
 internal architecture terms. The GitHub repository link is `REPO_URL`, macOS download buttons
 point to `RELEASES_URL`, and the Android APK link is `ANDROID_APK_URL` in `src/consts.ts`.
 
+To add or change copy, edit the `en` dictionary in `src/i18n.ts` first; `zh` and `ja` are typed
+against it so missing keys fail at build time. Product screenshots and the small sample data inside
+the mini mockups stay in English to match the real app UI.
+
 Motion follows the design handoff: 120 ms hover washes, 180 ms crossfades, no looping motion
 unless it carries state, and every animation is disabled under `prefers-reduced-motion`.
 
 Social sharing uses canonical Open Graph, Twitter card and JSON-LD tags built in
-`src/layouts/Layout.astro`. The canonical origin is `https://peno.app` (override with the
-`SITE_URL` environment variable at build time), and the share image is `public/og.png`
-(1200×630).
+`src/layouts/Layout.astro`, including localized titles, descriptions, `og:locale`, share images
+(`og.png`, `og-zh.png`, `og-ja.png`, each 1200×630) and `hreflang` alternates for all three
+locales. The canonical origin is `https://peno.app` (override with the `SITE_URL` environment
+variable at build time).

@@ -1,62 +1,14 @@
 ---
-const screens = [
-  {
-    id: 'sessions',
-    mobile: 'chat',
-    board: 'Sessions',
-    label: 'Sessions',
-    caption:
-      'Follow live replies, file edits and test results in one calm conversation — with token and context counts in reach.',
-    desktopAlt:
-      'Peno desktop app showing a Claude Code session with a file diff and passing test results',
-    phoneAlt: 'Peno on a phone showing the same Claude Code session',
-  },
-  {
-    id: 'approval',
-    mobile: 'approval',
-    board: 'Approval',
-    label: 'Approval',
-    caption:
-      'Review the exact command before it runs, then allow once, allow for the session or deny.',
-    desktopAlt:
-      'Peno asking for approval before running a test command, with deny and allow options',
-    phoneAlt: 'Peno on a phone asking for approval to run a test command',
-  },
-  {
-    id: 'usage',
-    mobile: 'usage',
-    board: 'Usage',
-    label: 'Usage',
-    caption:
-      'Plan limits for every signed-in agent in one place, refreshed in place without losing the last values.',
-    desktopAlt:
-      'Peno plan usage screen showing limits for Claude Code, Codex, Qoder and DeepSeek Harness',
-    phoneAlt: 'Peno on a phone showing plan usage details',
-  },
-  {
-    id: 'agents',
-    mobile: 'agents',
-    board: 'Agents',
-    label: 'Agents',
-    caption:
-      'Peno finds the agents installed on your Mac. Pick a default agent and model for new sessions.',
-    desktopAlt:
-      'Peno local agents settings with detected agents, default agent and default model pickers',
-    phoneAlt: 'Peno on a phone choosing an agent for a new session',
-  },
-  {
-    id: 'remote',
-    mobile: 'remote',
-    board: 'Remote',
-    label: 'Remote',
-    caption:
-      'Share a session with your phone, choose a connection route and approve or prompt from anywhere.',
-    desktopAlt:
-      'Peno remote connection settings with share sessions, connection route and LAN access controls',
-    phoneAlt: 'Peno on a phone showing paired computers and approval notifications',
-  },
-];
+import { t, type Locale } from '../i18n';
 
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const storyboard = copy.showcase;
+const screens = storyboard.screens;
 const json = JSON.stringify(screens).replace(/</g, '\\u003c');
 ---
 
@@ -66,25 +18,25 @@ const json = JSON.stringify(screens).replace(/</g, '\\u003c');
       <img src="/logo.png" alt="" width="28" height="28" />
       <span>Peno</span>
       <i>/</i>
-      <strong data-showcase-title>Sessions</strong>
+      <strong data-showcase-title>{screens[0].board}</strong>
     </div>
     <div class="bar-right">
-      <span class="board-meta">Desktop + Mobile / 02</span>
-      <div class="seg" role="group" aria-label="Preview appearance">
-        <button type="button" data-mode="light" aria-pressed="true">Light</button>
-        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+      <span class="board-meta">{storyboard.boardMeta}</span>
+      <div class="seg" role="group" aria-label={storyboard.appearanceLabel}>
+        <button type="button" data-mode="light" aria-pressed="true">{storyboard.light}</button>
+        <button type="button" data-mode="dark" aria-pressed="false">{storyboard.dark}</button>
       </div>
     </div>
   </div>
 
-  <div class="showcase-stage" id="showcase-stage" role="tabpanel" aria-label="Selected product screen">
+  <div class="showcase-stage" id="showcase-stage" role="tabpanel" aria-label={storyboard.panelLabel}>
     <div class="shot-desktop">
       <img
         data-desktop
         src="/mockups/desktop-sessions-light.webp"
         width="1600"
         height="1050"
-        alt="Peno desktop app showing a Claude Code session with a file diff and passing test results"
+        alt={screens[0].desktopAlt}
         fetchpriority="high"
         decoding="async"
       />
@@ -95,14 +47,14 @@ const json = JSON.stringify(screens).replace(/</g, '\\u003c');
         src="/mockups/mobile-chat-light.webp"
         width="780"
         height="1688"
-        alt="Peno on a phone showing the same Claude Code session"
+        alt={screens[0].phoneAlt}
         decoding="async"
       />
     </div>
   </div>
 
   <div class="showcase-foot">
-    <div class="showcase-tabs" role="tablist" aria-label="Product screens">
+    <div class="showcase-tabs" role="tablist" aria-label={storyboard.tabsLabel}>
       {screens.map((screen, index) => (
         <button
           type="button"

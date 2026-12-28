@@ -1,37 +1,23 @@
 ---
-const pillars = [
-  {
-    num: '01',
-    title: 'Use the agents you already have.',
-    copy: 'Claude Code, Codex, Pi and more — keep the subscriptions and project folders you already use. Peno never routes your work through a cloud agent.',
-    visual: 'cli',
-  },
-  {
-    num: '02',
-    title: 'Close the window. Keep the session.',
-    copy: 'Start a long task and shut the window. Peno keeps your session running in the background, so the work is ready the moment you come back.',
-    visual: 'stay',
-  },
-  {
-    num: '03',
-    title: 'Leave the desk.',
-    copy: 'Pair your phone once to follow live sessions, send prompts or photos, and approve changes from wherever you are.',
-    visual: 'phone',
-  },
-];
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const pillars = copy.pillars.items;
 ---
 
 <section class="pillars section-light" id="why">
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">Why Peno</span>
-        <h2>Built for the way you <em>already</em> work.</h2>
+        <span class="eyebrow">{copy.pillars.eyebrow}</span>
+        <h2>{copy.pillars.headingPre}<em>{copy.pillars.headingEm}</em>{copy.pillars.headingPost}</h2>
       </div>
-      <p class="lead">
-        No new account, no credit card, no switching costs. Peno fits around the tools, folders
-        and plans you already use.
-      </p>
+      <p class="lead">{copy.pillars.lead}</p>
     </div>
 
     <div class="pillar-grid">
@@ -50,7 +36,7 @@ const pillars = [
                   <div><span class="prompt">$</span> pi<span class="caret"></span></div>
                 </div>
               </div>
-              <span class="visual-note">Your Mac · your plans</span>
+              <span class="visual-note">{copy.pillars.notes.cli}</span>
             </div>
           )}
 
@@ -68,7 +54,7 @@ const pillars = [
                 </div>
                 <em>ACTIVE</em>
               </div>
-              <span class="visual-note">Window closed · work continues</span>
+              <span class="visual-note">{copy.pillars.notes.stay}</span>
             </div>
           )}
 
@@ -85,7 +71,7 @@ const pillars = [
                 <span class="rchip hot">✓ Allowed once</span>
                 <span class="rchip dim">2 prompts queued</span>
               </div>
-              <span class="visual-note">Works on Wi-Fi or anywhere</span>
+              <span class="visual-note">{copy.pillars.notes.phone}</span>
             </div>
           )}
 

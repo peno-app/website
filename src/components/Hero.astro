@@ -1,19 +1,14 @@
 ---
 import Showcase from './Showcase.astro';
 import { ANDROID_APK_URL, RELEASES_URL } from '../consts';
+import { t, agents, type Locale } from '../i18n';
 
-const agents = [
-  'Claude Code',
-  'Pi',
-  'Codex',
-  'Qoder',
-  'CodeBuddy',
-  'Antigravity',
-  'Command Code',
-  'OpenCode',
-  'DeepSeek Harness',
-  'fx',
-];
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
 ---
 
 <section class="hero" id="top">
@@ -23,16 +18,14 @@ const agents = [
     <div class="hero-copy">
       <span class="hero-pill" data-reveal>
         <i></i>
-        AI coding workspace · macOS
+        {copy.hero.pill}
       </span>
       <h1 data-reveal style="--reveal-delay: .05s">
-        All your agents.<br />
-        <em>One native workspace.</em>
+        {copy.hero.title1}<br />
+        <em>{copy.hero.title2}</em>
       </h1>
       <p class="hero-lead" data-reveal style="--reveal-delay: .1s">
-        Peno brings Claude Code, Codex, Pi and seven more AI coding agents into one beautiful
-        macOS app. Chat, approve changes and keep every session running — with the plans you
-        already use.
+        {copy.hero.lead}
       </p>
       <div class="hero-actions" data-reveal style="--reveal-delay: .15s">
         <a
@@ -41,7 +34,7 @@ const agents = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          Download for macOS <span class="arrow">→</span>
+          {copy.hero.macos} <span class="arrow">→</span>
         </a>
         <a
           class="btn btn-soft"
@@ -49,30 +42,28 @@ const agents = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          Download for Android <span class="arrow">→</span>
+          {copy.hero.android} <span class="arrow">→</span>
         </a>
         <button class="btn btn-disabled" type="button" disabled>
-          Download for iOS <span class="soon-tag">Coming soon</span>
+          {copy.hero.ios} <span class="soon-tag">{copy.hero.soon}</span>
         </button>
       </div>
       <div class="hero-sub" data-reveal style="--reveal-delay: .18s">
-        <a class="hero-explore" href="#features">See what's inside <span class="arrow">→</span></a>
+        <a class="hero-explore" href="#features">{copy.hero.explore} <span class="arrow">→</span></a>
       </div>
       <ul class="hero-meta" data-reveal style="--reveal-delay: .21s">
-        <li>Native macOS app</li>
-        <li>Use your existing plans</li>
-        <li>Private by design</li>
+        {copy.hero.meta.map((item) => <li>{item}</li>)}
       </ul>
     </div>
 
     <div class="hero-showcase" data-reveal style="--reveal-delay: .1s">
-      <Showcase />
+      <Showcase locale={locale} />
     </div>
   </div>
 
   <div class="agents" id="agents">
     <div class="container agents-inner">
-      <span class="agents-label">Works with the agents you already use</span>
+      <span class="agents-label">{copy.hero.agentsLabel}</span>
       <div class="marquee">
         <div class="marquee-track">
           <div class="marquee-group">
@@ -174,6 +165,13 @@ const agents = [
 
   h1 em {
     color: var(--accent);
+  }
+
+  :global(html[lang='ja']) h1 {
+    font-size: clamp(1.55rem, 2.8vw + 0.9rem, 3.4rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    white-space: pre-line;
   }
 
   .hero-lead {

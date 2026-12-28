@@ -1,46 +1,16 @@
 ---
 import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
 
-const bullets = [
-  {
-    title: 'Pair once with a QR code',
-    copy: 'Open Peno on your phone, scan the code on your Mac, and confirm the matching number on both screens.',
-  },
-  {
-    title: 'Watch replies stream in',
-    copy: 'Follow the conversation live, expand thinking and tool details, and catch up on earlier messages.',
-  },
-  {
-    title: 'Prompt, queue, attach',
-    copy: 'Send a prompt as you think of one — up to eight can wait while the agent is busy — and attach photos or files up to 10 MB each.',
-  },
-  {
-    title: 'Approve on the go',
-    copy: 'Say yes or no to tool calls, stop a task, switch models where available, and move between your desktops without going back to your desk.',
-  },
-];
+interface Props {
+  locale: Locale;
+}
 
-const phoneScreens = [
-  {
-    id: 'chat',
-    label: 'Chat',
-    caption: 'Follow replies as they stream in, expand steps and catch up on earlier messages.',
-    alt: 'Peno on a phone showing a Claude Code conversation with a file diff and test results',
-  },
-  {
-    id: 'approval',
-    label: 'Approval',
-    caption: 'Review the command, then allow once, allow for the session or deny from your phone.',
-    alt: 'Peno on a phone asking to allow a command, with deny and allow buttons',
-  },
-  {
-    id: 'connect',
-    label: 'Pair',
-    caption: 'Scan an invitation on your Mac once — no account, end-to-end encrypted.',
-    alt: 'Peno on a phone showing the connect a desktop screen with a scan invitation button',
-  },
-];
-
+const { locale } = Astro.props;
+const copy = t(locale);
+const m = copy.mobile;
+const bullets = m.bullets;
+const phoneScreens = m.screens;
 const phoneJson = JSON.stringify(phoneScreens).replace(/</g, '\\u003c');
 ---
 
@@ -48,12 +18,9 @@ const phoneJson = JSON.stringify(phoneScreens).replace(/</g, '\\u003c');
   <div class="container">
     <div class="mobile-grid">
       <div class="mobile-copy">
-        <span class="eyebrow" data-reveal>On the go</span>
-        <h2 data-reveal style="--reveal-delay: .04s">Leave the desk. <em>Keep the session.</em></h2>
-        <p class="lead" data-reveal style="--reveal-delay: .08s">
-          Pair your phone once and keep working from anywhere — watch replies come in, send
-          prompts and approve changes on the go.
-        </p>
+        <span class="eyebrow" data-reveal>{m.eyebrow}</span>
+        <h2 data-reveal style="--reveal-delay: .04s">{m.headingLead}<br /><em>{m.headingEm}</em></h2>
+        <p class="lead" data-reveal style="--reveal-delay: .08s">{m.lead}</p>
 
         <ul class="bullets">
           {bullets.map((bullet, index) => (
@@ -68,14 +35,13 @@ const phoneJson = JSON.stringify(phoneScreens).replace(/</g, '\\u003c');
         </ul>
 
         <div class="note" data-reveal style="--reveal-delay: .34s">
-          For safety, phone prompts only reach sessions that ask before running tools; full-access
-          sessions stay desktop-only. Your Mac needs to be awake while remote control is on.
+          {m.note}
         </div>
       </div>
 
       <div class="mobile-stage" data-reveal style="--reveal-delay: .12s">
         <div class="phone-wrap" data-phone-switch data-screens={phoneJson}>
-          <div class="phone-tabs" role="tablist" aria-label="Phone screens">
+          <div class="phone-tabs" role="tablist" aria-label={m.tabsLabel}>
             {phoneScreens.map((screen, index) => (
               <button
                 type="button"
@@ -109,16 +75,16 @@ const phoneJson = JSON.stringify(phoneScreens).replace(/</g, '\\u003c');
           <div class="chip chip-e2ee">
             <span class="chip-ic"><Icon name="lock" size={12} /></span>
             <div>
-              <strong>End-to-end encrypted</strong>
-              <span>Pair once with QR</span>
+              <strong>{m.chips.e2eeTitle}</strong>
+              <span>{m.chips.e2eeSub}</span>
             </div>
           </div>
 
           <div class="chip chip-lan">
             <span class="chip-ic"><Icon name="zap" size={12} /></span>
             <div>
-              <strong>Wi-Fi or anywhere</strong>
-              <span>Reconnects automatically</span>
+              <strong>{m.chips.lanTitle}</strong>
+              <span>{m.chips.lanSub}</span>
             </div>
           </div>
         </div>
@@ -126,6 +92,7 @@ const phoneJson = JSON.stringify(phoneScreens).replace(/</g, '\\u003c');
     </div>
   </div>
 </section>
+
 
 <script>
   interface PhoneScreen {
@@ -265,6 +232,13 @@ const phoneJson = JSON.stringify(phoneScreens).replace(/</g, '\\u003c');
 
   .mobile-copy h2 em {
     color: var(--d-accent);
+  }
+
+  :global(html[lang='ja']) .mobile-copy h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    white-space: pre-line;
   }
 
   .mobile-copy .lead {

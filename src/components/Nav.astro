@@ -2,36 +2,75 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { REPO_URL, RELEASES_URL } from '../consts';
+import { t, locales, localeInfo, type Locale } from '../i18n';
 
-const links = [
-  { href: '#why', label: 'Why Peno' },
-  { href: '#features', label: 'Features' },
-  { href: '#privacy', label: 'Privacy' },
-  { href: '#mobile', label: 'Mobile' },
-];
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = t(locale);
+const current = localeInfo[locale];
+const links = copy.nav.links;
 ---
 
-<header class="nav" data-nav>
+<header
+  class="nav"
+  data-nav
+  data-label-open={copy.nav.openMenu}
+  data-label-close={copy.nav.closeMenu}
+>
   <div class="container nav-inner">
-    <Logo size={30} />
+    <Logo size={30} label={copy.nav.homeLabel} />
 
-    <nav class="nav-links" aria-label="Primary">
+    <nav class="nav-links" aria-label={copy.nav.primaryLabel}>
       {links.map((link) => (
         <a href={link.href} data-nav-link>{link.label}</a>
       ))}
     </nav>
 
     <div class="nav-actions">
+      <div class="lang" data-lang>
+        <button
+          class="lang-btn"
+          type="button"
+          aria-label={`${copy.nav.languageLabel}: ${current.label}`}
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="lang-menu"
+          data-lang-toggle
+        >
+          <Icon name="globe" size={15} />
+          <span>{current.short}</span>
+          <Icon name="down" size={12} />
+        </button>
+        <nav class="lang-menu" id="lang-menu" aria-label={copy.nav.languageLabel} data-lang-menu hidden>
+          {locales.map((l) => (
+            <a
+              href={localeInfo[l].path}
+              hreflang={localeInfo[l].htmlLang}
+              lang={localeInfo[l].htmlLang}
+              aria-current={l === locale ? 'true' : undefined}
+              data-lang-link
+              data-base-path={localeInfo[l].path}
+            >
+              <span>{localeInfo[l].label}</span>
+              {l === locale && <Icon name="check" size={14} />}
+            </a>
+          ))}
+        </nav>
+      </div>
+
       <a
         class="nav-github"
         href={REPO_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Peno on GitHub"
-        title="Peno on GitHub"
+        aria-label={copy.nav.githubAria}
+        title={copy.nav.githubAria}
       >
         <Icon name="github" size={16} />
-        <span>GitHub</span>
+        <span>{copy.nav.github}</span>
       </a>
       <a
         class="btn btn-primary nav-cta"
@@ -39,12 +78,12 @@ const links = [
         target="_blank"
         rel="noopener noreferrer"
       >
-        Download
+        {copy.nav.download}
       </a>
       <button
         class="nav-toggle"
         type="button"
-        aria-label="Open menu"
+        aria-label={copy.nav.openMenu}
         aria-expanded="false"
         aria-controls="mobile-menu"
         data-nav-toggle
@@ -56,14 +95,32 @@ const links = [
   </div>
 
   <div class="nav-panel" id="mobile-menu" data-nav-panel hidden>
-    <nav class="nav-panel-links" aria-label="Mobile">
+    <nav class="nav-panel-links" aria-label={copy.nav.mobileLabel}>
       {links.map((link) => (
         <a href={link.href} data-nav-link>{link.label}</a>
       ))}
       <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
+        {copy.nav.github} <span aria-hidden="true">↗</span>
       </a>
     </nav>
+
+    <div class="nav-panel-langs">
+      <span class="lang-label">{copy.nav.languageLabel}</span>
+      <div class="lang-options">
+        {locales.map((l) => (
+          <a
+            href={localeInfo[l].path}
+            hreflang={localeInfo[l].htmlLang}
+            lang={localeInfo[l].htmlLang}
+            aria-current={l === locale ? 'true' : undefined}
+            data-lang-link
+            data-base-path={localeInfo[l].path}
+          >
+            {localeInfo[l].label}
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </header>
 
@@ -74,6 +131,9 @@ const links = [
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
 
   if (nav) {
+    const labelOpen = nav.dataset.labelOpen || 'Open menu';
+    const labelClose = nav.dataset.labelClose || 'Close menu';
+
     const setScrolled = () => nav.classList.toggle('scrolled', window.scrollY > 8);
     setScrolled();
     window.addEventListener('scroll', setScrolled, { passive: true });
@@ -81,7 +141,7 @@ const links = [
     const setOpen = (open: boolean) => {
       if (!toggle || !panel) return;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
       panel.hidden = !open;
     };
 
@@ -98,13 +158,48 @@ const links = [
       }
     });
 
-    window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 941px)').addEventListener('change', (event) => {
       if (event.matches) setOpen(false);
     });
 
+    /* Language dropdown */
+    const langBox = document.querySelector<HTMLElement>('[data-lang]');
+    const langToggle = document.querySelector<HTMLButtonElement>('[data-lang-toggle]');
+    const langMenu = document.querySelector<HTMLElement>('[data-lang-menu]');
+
+    if (langBox && langToggle && langMenu) {
+      const setLangOpen = (open: boolean) => {
+        langToggle.setAttribute('aria-expanded', String(open));
+        langMenu.hidden = !open;
+      };
+
+      langToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setLangOpen(langToggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!langBox.contains(event.target as Node)) setLangOpen(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && langToggle.getAttribute('aria-expanded') === 'true') {
+          setLangOpen(false);
+          langToggle.focus();
+        }
+      });
+    }
+
+    /* Keep the current section when switching language */
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const base = link.dataset.basePath;
+        if (base && window.location.hash) link.href = `${base}${window.location.hash}`;
+      });
+    });
+
     /* Scrollspy: highlight the section currently under the header. */
-    const clearCurrent = () =>
-      links.forEach((link) => link.removeAttribute('aria-current'));
+    const clearCurrent = () => links.forEach((link) => link.removeAttribute('aria-current'));
 
     const spyTargets: HTMLElement[] = [];
     const linkIds = [
@@ -196,6 +291,7 @@ const links = [
     font-size: 13.5px;
     font-weight: 500;
     color: var(--dim);
+    white-space: nowrap;
     transition:
       color var(--fade) var(--ease),
       background var(--fade) var(--ease);
@@ -217,6 +313,92 @@ const links = [
     gap: 8px;
   }
 
+  /* ---------- language switcher ---------- */
+  .lang {
+    position: relative;
+  }
+
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--outline);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--dim);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
+  }
+
+  .lang-btn:hover {
+    color: var(--ink);
+    background: var(--side);
+    border-color: var(--dim);
+  }
+
+  .lang-btn svg:last-child {
+    transition: transform var(--fade) var(--ease);
+  }
+
+  .lang-btn[aria-expanded='true'] {
+    color: var(--ink);
+    background: var(--side);
+    border-color: var(--dim);
+  }
+
+  .lang-btn[aria-expanded='true'] svg:last-child {
+    transform: rotate(180deg);
+  }
+
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 172px;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow:
+      0 18px 40px -18px rgba(23, 22, 20, 0.35),
+      0 2px 6px rgba(23, 22, 20, 0.08);
+  }
+
+  .lang-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: background var(--fade) var(--ease);
+  }
+
+  .lang-menu a:hover {
+    background: var(--quiet);
+  }
+
+  .lang-menu a[aria-current='true'] {
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 550;
+  }
+
   .nav-github {
     display: inline-flex;
     align-items: center;
@@ -229,6 +411,7 @@ const links = [
     font-size: 13px;
     font-weight: 500;
     color: var(--dim);
+    white-space: nowrap;
     transition:
       color var(--fade) var(--ease),
       background var(--fade) var(--ease),
@@ -282,6 +465,8 @@ const links = [
   .nav-panel {
     position: absolute;
     inset: 100% 0 auto 0;
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
     padding: 6px 22px 18px;
     background: var(--haze);
     border-bottom: 1px solid var(--border);
@@ -311,8 +496,57 @@ const links = [
     color: var(--accent);
   }
 
-  @media (max-width: 860px) {
-    .nav-links {
+  .nav-panel-langs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .lang-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .lang-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lang-options a {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--dim);
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
+  }
+
+  .lang-options a:hover {
+    color: var(--ink);
+    border-color: var(--outline);
+  }
+
+  .lang-options a[aria-current='true'] {
+    border-color: rgba(255, 128, 1, 0.55);
+    background: var(--tint);
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  @media (max-width: 940px) {
+    .nav-links,
+    .nav-actions .lang {
       display: none;
     }
 
@@ -333,7 +567,7 @@ const links = [
     }
   }
 
-  @media (min-width: 861px) {
+  @media (min-width: 941px) {
     .nav-panel {
       display: none;
     }

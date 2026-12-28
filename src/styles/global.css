@@ -262,6 +262,14 @@ em {
   color: var(--dim);
 }
 
+html[lang='ja'] body .section-head h2,
+html[lang='ja'] body .mobile-copy h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
 .section-dark {
   background: var(--d-bg);
   color: var(--d-ink);

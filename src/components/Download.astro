@@ -1,89 +1,53 @@
 ---
 import Icon from './Icon.astro';
 import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
+import { t, agents, type Locale } from '../i18n';
 
-const agents = [
-  'Claude Code',
-  'Codex',
-  'Pi',
-  'Qoder',
-  'CodeBuddy',
-  'Antigravity',
-  'Command Code',
-  'OpenCode',
-  'DeepSeek Harness',
-  'fx',
-];
+interface Props {
+  locale: Locale;
+}
 
-const roads = [
-  'Built-in terminal',
-  'Diff review',
-  'Multi-agent workflows',
-  'MCP management',
-  'Parallel git worktrees',
-  'Windows & Linux support',
-];
+const { locale } = Astro.props;
+const copy = t(locale);
+const d = copy.download;
 ---
 
 <section class="download section-light" id="download">
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <span class="eyebrow">Get Peno</span>
-        <h2>Download, open a folder, <em>start coding.</em></h2>
+        <span class="eyebrow">{d.eyebrow}</span>
+        <h2>{d.headingPre}<em>{d.headingEm}</em></h2>
       </div>
-      <p class="lead">
-        Peno is free and open source, with apps for macOS and Android. Use an agent you already
-        have — if it's installed and signed in, Peno will find it.
-      </p>
+      <p class="lead">{d.lead}</p>
     </div>
 
     <div class="download-grid">
       <ol class="steps">
-        <li class="step" data-reveal>
-          <span class="step-num">01</span>
-          <div class="step-body">
-            <h3>Download Peno</h3>
-            <p>
-              Grab the latest macOS build from GitHub Releases and open the app. There's no account
-              to create and no plan to pick.
-            </p>
-            <a
-              class="step-link"
-              href={RELEASES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get the latest release <span class="arrow">→</span>
-            </a>
-          </div>
-        </li>
-
-        <li class="step" data-reveal style="--reveal-delay: .06s">
-          <span class="step-num">02</span>
-          <div class="step-body">
-            <h3>Use your own agent</h3>
-            <p>
-              Already using Claude Code, Codex, Pi or another supported agent? Sign in as usual —
-              Peno picks it up and lets you choose a default, switch models or change effort any
-              time.
-            </p>
-            <div class="cli-chips">
-              {agents.map((agent) => <span>{agent}</span>)}
+        {d.steps.map((step, index) => (
+          <li class="step" data-reveal style={`--reveal-delay: ${index * 0.06}s`}>
+            <span class="step-num">0{index + 1}</span>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+              {index === 0 && (
+                <a
+                  class="step-link"
+                  href={RELEASES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {d.steps[0].link} <span class="arrow">→</span>
+                </a>
+              )}
+              {index === 1 && (
+                <div class="cli-chips">
+                  {agents.map((agent) => <span>{agent}</span>)}
+                </div>
+              )}
             </div>
-          </div>
-        </li>
-
-        <li class="step" data-reveal style="--reveal-delay: .12s">
-          <span class="step-num">03</span>
-          <div class="step-body">
-            <h3>Open a folder and go</h3>
-            <p>
-              Choose a project folder, start a session and ask for what you need. Close the window
-              whenever you like — your session keeps running until you come back.
-            </p>
-          </div>
-        </li>
+          </li>
+        ))}
       </ol>
 
       <aside class="download-card" data-reveal style="--reveal-delay: .08s">
@@ -91,23 +55,17 @@ const roads = [
           <img src="/logo.png" alt="" width="56" height="56" />
           <div>
             <strong>Peno</strong>
-            <span>Free download · macOS & Android</span>
+            <span>{d.card.subtitle}</span>
           </div>
         </div>
 
         <ul class="dc-list">
-          <li>
-            <span class="dc-check"><Icon name="check" size={12} /></span>
-            An agent you already use, signed in
-          </li>
-          <li>
-            <span class="dc-check"><Icon name="check" size={12} /></span>
-            No account or subscription to Peno
-          </li>
-          <li>
-            <span class="dc-check"><Icon name="check" size={12} /></span>
-            Your projects stay right where they are
-          </li>
+          {d.card.list.map((item) => (
+            <li>
+              <span class="dc-check"><Icon name="check" size={12} /></span>
+              {item}
+            </li>
+          ))}
         </ul>
 
         <div class="dc-downloads">
@@ -117,7 +75,7 @@ const roads = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Download for macOS <span class="arrow">→</span>
+            {d.card.macos} <span class="arrow">→</span>
           </a>
           <a
             class="btn btn-dark-soft dc-btn"
@@ -125,16 +83,14 @@ const roads = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Download for Android <span class="arrow">→</span>
+            {d.card.android} <span class="arrow">→</span>
           </a>
           <button class="btn btn-disabled on-dark dc-btn" type="button" disabled>
-            Download for iOS <span class="soon-tag">Coming soon</span>
+            {d.card.ios} <span class="soon-tag">{d.card.soon}</span>
           </button>
         </div>
 
-        <p class="dc-note">
-          Downloads come from GitHub Releases. New versions are verified before they install.
-        </p>
+        <p class="dc-note">{d.card.note}</p>
 
         <a
           class="dc-source"
@@ -143,22 +99,23 @@ const roads = [
           rel="noopener noreferrer"
         >
           <Icon name="github" size={15} />
-          <span>Open source on GitHub</span>
+          <span>{d.card.source}</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </aside>
     </div>
 
     <div class="roadmap" data-reveal>
-      <span class="roadmap-label">What's next</span>
+      <span class="roadmap-label">{d.roadsLabel}</span>
       <ul>
-        {roads.map((road) => (
+        {d.roads.map((road) => (
           <li>{road}</li>
         ))}
       </ul>
     </div>
   </div>
 </section>
+
 
 <style>
   .download {
