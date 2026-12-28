@@ -1,0 +1,177 @@
+---
+import Layout from './Layout.astro';
+import Logo from '../components/Logo.astro';
+import Footer from '../components/Footer.astro';
+import { locales, localeInfo, t, type Locale } from '../i18n';
+import { privacyPaths, privacyCopy } from '../legal';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+}
+
+const { locale, title, description, path } = Astro.props;
+const copy = t(locale);
+const info = localeInfo[locale];
+const lp = privacyCopy[locale];
+const homeHref = info.path;
+---
+
+<Layout
+  locale={locale}
+  title={title}
+  description={description}
+  path={path}
+  alternatePaths={privacyPaths}
+  jsonLd={false}
+>
+  <div class="legal-shell">
+    <header class="legal-nav">
+      <div class="container legal-nav-inner">
+        <Logo size={30} label={copy.nav.homeLabel} href={homeHref} />
+        <div class="legal-actions">
+          <nav class="legal-langs" aria-label={copy.nav.languageLabel}>
+            {locales.map((l) => (
+              <a
+                href={privacyPaths[l]}
+                hreflang={localeInfo[l].htmlLang}
+                lang={localeInfo[l].htmlLang}
+                aria-current={l === locale ? 'true' : undefined}
+              >
+                {localeInfo[l].short}
+              </a>
+            ))}
+          </nav>
+          <a class="legal-back" href={homeHref}>
+            {lp.backHome} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="legal-main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <Footer locale={locale} homeHref={homeHref} />
+  </div>
+</Layout>
+
+<style>
+  .legal-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--haze);
+    color: var(--ink);
+  }
+
+  .legal-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(249, 244, 235, 0.88);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .legal-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+    color: var(--ink);
+  }
+
+  .legal-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .legal-langs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .legal-langs a {
+    padding: 5px 9px;
+    border-radius: 7px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--dim);
+    white-space: nowrap;
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease);
+  }
+
+  .legal-langs a:hover {
+    color: var(--ink);
+    background: var(--quiet);
+  }
+
+  .legal-langs a[aria-current='true'] {
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  .legal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--outline);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim);
+    white-space: nowrap;
+    transition:
+      color var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
+  }
+
+  .legal-back:hover {
+    color: var(--ink);
+    border-color: var(--dim);
+  }
+
+  .legal-back span {
+    transition: transform var(--fade) var(--ease);
+  }
+
+  .legal-back:hover span {
+    transform: translateX(3px);
+  }
+
+  .legal-main {
+    flex: 1;
+  }
+
+  @media (max-width: 560px) {
+    .legal-nav-inner {
+      height: 62px;
+    }
+
+    .legal-actions {
+      gap: 8px;
+    }
+
+    .legal-langs a {
+      padding: 5px 7px;
+      font-size: 10.5px;
+    }
+
+    .legal-back {
+      display: none;
+    }
+  }
+</style>

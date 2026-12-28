@@ -3,12 +3,14 @@ import Logo from './Logo.astro';
 import AgentIcon from './AgentIcon.astro';
 import { ANDROID_APK_URL, REPO_URL, RELEASES_URL } from '../consts';
 import { t, agents, type Locale } from '../i18n';
+import { privacyPaths } from '../legal';
 
 interface Props {
   locale: Locale;
+  homeHref?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, homeHref = '' } = Astro.props;
 const copy = t(locale);
 const f = copy.footer;
 ---
@@ -17,16 +19,19 @@ const f = copy.footer;
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <Logo size={32} label={copy.nav.homeLabel} />
+        <Logo size={32} label={copy.nav.homeLabel} href={`${homeHref}#top`} />
         <p>{f.description}</p>
       </div>
 
       <nav class="footer-col" aria-label={copy.nav.footerLabel}>
         <span class="col-label">{f.productLabel}</span>
-        <a href="#why">{f.links.why}</a>
-        <a href="#features">{f.links.features}</a>
-        <a href="#privacy">{f.links.privacy}</a>
-        <a href="#mobile">{f.links.mobile}</a>
+        <a href={`${homeHref}#why`}>{f.links.why}</a>
+        <a href={`${homeHref}#features`}>{f.links.features}</a>
+        <a href={`${homeHref}#privacy`}>{f.links.privacy}</a>
+        <a href={privacyPaths[locale]} aria-current={Astro.url.pathname === privacyPaths[locale] ? 'page' : undefined}>
+          {f.links.privacyPolicy}
+        </a>
+        <a href={`${homeHref}#mobile`}>{f.links.mobile}</a>
         <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">{f.links.download}</a>
         <a href={ANDROID_APK_URL} target="_blank" rel="noopener noreferrer">{f.links.android}</a>
         <a href={REPO_URL} target="_blank" rel="noopener noreferrer">{f.links.github}</a>

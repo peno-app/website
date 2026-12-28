@@ -5,14 +5,29 @@ import { t, localeInfo, locales, type Locale } from '../i18n';
 
 interface Props {
   locale?: Locale;
+  title?: string;
+  description?: string;
+  path?: string;
+  alternatePaths?: Partial<Record<Locale, string>>;
+  jsonLd?: boolean;
 }
 
-const { locale = 'en' } = Astro.props;
+const {
+  locale = 'en',
+  title,
+  description,
+  path,
+  alternatePaths,
+  jsonLd = true,
+} = Astro.props;
 const copy = t(locale);
 const info = localeInfo[locale];
+const pageTitle = title ?? copy.meta.title;
+const pageDescription = description ?? copy.meta.description;
+const pagePath = path ?? info.path;
 
 const site = Astro.site ?? new URL('https://peno.app');
-const canonical = new URL(info.path, site);
+const canonical = new URL(pagePath, site);
 const imageUrl = new URL(copy.meta.image, site);
 const imageType = copy.meta.image.endsWith('.png')
   ? 'image/png'
@@ -22,27 +37,30 @@ const imageType = copy.meta.image.endsWith('.png')
 
 const alternates = locales.map((l) => ({
   htmlLang: localeInfo[l].htmlLang,
-  href: new URL(localeInfo[l].path, site).href,
+  href: new URL(alternatePaths?.[l] ?? localeInfo[l].path, site).href,
 }));
+const defaultPath = alternatePaths?.en ?? localeInfo.en.path;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Peno',
-  applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'macOS, Android',
-  inLanguage: info.htmlLang,
-  description: copy.meta.description,
-  url: canonical.href,
-  image: imageUrl.href,
-  downloadUrl: RELEASES_URL,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  sameAs: [REPO_URL, 'https://github.com/peno-app/website'],
-};
+const structuredData = jsonLd
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Peno',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Android',
+      inLanguage: info.htmlLang,
+      description: pageDescription,
+      url: canonical.href,
+      image: imageUrl.href,
+      downloadUrl: RELEASES_URL,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      sameAs: [REPO_URL, 'https://github.com/peno-app/website'],
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -51,11 +69,11 @@ const jsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{copy.meta.title}</title>
-    <meta name="description" content={copy.meta.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.htmlLang} href={alt.href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(defaultPath, site).href} />
     <meta name="robots" content="index, follow" />
     <meta name="application-name" content="Peno" />
     <meta name="apple-mobile-web-app-title" content="Peno" />
@@ -72,8 +90,8 @@ const jsonLd = {
         .map((l) => <meta property="og:locale:alternate" content={localeInfo[l].ogLocale} />)
     }
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={copy.meta.title} />
-    <meta property="og:description" content={copy.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:secure_url" content={imageUrl} />
     <meta property="og:image:type" content={imageType} />
@@ -83,8 +101,8 @@ const jsonLd = {
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={copy.meta.title} />
-    <meta name="twitter:description" content={copy.meta.description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={copy.meta.imageAlt} />
 
@@ -111,7 +129,7 @@ const jsonLd = {
       type="image/webp"
       fetchpriority="high"
     />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <noscript>
       <style>
         [data-reveal] {

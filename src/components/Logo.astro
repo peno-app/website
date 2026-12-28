@@ -2,12 +2,13 @@
 interface Props {
   size?: number;
   label?: string;
+  href?: string;
 }
 
-const { size = 32, label = 'Peno — home' } = Astro.props;
+const { size = 32, label = 'Peno — home', href = '#top' } = Astro.props;
 ---
 
-<a class="brand" href="#top" aria-label={label}>
+<a class="brand" href={href} aria-label={label}>
   <img src="/logo.png" alt="" width={size} height={size} />
   <span class="brand-name">Peno</span>
 </a>
