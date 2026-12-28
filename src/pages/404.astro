@@ -1,0 +1,100 @@
+---
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  locale="en"
+  title="Page not found — Peno"
+  description="The page you are looking for could not be found."
+  path="/404/"
+  alternatePaths={{ en: '/', zh: '/zh/', ja: '/ja/' }}
+  noindex
+>
+  <div class="not-found">
+    <span class="eyebrow">404</span>
+    <h1>This page doesn't exist</h1>
+    <p>
+      The link may be outdated, or the page has moved. Head back to the homepage, or let us know
+      if something is broken.
+    </p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="/">Back to home <span class="arrow">→</span></a>
+      <a class="btn btn-soft" href="/support/">Support</a>
+    </div>
+    <div class="nf-langs">
+      <a href="/zh/" lang="zh-CN" hreflang="zh-CN">简体中文首页 →</a>
+      <a href="/ja/" lang="ja" hreflang="ja">日本語ホーム →</a>
+    </div>
+  </div>
+</Legal>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 96px 0 120px;
+    text-align: center;
+  }
+
+  .not-found h1 {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+  }
+
+  .not-found p {
+    max-width: 46ch;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--dim);
+    text-wrap: pretty;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .nf-langs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin-top: 22px;
+    font-size: 13px;
+  }
+
+  .nf-langs a {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--outline);
+    color: var(--dim);
+    transition:
+      color var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
+  }
+
+  .nf-langs a:hover {
+    color: var(--ink);
+    border-color: var(--dim);
+  }
+
+  @media (max-width: 640px) {
+    .not-found {
+      padding: 64px 0 80px;
+    }
+
+    .not-found p {
+      font-size: 15px;
+    }
+  }
+</style>

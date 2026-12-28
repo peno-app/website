@@ -9,9 +9,10 @@ interface Props {
   description: string;
   path: string;
   alternatePaths: Partial<Record<Locale, string>>;
+  noindex?: boolean;
 }
 
-const { locale, title, description, path, alternatePaths } = Astro.props;
+const { locale, title, description, path, alternatePaths, noindex = false } = Astro.props;
 const copy = t(locale);
 const info = localeInfo[locale];
 const homeHref = info.path;
@@ -24,6 +25,7 @@ const homeHref = info.path;
   path={path}
   alternatePaths={alternatePaths}
   jsonLd={false}
+  noindex={noindex}
 >
   <div class="legal-shell">
     <header class="legal-nav">
