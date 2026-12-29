@@ -345,6 +345,7 @@ export const ptBr: Dictionary = {
       privacy: 'Privacidade',
       privacyPolicy: 'Política de Privacidade',
       support: 'Suporte',
+      changelog: 'Novidades',
       mobile: 'Celular',
       download: 'Baixar',
       android: 'Android APK',

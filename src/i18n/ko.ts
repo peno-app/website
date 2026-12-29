@@ -336,6 +336,7 @@ export const ko: Dictionary = {
       privacy: '개인정보 보호',
       privacyPolicy: '개인정보 처리방침',
       support: '지원',
+      changelog: '변경 로그',
       mobile: '모바일',
       download: '다운로드',
       android: 'Android APK',

@@ -345,6 +345,7 @@ export const de: Dictionary = {
       privacy: 'Datenschutz',
       privacyPolicy: 'Datenschutzerklärung',
       support: 'Support',
+      changelog: 'Neuerungen',
       mobile: 'Mobil',
       download: 'Herunterladen',
       android: 'Android APK',

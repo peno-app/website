@@ -34,6 +34,9 @@ const f = copy.footer;
         <a href={supportPaths[locale]} aria-current={Astro.url.pathname === supportPaths[locale] ? 'page' : undefined}>
           {f.links.support}
         </a>
+        <a href="/changelog/" aria-current={Astro.url.pathname === '/changelog/' ? 'page' : undefined}>
+          {f.links.changelog}
+        </a>
         <a href={`${homeHref}#mobile`}>{f.links.mobile}</a>
         <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">{f.links.download}</a>
         <a href={ANDROID_APK_URL} target="_blank" rel="noopener noreferrer">{f.links.android}</a>

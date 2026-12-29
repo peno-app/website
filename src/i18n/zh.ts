@@ -337,6 +337,7 @@ export const zh: Dictionary = {
       privacy: '隐私',
       privacyPolicy: '隐私政策',
       support: '支持',
+      changelog: '更新日志',
       mobile: '手机端',
       download: '下载',
       android: 'Android APK',
