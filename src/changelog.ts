@@ -20,6 +20,53 @@ export const releases: ChangelogRelease[] = [
   {
     version: RELEASE_VERSION,
     tag: `v${RELEASE_VERSION}`,
+    date: '2026-12-30',
+    dateLabel: 'December 30, 2026',
+    summary:
+      'Peno 1.2.0 improves connectivity between phones and desktops, adds offline browsing and workspace settings on mobile, and makes the daemon and desktop app faster and steadier.',
+    highlights: [
+      {
+        icon: 'wifi',
+        title: 'Reliable phone-to-desktop links',
+        body: 'Direct pairing with a relay still provisions a fallback route on the same approval, and route failover is faster when a connection drops. Paired devices now show the phone-measured latency so you can see the active connection quality.',
+      },
+      {
+        icon: 'phone',
+        title: 'Mobile workspace settings and offline cache',
+        body: 'Mobile now caches the directory and conversations for offline browsing, supports workspace settings with image and GitHub workspace icons, and keeps workspace disclosures locally managed.',
+      },
+      {
+        icon: 'gauge',
+        title: 'Faster daemon and desktop performance',
+        body: 'Bounded engine and agent queues, debounced background state writes, off-engine git and workspace scans, coalesced IPC snapshots, and lighter state persistence keep large workspaces responsive.',
+      },
+      {
+        icon: 'shield',
+        title: 'Steadier sessions and pairing',
+        body: 'Improved direct pairing and unpair handling, cleaner engine shutdown, embedded image extraction from tool results, and more consistent settings, usage rows and reconnect behavior.',
+      },
+      {
+        icon: 'monitor',
+        title: 'Desktop and mobile polish',
+        body: 'Workspace settings are available on desktop and mobile, workspace icons support uploaded images and GitHub avatars, and long session lists stay smooth.',
+      },
+    ],
+    improvements: [
+      {
+        icon: 'refresh',
+        title: 'Less redundant work',
+        body: 'Redundant base64 re-encoding on link payloads was removed, unchanged RPC snapshots are omitted, and mobile views update from engine changes instead of polling.',
+      },
+      {
+        icon: 'timer',
+        title: 'Cleaner lifecycle handling',
+        body: 'Signal cells are released when sessions and workspaces are removed, and blocking result channels no longer keep the engine alive.',
+      },
+    ],
+  },
+  {
+    version: '1.1.0',
+    tag: 'v1.1.0',
     date: '2026-12-28',
     dateLabel: 'December 28, 2026',
     summary:
