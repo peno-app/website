@@ -336,6 +336,7 @@ export const zhTw: Dictionary = {
       privacy: '隱私',
       privacyPolicy: '隱私權政策',
       support: '支援',
+      changelog: '更新日誌',
       mobile: '行動裝置',
       download: '下載',
       android: 'Android APK',

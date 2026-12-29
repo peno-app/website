@@ -49,6 +49,7 @@ Run from this directory:
 │   └── mockups/                 # V2 product screens (WebP, light + dark) for the showcase
 ├── src/
 │   ├── consts.ts                # Download links (macOS, Windows, Android, iOS TestFlight)
+│   ├── changelog.ts             # Release notes data for the changelog page
 │   ├── i18n/
 │   │   ├── index.ts             # Locales, locale metadata, dictionaries and shared agent list
 │   │   ├── en.ts                # English copy — source of truth for the Dictionary type
@@ -74,6 +75,7 @@ Run from this directory:
 │   │   ├── Logo.astro
 │   │   ├── PrivacyPolicy.astro  # Shared privacy policy page body
 │   │   ├── SupportPage.astro    # Shared support page body (email, GitHub, FAQ)
+│   │   ├── ChangelogPage.astro  # Release changelog page body
 │   │   ├── AgentIcon.astro       # Monochrome provider marks (currentColor)
 │   │   └── Icon.astro            # Lucide + Simple Icons wrapper
 │   ├── layouts/
@@ -84,6 +86,7 @@ Run from this directory:
 │   │   ├── index.astro           # English homepage (/)
 │   │   ├── privacy.astro         # English privacy policy (/privacy/)
 │   │   ├── support.astro         # English support page (/support/)
+│   │   ├── changelog.astro       # English changelog page (/changelog/)
 │   │   ├── [locale]/
 │   │   │   ├── index.astro       # All non-default locale homepages
 │   │   │   ├── privacy.astro     # All non-default locale privacy policies
@@ -121,7 +124,8 @@ Social sharing uses canonical Open Graph, Twitter card and JSON-LD tags built in
 variable at build time).
 
 The privacy policy lives at `/privacy/` and the support page at `/support/` (plus a localized
-`/<locale>/…` path for every other language), both linked from the footer. `@astrojs/sitemap` generates localized sitemap files with
+`/<locale>/…` path for every other language), both linked from the footer. The changelog lives
+at `/changelog/` and is linked from the footer in every language. `@astrojs/sitemap` generates localized sitemap files with
 `hreflang` alternates (`/sitemap-index.xml`), and `/robots.txt` points crawlers at the sitemap.
 A custom noindex `404.html` links back to the homepage and support page. Copy for all languages is split under `src/legal/` and re-exported by `src/legal.ts`; the
 pages use `Legal.astro` (simplified legal header/footer), `Layout.astro` with `jsonLd={false}`

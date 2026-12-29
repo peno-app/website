@@ -8,7 +8,7 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
-  alternatePaths?: Partial<Record<Locale, string>>;
+  alternatePaths?: Partial<Record<Locale, string>> | null;
   jsonLd?: boolean;
   noindex?: boolean;
 }
@@ -37,10 +37,13 @@ const imageType = copy.meta.image.endsWith('.png')
     ? 'image/webp'
     : 'image/jpeg';
 
-const alternates = locales.map((l) => ({
-  htmlLang: localeInfo[l].htmlLang,
-  href: new URL(alternatePaths?.[l] ?? localeInfo[l].path, site).href,
-}));
+const alternates =
+  alternatePaths === null
+    ? []
+    : locales.map((l) => ({
+        htmlLang: localeInfo[l].htmlLang,
+        href: new URL(alternatePaths?.[l] ?? localeInfo[l].path, site).href,
+      }));
 const defaultPath = alternatePaths?.en ?? localeInfo.en.path;
 
 const structuredData = jsonLd
@@ -78,7 +81,12 @@ const structuredData = jsonLd
       !noindex &&
       alternates.map((alt) => <link rel="alternate" hreflang={alt.htmlLang} href={alt.href} />)
     }
-    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(defaultPath, site).href} />}
+    {
+      !noindex &&
+        alternatePaths !== null && (
+          <link rel="alternate" hreflang="x-default" href={new URL(defaultPath, site).href} />
+        )
+    }
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="application-name" content="Peno" />
     <meta name="apple-mobile-web-app-title" content="Peno" />

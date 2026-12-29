@@ -345,6 +345,7 @@ export const tr: Dictionary = {
       privacy: 'Gizlilik',
       privacyPolicy: 'Gizlilik Politikası',
       support: 'Destek',
+      changelog: 'Sürüm notları',
       mobile: 'Mobil',
       download: 'İndir',
       android: 'Android APK',

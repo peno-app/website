@@ -354,6 +354,7 @@ export const ja: Dictionary = {
       privacy: 'プライバシー',
       privacyPolicy: 'プライバシーポリシー',
       support: 'サポート',
+      changelog: '更新履歴',
       mobile: 'モバイル',
       download: 'ダウンロード',
       android: 'Android APK',

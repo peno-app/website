@@ -345,6 +345,7 @@ export const ru: Dictionary = {
       privacy: 'Конфиденциальность',
       privacyPolicy: 'Политика конфиденциальности',
       support: 'Поддержка',
+      changelog: 'История изменений',
       mobile: 'Смартфон',
       download: 'Скачать',
       android: 'Android APK',

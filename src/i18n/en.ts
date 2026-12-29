@@ -353,6 +353,7 @@ export const en = {
       privacy: 'Privacy',
       privacyPolicy: 'Privacy Policy',
       support: 'Support',
+      changelog: 'Changelog',
       mobile: 'Mobile',
       download: 'Download',
       android: 'Android APK',

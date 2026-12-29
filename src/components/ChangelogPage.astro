@@ -1,0 +1,619 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from './Logo.astro';
+import Footer from './Footer.astro';
+import Icon from './Icon.astro';
+import { releases } from '../changelog';
+import { REPO_URL, RELEASES_URL } from '../consts';
+
+const releaseId = (version: string) => `v${version.replace(/\./g, '-')}`;
+---
+
+<Layout
+  locale="en"
+  title="Peno — Changelog"
+  description="New features, improvements and fixes in every Peno release."
+  path="/changelog/"
+  alternatePaths={null}
+  jsonLd={false}
+>
+  <div class="cl-shell" id="top">
+    <header class="cl-nav">
+      <div class="container cl-nav-inner">
+        <Logo size={30} label="Peno — home" href="/" />
+        <nav class="cl-nav-links" aria-label="Primary">
+          <a class="cl-nav-link" href="/">Home</a>
+          <a class="cl-nav-link" href="/changelog/" aria-current="page">Changelog</a>
+          <a class="cl-nav-link" href="/support/">Support</a>
+          <a
+            class="cl-nav-link"
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="github" size={14} />
+            GitHub
+          </a>
+          <a class="btn btn-primary cl-nav-cta" href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
+            Download
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="cl-main">
+      <div class="container cl-container">
+        <div class="cl-layout">
+          <aside class="cl-rail">
+            <nav aria-label="Releases">
+              <span class="cl-rail-label">Releases</span>
+              <div class="cl-rail-list">
+                {releases.map((release, index) => (
+                  <a
+                    class="cl-rail-link"
+                    href={`#${releaseId(release.version)}`}
+                    data-release-link
+                    aria-current={index === 0 ? 'true' : undefined}
+                    aria-label={`Peno ${release.version}, released ${release.dateLabel}`}
+                  >
+                    <span class="cl-rail-ver">{release.tag}</span>
+                    {index === 0 && <span class="cl-rail-latest">Latest</span>}
+                  </a>
+                ))}
+              </div>
+            </nav>
+          </aside>
+
+          <header class="cl-hero">
+            <span class="eyebrow">Changelog</span>
+            <h1>What's new in Peno</h1>
+            <p>New features, improvements and fixes in every Peno release.</p>
+          </header>
+
+          <div class="cl-releases">
+            {releases.map((release, index) => (
+              <article class="cl-release">
+                <header class="cl-release-head">
+                  <div class="cl-release-meta">
+                    <span class="cl-tag">{release.tag}</span>
+                    {index === 0 && <span class="cl-latest">Latest</span>}
+                    <time datetime={release.date}>{release.dateLabel}</time>
+                  </div>
+                  <h2 id={releaseId(release.version)} class="cl-release-title">
+                    <a
+                      class="cl-anchor"
+                      href={`#${releaseId(release.version)}`}
+                      aria-label={`Link to Peno ${release.version}`}
+                    >
+                      Peno {release.version}
+                      <span class="cl-hash" aria-hidden="true">#</span>
+                    </a>
+                  </h2>
+                  <p class="cl-release-lead">{release.summary}</p>
+                </header>
+
+              <div class="cl-group">
+                <h3 class="cl-group-title">What's new</h3>
+                <ul class="cl-list">
+                  {release.highlights.map((item) => (
+                    <li>
+                      <span class="cl-list-icon">
+                        <Icon name={item.icon} size={16} />
+                      </span>
+                      <div>
+                        <h4>{item.title}</h4>
+                        <p>{item.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="cl-group">
+                <h3 class="cl-group-title">Smoother &amp; more reliable</h3>
+                <ul class="cl-list cl-list-rel">
+                  {release.improvements.map((item) => (
+                    <li>
+                      <span class="cl-list-icon">
+                        <Icon name={item.icon} size={16} />
+                      </span>
+                      <div>
+                        <h4>{item.title}</h4>
+                        <p>{item.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <footer class="cl-release-foot">
+                <a
+                  href={`${REPO_URL}/releases/tag/${release.tag}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View {release.tag} on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </footer>
+            </article>
+          ))}
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <Footer locale="en" homeHref="/" />
+  </div>
+</Layout>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-release-link]'),
+  );
+  const targets = links
+    .map((link) => {
+      const el = link.hash ? document.getElementById(link.hash.slice(1)) : null;
+      return el ? { link, el } : null;
+    })
+    .filter((entry): entry is { link: HTMLAnchorElement; el: HTMLElement } => entry !== null);
+
+  if (targets.length) {
+    const updateActive = () => {
+      const line = window.scrollY + 120;
+      let active = targets[0];
+      for (const target of targets) {
+        if (target.el.getBoundingClientRect().top + window.scrollY <= line) {
+          active = target;
+        }
+      }
+      for (const target of targets) {
+        if (target.link === active.link) target.link.setAttribute('aria-current', 'true');
+        else target.link.removeAttribute('aria-current');
+      }
+    };
+
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('hashchange', updateActive);
+  }
+</script>
+
+<style>
+  .cl-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--haze);
+    color: var(--ink);
+  }
+
+  /* ---------- header ---------- */
+  .cl-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(249, 244, 235, 0.86);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cl-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+    color: var(--ink);
+  }
+
+  .cl-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .cl-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--dim);
+    white-space: nowrap;
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease);
+  }
+
+  .cl-nav-link:hover {
+    color: var(--ink);
+    background: rgba(49, 47, 44, 0.055);
+  }
+
+  .cl-nav-link[aria-current='page'] {
+    color: var(--accent);
+    background: var(--tint);
+  }
+
+  .cl-nav-cta {
+    height: 36px;
+    margin-left: 8px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  /* ---------- page ---------- */
+  .cl-main {
+    flex: 1;
+    padding: 56px 0 84px;
+  }
+
+  .cl-container {
+    max-width: 1080px;
+  }
+
+  .cl-layout {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 36px;
+    align-items: start;
+  }
+
+  /* ---------- version rail ---------- */
+  .cl-rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 92px;
+    align-self: start;
+  }
+
+  .cl-rail-label {
+    display: block;
+    padding: 0 10px 8px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cl-rail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cl-rail-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    color: var(--dim);
+    transition:
+      color var(--fade) var(--ease),
+      background var(--fade) var(--ease);
+  }
+
+  .cl-rail-link:hover {
+    color: var(--ink);
+    background: rgba(49, 47, 44, 0.055);
+  }
+
+  .cl-rail-link[aria-current='true'] {
+    color: var(--accent);
+    background: var(--tint);
+  }
+
+  .cl-rail-ver {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .cl-rail-latest {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .cl-hero {
+    grid-column: 2;
+    grid-row: 1;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cl-hero h1 {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .cl-hero p {
+    max-width: 52ch;
+    margin-top: 14px;
+    font-size: 16.5px;
+    line-height: 1.68;
+    color: var(--dim);
+    text-wrap: pretty;
+  }
+
+  /* ---------- release ---------- */
+  .cl-releases {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .cl-release + .cl-release {
+    margin-top: 56px;
+    padding-top: 56px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cl-release-head h2 {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.2vw, 2.3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .cl-anchor {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .cl-hash {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.58em;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--outline);
+    transition: color var(--fade) var(--ease);
+  }
+
+  .cl-anchor:hover .cl-hash,
+  .cl-anchor:focus-visible .cl-hash {
+    color: var(--accent);
+  }
+
+  .cl-release-lead {
+    max-width: 60ch;
+    margin-top: 10px;
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--dim);
+    text-wrap: pretty;
+  }
+
+  .cl-release-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cl-tag,
+  .cl-latest {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .cl-tag {
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  .cl-latest {
+    background: var(--good-bg);
+    color: var(--good);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cl-release-meta time {
+    margin-left: 4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  /* ---------- groups ---------- */
+  .cl-group {
+    margin-top: 32px;
+  }
+
+  .cl-group-title {
+    margin-bottom: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cl-list li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+  }
+
+  .cl-list li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .cl-list-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  .cl-list-rel .cl-list-icon {
+    background: var(--good-bg);
+    color: var(--good);
+  }
+
+  .cl-list h4 {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .cl-list p {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.68;
+    color: var(--dim);
+    text-wrap: pretty;
+  }
+
+  /* ---------- release footer ---------- */
+  .cl-release-foot {
+    margin-top: 20px;
+  }
+
+  .cl-release-foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--outline);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    transition:
+      color var(--fade) var(--ease),
+      border-color var(--fade) var(--ease);
+  }
+
+  .cl-release-foot a:hover {
+    color: var(--ink);
+    border-color: var(--dim);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    .cl-layout {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+
+    .cl-hero {
+      grid-column: 1;
+      grid-row: 1;
+      padding-bottom: 24px;
+    }
+
+    .cl-rail {
+      grid-column: 1;
+      grid-row: 2;
+      position: static;
+    }
+
+    .cl-rail-label {
+      padding: 0 0 8px;
+    }
+
+    .cl-rail-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cl-rail-link {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .cl-rail-link:hover {
+      background: var(--side);
+    }
+
+    .cl-rail-link[aria-current='true'] {
+      border-color: rgba(255, 128, 1, 0.28);
+      background: var(--tint);
+    }
+
+    .cl-releases {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .cl-nav-link {
+      display: none;
+    }
+
+    .cl-nav-inner {
+      height: 62px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cl-main {
+      padding: 40px 0 64px;
+    }
+
+    .cl-release + .cl-release {
+      margin-top: 40px;
+      padding-top: 40px;
+    }
+
+    .cl-list li {
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .cl-list-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    .cl-list h4 {
+      font-size: 15.5px;
+    }
+
+    .cl-list p {
+      font-size: 13.5px;
+    }
+  }
+</style>
