@@ -23,44 +23,49 @@ export const releases: ChangelogRelease[] = [
     date: '2026-12-30',
     dateLabel: 'December 30, 2026',
     summary:
-      'Peno 1.2.0 improves connectivity between phones and desktops, adds offline browsing and workspace settings on mobile, and makes the daemon and desktop app faster and steadier.',
+      'Peno 1.2.0 makes phone-to-desktop links faster and more dependable, adds offline browsing and workspace settings on mobile, and removes redundant work from the daemon and desktop app.',
     highlights: [
       {
         icon: 'wifi',
         title: 'Reliable phone-to-desktop links',
-        body: 'Direct pairing with a relay still provisions a fallback route on the same approval, and route failover is faster when a connection drops. Paired devices now show the phone-measured latency so you can see the active connection quality.',
+        body: 'Pairing over the relay now provisions a fallback route on the same approval, and failover is quicker when a connection drops. Paired devices show the measured phone-to-desktop latency, and cancelling a relay offer no longer breaks a working direct connection.',
       },
       {
         icon: 'phone',
-        title: 'Mobile workspace settings and offline cache',
-        body: 'Mobile now caches the directory and conversations for offline browsing, supports workspace settings with image and GitHub workspace icons, and keeps workspace disclosures locally managed.',
+        title: 'Offline browsing and workspace settings',
+        body: 'Mobile caches the directory and conversations, so it opens with your last known state before the desktop answers. Workspace settings arrive on mobile, with uploaded image and GitHub workspace icons, and workspace disclosures stay on the phone.',
       },
       {
         icon: 'gauge',
-        title: 'Faster daemon and desktop performance',
-        body: 'Bounded engine and agent queues, debounced background state writes, off-engine git and workspace scans, coalesced IPC snapshots, and lighter state persistence keep large workspaces responsive.',
+        title: 'Faster daemon and desktop',
+        body: 'Git and workspace scans run off the engine thread, state writes are debounced onto a background writer, unchanged snapshots are skipped, and engine and agent queues are bounded, so large workspaces stay responsive.',
+      },
+      {
+        icon: 'chat',
+        title: 'Lists that open ready',
+        body: 'Last-message previews are persisted, so conversation and device lists render immediately instead of waiting for a full state snapshot.',
       },
       {
         icon: 'shield',
-        title: 'Steadier sessions and pairing',
-        body: 'Improved direct pairing and unpair handling, cleaner engine shutdown, embedded image extraction from tool results, and more consistent settings, usage rows and reconnect behavior.',
-      },
-      {
-        icon: 'monitor',
-        title: 'Desktop and mobile polish',
-        body: 'Workspace settings are available on desktop and mobile, workspace icons support uploaded images and GitHub avatars, and long session lists stay smooth.',
+        title: 'Steadier sessions',
+        body: 'Signals are released when a session or workspace is removed, the engine exits cleanly with its handle, images embedded in agent tool results now render, and reconnects no longer surface stale usage errors.',
       },
     ],
     improvements: [
       {
         icon: 'refresh',
         title: 'Less redundant work',
-        body: 'Redundant base64 re-encoding on link payloads was removed, unchanged RPC snapshots are omitted, and mobile views update from engine changes instead of polling.',
+        body: 'Redundant base64 re-encoding on link payloads is gone, and mobile views follow engine changes instead of polling.',
+      },
+      {
+        icon: 'monitor',
+        title: 'Desktop polish',
+        body: 'Reply token usage sits beside the relative time on hover, and narrow usage rows and agent setting rows stay compact.',
       },
       {
         icon: 'timer',
-        title: 'Cleaner lifecycle handling',
-        body: 'Signal cells are released when sessions and workspaces are removed, and blocking result channels no longer keep the engine alive.',
+        title: 'Cleaner updates',
+        body: 'macOS downloads and update archives ship as clean zips, so in-app updates no longer risk a broken code signature.',
       },
     ],
   },
