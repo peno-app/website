@@ -20,6 +20,53 @@ export const releases: ChangelogRelease[] = [
   {
     version: RELEASE_VERSION,
     tag: `v${RELEASE_VERSION}`,
+    date: '2026-12-31',
+    dateLabel: 'December 31, 2026',
+    summary:
+      'Peno 1.3.0 lets you start and steer a session from the phone, makes permission and model choices take effect when you set them, and brings back the window controls on Windows.',
+    highlights: [
+      {
+        icon: 'phone',
+        title: 'Start a session from your phone',
+        body: 'A new conversation opens a draft chat page where you choose the workspace and agent inline, and text you already typed stays put when you switch either. Model, reasoning effort and permission mode live behind a single composer pill, and model credit multipliers now reach the phone.',
+      },
+      {
+        icon: 'shield',
+        title: 'Permissions apply when you set them',
+        body: 'New sessions start on Auto, so the first tool call no longer waits for approval. Changing the permission mode mid-session switches the running agent instead of waiting for the next launch, and the full-access banner clears once access is granted.',
+      },
+      {
+        icon: 'brain',
+        title: 'The model you pick is the model that runs',
+        body: 'A session model survives an agent restart, a daemon restart or an effort change instead of falling back to the command line default, and the first message after a model change is marked with a divider on desktop and phone.',
+      },
+      {
+        icon: 'layers',
+        title: 'A queue you can edit',
+        body: 'Withdraw a queued prompt back into the composer, remove it, promote it, or resume a paused queue from the phone. An entry already waiting on a steer locks its edit actions and shows an explicit steering state instead of doing nothing.',
+      },
+    ],
+    improvements: [
+      {
+        icon: 'monitor',
+        title: 'Windows window controls restored',
+        body: 'Main and settings windows keep their frames, caption buttons and opaque background again.',
+      },
+      {
+        icon: 'globe',
+        title: 'Devices and workspaces with real identity',
+        body: 'Paired desktops show their own computer name instead of a numbered placeholder, you can rename this phone, and a new workspace that points at a GitHub repository picks up its icon on its own.',
+      },
+      {
+        icon: 'sparkle',
+        title: 'Steadier lists and switches',
+        body: 'Workspace and session lists get refined interactions, and a prompt waits for a model switch to finish before it is sent.',
+      },
+    ],
+  },
+  {
+    version: '1.2.0',
+    tag: 'v1.2.0',
     date: '2026-12-30',
     dateLabel: 'December 30, 2026',
     summary:

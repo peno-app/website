@@ -1,8 +1,8 @@
 export const REPO_URL = 'https://github.com/peno-app/peno';
 export const RELEASES_URL = `${REPO_URL}/releases`;
 
-export const RELEASE_VERSION = '1.2.0';
-export const ANDROID_RELEASE_VERSION = '1.2.0';
+export const RELEASE_VERSION = '1.3.0';
+export const ANDROID_RELEASE_VERSION = '1.3.0';
 
 const releaseAsset = (name: string) =>
   `${REPO_URL}/releases/download/v${RELEASE_VERSION}/${name}`;
